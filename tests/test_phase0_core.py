@@ -117,6 +117,18 @@ class CorePhaseZeroGateTests(unittest.TestCase):
             with self.assertRaisesRegex(PermissionError, "cell_sign"):
                 module.require_predecessors("er", results)
 
+    def test_finalizer_selects_the_unique_completed_retry_resource_receipt(self):
+        module = load_module()
+        with tempfile.TemporaryDirectory() as tmp:
+            results = Path(tmp)
+            failed = module.resource_receipt_path("degree", 0, results)
+            failed.write_text(json.dumps({"exit_code": 1}))
+            retry = results / "phase0_core_degree_v2_seed0_resource_v2.json"
+            retry.write_text(json.dumps({"exit_code": 0, "status": "COMPLETE"}))
+            self.assertEqual(
+                module.completed_resource_receipt_path("degree", 0, results), retry
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

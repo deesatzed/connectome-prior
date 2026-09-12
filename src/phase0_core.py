@@ -48,6 +48,26 @@ def resource_receipt_path(name: str, seed: int = SEED, receipts_dir: Path = RESU
     return Path(receipts_dir) / f"phase0_core_{name}_v{NULL_VERSION[name]}_seed{seed}_resource.json"
 
 
+def completed_resource_receipt_path(
+    name: str, seed: int = SEED, receipts_dir: Path = RESULTS_DIR
+) -> Path:
+    """Return the one successful guarded receipt, retaining failed attempts."""
+    base = resource_receipt_path(name, seed, receipts_dir)
+    candidates = [base, *sorted(base.parent.glob(f"{base.stem}_v*.json"))]
+    completed = []
+    for candidate in candidates:
+        if not candidate.exists():
+            continue
+        receipt = json.loads(candidate.read_text())
+        if receipt.get("exit_code") == 0 and receipt.get("status") == "COMPLETE":
+            completed.append(candidate)
+    if len(completed) != 1:
+        raise PermissionError(
+            f"expected exactly one completed resource receipt for {name} seed {seed}"
+        )
+    return completed[0]
+
+
 def require_signal_gate(path: Path = SIGNAL_GATE) -> dict:
     path = Path(path)
     if not path.exists():
@@ -236,17 +256,13 @@ def finalize(
                     f"cannot finalize: {name} seed {seed} reload verification failed"
                 )
 
-            resource_file = resource_receipt_path(name, seed, receipts_dir)
-            if not resource_file.exists():
-                raise PermissionError(
-                    f"cannot finalize: missing {name} seed {seed} resource receipt"
-                )
+            resource_file = completed_resource_receipt_path(name, seed, receipts_dir)
             resource = json.loads(resource_file.read_text())
-            if resource.get("exit_code") != 0:
-                raise PermissionError(
-                    f"cannot finalize: {name} seed {seed} guarded run did not pass"
-                )
-            null_receipts[name][str(seed)] = {**receipt, "resource": resource}
+            null_receipts[name][str(seed)] = {
+                **receipt,
+                "resource_receipt": str(resource_file),
+                "resource": resource,
+            }
             all_checks[name][str(seed)] = checks_json(checks)
             del graph
 
