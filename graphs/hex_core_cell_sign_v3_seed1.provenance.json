@@ -1,0 +1,19 @@
+{
+  "name": "cell_sign",
+  "weight_unit": "signed_mV",
+  "provenance": {
+    "kind": "null",
+    "method": "neuron-sign identity permutation",
+    "seed": 1,
+    "preserves": "topology, weight magnitudes, neuron-level E/I counts, type labels",
+    "destroys": "assignment of E/I identity to individual presynaptic neurons",
+    "original_neuron_sign_counts": {
+      "excitatory": 17385,
+      "inhibitory": 10095
+    },
+    "measured_edge_sign_counts": {
+      "excitatory": 164191,
+      "inhibitory": 86401
+    }
+  }
+}
