@@ -83,6 +83,30 @@ work remain open.
 Next: implement the sparse alpha-LIF engine and then require fixture-level
 cross-engine parity before any graph-scale work.
 
+## 2026-09-12 — Task 7: bounded sparse alpha-LIF engine
+
+Status: implementation complete; Brian2 semantic-parity gate remains open.
+
+- Added `SparseAlphaLIF`, which retains the graph as CSC outgoing columns and
+  uses only vector neuron state plus sparse delayed-event buckets. It has no
+  dense adjacency or per-step edge matrix allocation.
+- `advance_alpha_lif` implements the exact declared passive one-timestep
+  solution. The engine rejects any graph without the `signed_mV` contract and
+  never rescales stored weights.
+- Deterministic fixture coverage now includes analytic integration, unit
+  rejection, direct drive, sparse storage, delayed recurrent delivery,
+  refractory behavior, inhibitory drive, and outgoing source gains.
+- TDD evidence: the focused suite first failed because `lif_sparse` was
+  absent; after implementation all 8 focused tests passed. The production
+  regression suite then passed 55 tests (4 expected Brian2-isolation skips),
+  `py_compile` passed, and `git diff --check` passed.
+- No graph-scale simulation, null generation, or unguarded experimental batch
+  was run for this implementation checkpoint.
+
+Next: Task 8 — compare every named deterministic fixture with the pinned
+Brian2 reference under a guarded, immutable parity receipt. No graph-scale
+work is authorized until that gate passes.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
