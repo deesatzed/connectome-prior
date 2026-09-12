@@ -1,6 +1,15 @@
-# E1 status — BLOCKED, not failed
+# E1 status — E1-v2 pending; historical bounded result method-invalid
 
-## 2026-09-11 bounded-core result — unsupported
+## 2026-09-11 historical bounded-core result — INCONCLUSIVE / METHOD-INVALID
+
+> **Superseded scientific interpretation.** The historical `hex_core_v1`
+> orientation receipts remain preserved and hash-bound in
+> `results/e1_method_invalidation_2026-09-11.json`, but cannot support or
+> refute Claim 1. They double-scaled graph weights, used non-reference
+> dynamics, omitted the stated gain training, used under-resolved unstratified
+> testing, and treated IQR overlap as a conclusion rule. Resource receipts and
+> graph hashes remain valid operational evidence. E1-v2 is the next
+> claim-bearing experiment.
 
 The recovery plan's frozen `hex_core_v1` comparison is complete. This is a new,
 bounded experiment; it does not rehabilitate the historical full-connectome E1
@@ -20,11 +29,9 @@ Median held-out accuracy:
 | signshuf | 0.3750 | 0.5000 | 0.5000 | 0.4375 | 0.5000 |
 | er | 0.3750 | 0.3750 | 0.3125 | 0.3125 | 0.3750 |
 
-Real and degree-preserving IQRs overlap at every training size. The degree
-null's median is also higher at 8, 12, and 24 examples. This meets the
-predeclared falsification condition for the **bounded-core form** of Claim 1:
-the specific measured edge arrangement did not demonstrate better sample
-efficiency than a degree-preserving rewire.
+Real and degree-preserving IQRs overlap at every training size, and the degree
+null's median is higher at 8, 12, and 24 examples. Those descriptive values
+are preserved, but IQR overlap is not an equivalence or falsification test.
 
 Mean readout rates differed by null: real 47.08 Hz, degree 40.98 Hz,
 sign-shuffle 8.70 Hz, and ER 1.56 Hz. The real-vs-degree comparison is the
@@ -33,10 +40,10 @@ reported descriptively; their endpoint differences must not be presented as
 clean rate-matched wiring effects.
 
 The largest peak RSS across the 20 individually guarded runs was 379.6 MiB.
-The aggregate result is `results/e1_core_orientation.json` with assessment
-`UNSUPPORTED`. The original 165,122-neuron Claim 1 remains untested rather than
-retroactively falsified, but this bounded evidence gives no basis to claim or
-scale a connectome-specific advantage.
+The aggregate result is `results/e1_core_orientation.json`; its serialized
+assessment is superseded by **INCONCLUSIVE / METHOD-INVALID**. The original
+165,122-neuron Claim 1 remains untested. This historical bounded evidence gives
+no basis to claim or scale a connectome-specific advantage.
 
 **2026-09-11 recovery update:** the drive implementation now forces a sensory
 spike on each eligible Poisson event, matching the upstream simulator's input

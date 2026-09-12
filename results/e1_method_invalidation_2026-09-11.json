@@ -1,0 +1,56 @@
+{
+  "status": "METHOD_INVALID",
+  "replacement_status": "INCONCLUSIVE",
+  "immutable": true,
+  "scope": "historical hex_core_v1 E1 orientation comparison only",
+  "superseded_at": "2026-09-11",
+  "reasons": [
+    "double_weight_scaling",
+    "dynamics_mismatch",
+    "gain_training_absent",
+    "under_resolved_unstratified_evaluation",
+    "invalid_statistical_decision"
+  ],
+  "reason_details": {
+    "double_weight_scaling": "The upstream builder had already multiplied signed raw synapse counts by 0.275 mV; the legacy LIF multiplied stored values by w_syn=0.275 again, producing 0.075625 mV per raw synapse.",
+    "dynamics_mismatch": "The legacy LIF has instantaneous voltage jumps, no synaptic conductance state or decay, no 1.8 ms delay, and does not match the published refractory dynamics.",
+    "gain_training_absent": "The stated E1 method required visual-pathway type-gain optimization plus a linear readout; the bounded-core comparison fit only the readout.",
+    "under_resolved_unstratified_evaluation": "Each seed used 16 test examples, giving 0.0625 accuracy resolution, and splits were not stratified.",
+    "invalid_statistical_decision": "The bounded conclusion treated real/degree IQR overlap as a falsification/equivalence condition; overlap is descriptive and cannot establish equivalence."
+  },
+  "superseded_artifacts": [
+    {"path": "results/e1_core_orientation.json", "sha256": "9cdd51a2953a697c2eaef86d5b3f745350048b7a537857cad49d2b17e3700973", "role": "historical aggregate"},
+    {"path": "results/e1_core_orientation_real_seed0.json", "sha256": "9cf745be065789efed4c31b50b9d53cc378705e9a32c63d81ce1a60980cf43c2", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_real_seed1.json", "sha256": "28cec4c3b7ff9b1652ac3a3f12b8168c4b3e79ecd5d877877f1b37ef0d3e134d", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_real_seed2.json", "sha256": "67d6c8e2bafbf03bf785662b933c3e43f418ecab3d4b4e18816723ede3dcd6a2", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_real_seed3.json", "sha256": "faf6a45d225160573da713556a7cb183bf257a5bb71450b274a21af0cff5b76b", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_real_seed4.json", "sha256": "ea2f3ceb1d044cef3770d2d99d0ba94f8b35e234466ddc380e3459ee0e371ae3", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_degree_seed0.json", "sha256": "eb0471a0694a3c1abda4ea1e9437b9e1625f74d6b7522b412ad64d7c0fde5aaf", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_degree_seed1.json", "sha256": "b076464057041082fffe0e26ea077692cfbfad91cb3c4b2ecb5856ad5efc69e4", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_degree_seed2.json", "sha256": "d6b92353b478fd1a0f8190f9087c18491c224fb52f6f2e24346d3c123e67f829", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_degree_seed3.json", "sha256": "fe92cd24cf91b800db9dc48036f10ea66e24fb7c4741f349ea5c0dc5c929dd1b", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_degree_seed4.json", "sha256": "bcbe72b9cb6186a087f21a5aaf22d6b79abc2eec869539ba57c8350710be0be2", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_signshuf_seed0.json", "sha256": "2216984d84a2e6b644ebeacb6c923c3f1b17fe7e82d2153cf007d35ed0b774da", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_signshuf_seed1.json", "sha256": "8972326f8c09297a6b65b5b86adcaccefc2c8cbf0a5b02c2e3ec900f9bf55213", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_signshuf_seed2.json", "sha256": "4566d6105b4e9d9e08d38c7deeb7585095a22a3d66d83acd32d7f9e398dbbd5a", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_signshuf_seed3.json", "sha256": "4cf93c4ad41eab37e5dd6ed5b2884073f0ce14a9af65600d37e590b815a7933a", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_signshuf_seed4.json", "sha256": "b206e4d96ebda23d4ce6433ee50b9ceefa5210ee561a50db32a8926bd6429c8f", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_er_seed0.json", "sha256": "0a19b9d085ea5f7db6cae53fbb47212f38dd817069563244cd81f4e3c2b0bfb2", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_er_seed1.json", "sha256": "f8125c39ac100d13e28618bedd7a782b8adaf9d8a24b971b4469b65ed91e7ca0", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_er_seed2.json", "sha256": "58540da866d430c9bb0a31decfa72f74012e7cfb78eb03b2289dc3a26e9be77f", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_er_seed3.json", "sha256": "fad5ce93bff41a617c71e7b902103c7ece2068de5d0a04b946594c32f26b077a", "role": "historical scientific receipt"},
+    {"path": "results/e1_core_orientation_er_seed4.json", "sha256": "2a6284cbe0fceeebd162d5edce25e424ef1b35bd59100187776e69c17f593879", "role": "historical scientific receipt"}
+  ],
+  "retained_operational_evidence": [
+    {"path": "graphs/hex_core_v1.npz", "sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171", "role": "anatomical graph identity"},
+    {"path": "results/e1_core_orientation_finalize_resource.json", "sha256": "c097bc5668212085c4a4c52a2c16766fbae18e8321c977c2ce3ed43790ab6a90", "role": "resource-supervisor evidence"}
+  ],
+  "replacement_required": [
+    "explicit signed_mV graph contract",
+    "Brian2 2.5.1 reference parity",
+    "sparse alpha-LIF production engine",
+    "frozen gain-training and split protocol",
+    "paired stratified comparison with multiple topology seeds"
+  ],
+  "conclusion": "The listed results must not be used to support or refute Claim 1. They remain reproducible historical execution evidence and are superseded by E1-v2."
+}
