@@ -131,6 +131,25 @@ Next: Task 9 — version stimulus adapters and repair null-model causal
 contracts. The parity result licenses only the named tiny fixtures; it does
 not authorize full-graph or null-batch execution.
 
+## 2026-09-12 — Task 9: versioned stimulus adapters
+
+Status: complete for the adapter boundary.
+
+- Added task-label-free, versioned adapters: `project_retina_l1l2_v1` declares
+  L1 luminance and L2 complement encoding; `shiu_poisson_v1` produces seeded,
+  clock-aligned direct-voltage events with the declared 68.75 mV amplitude.
+- Every event stream validates ordering and clock alignment, has a stable
+  SHA-256, and serializes its adapter ID and parameters. Targeted zero
+  refractory is explicit adapter metadata rather than a global engine change.
+- `Retina.project_v1` now exposes the named projection while the historical
+  `drive` mapping remains a compatibility path for legacy-only callers.
+- TDD evidence: focused tests first failed because `stimulus` was absent, then
+  all 3 adapter tests passed. The production suite passed 61 tests (5 expected
+  Brian2-isolation skips); source/test compilation and `git diff --check`
+  passed.
+
+Next: Task 10 — repair and verify causal null contracts on tiny fixtures only.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
