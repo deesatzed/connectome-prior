@@ -86,3 +86,17 @@ class E1V2SignalTests(unittest.TestCase):
         )
 
         np.testing.assert_allclose(gains, [0.5, 1.0, 1.5, 1.0])
+
+    def test_train_fitted_validation_score_has_no_test_role_argument(self):
+        import e1_v2_signal as module
+
+        score = module.train_fitted_validation_accuracy(
+            train_features=np.array([[0.0], [0.1], [0.9], [1.0]]),
+            train_labels=np.array([0, 0, 1, 1]),
+            validation_features=np.array([[0.05], [0.95]]),
+            validation_labels=np.array([0, 1]),
+            n_classes=2,
+            ridge_alpha=1.0,
+        )
+
+        self.assertEqual(score, 1.0)

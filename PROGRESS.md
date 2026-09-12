@@ -421,6 +421,20 @@ Next: add a runner-owned train-fitted/validation-scored ridge objective on a
 tiny fixture, then bind it to the real-only guarded runner without reading the
 test labels during gain selection.
 
+## 2026-09-12 — Train/validation readout primitive
+
+Status: fixture-level primitive complete; it has not run against the core.
+
+- Added `train_fitted_validation_accuracy`, which derives normalization and
+  ridge weights from the declared train role only, then evaluates only the
+  declared validation role. Its interface has no final-test inputs.
+- TDD evidence: its focused test first failed for the absent helper, then the
+  E1-v2 signal suite passed. No graph, outcome, or gain candidate was run.
+
+Next: compose this helper with frozen candidates and sparse features in the
+real-only runner, retaining explicit receipt and preflight checks before the
+first guarded core seed.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from attest_graph_units import attested_unit
+from e1 import ridge_fit, ridge_predict
 from hex_core import load_core
 from substrate import GRAPHS_DIR, RESULTS_DIR
 
@@ -74,6 +75,31 @@ def gains_for_type_scope(graph, *, type_scope: tuple[str, ...], candidate: np.nd
     for cell_type, value in zip(type_scope, values):
         gains[np.asarray(graph.types) == cell_type] = value
     return gains
+
+
+def train_fitted_validation_accuracy(
+    *,
+    train_features: np.ndarray,
+    train_labels: np.ndarray,
+    validation_features: np.ndarray,
+    validation_labels: np.ndarray,
+    n_classes: int,
+    ridge_alpha: float,
+) -> float:
+    """Fit normalization and ridge on train only, then score validation only."""
+    train_x = np.asarray(train_features, dtype=np.float64)
+    validation_x = np.asarray(validation_features, dtype=np.float64)
+    train_y = np.asarray(train_labels)
+    validation_y = np.asarray(validation_labels)
+    if train_x.ndim != 2 or validation_x.ndim != 2 or train_x.shape[1] != validation_x.shape[1]:
+        raise ValueError("train and validation features must be aligned matrices")
+    if len(train_x) != len(train_y) or len(validation_x) != len(validation_y):
+        raise ValueError("features and labels must align within their declared role")
+    mean = train_x.mean(axis=0)
+    scale = train_x.std(axis=0) + 1e-6
+    weights = ridge_fit((train_x - mean) / scale, train_y, n_classes, alpha=ridge_alpha)
+    predicted = ridge_predict(weights, (validation_x - mean) / scale)
+    return float((predicted == validation_y).mean())
 
 
 def _require(path: Path, *, key: str, expected: str, label: str) -> dict:
