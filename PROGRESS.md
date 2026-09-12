@@ -222,6 +222,26 @@ evidence remains required.
 Next: implement the sequential ladder runner and execute only its tiny fixture
 rung after its own preflight passes.
 
+## 2026-09-12 — Task 12b: guarded tiny memory-ladder rung
+
+Status: tiny rung passed; larger induced/core/reference rungs remain unrun and
+are not represented as passed.
+
+- Added a one-rung runner that permits only the tiny sparse fixture, runs its
+  preflight before simulation, produces immutable JSON, and refuses overwrite.
+- Guarded evidence `results/lif_memory_ladder_tiny_v1.json` and matching
+  `results/lif_memory_ladder_tiny_v1_resource.json` record sparse-engine
+  success, exit 0, forced two-thread execution, and 0.6 MiB observed peak RSS
+  under the 8 GiB process-group limit.
+- The runner intentionally rejects all larger rungs until their graph scope,
+  preflight inputs, and per-rung receipt contracts are implemented. This is a
+  partial ladder, not the `lif_memory_ladder_v1.json` proof gate.
+- Regression evidence: full production suite passed 73 tests (5 expected
+  Brian2-isolation skips), compilation and `git diff --check` passed.
+
+Next: implement the frozen protocol receipt, which must refuse to claim a
+frozen state until the complete parity and memory-ladder predecessors exist.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
