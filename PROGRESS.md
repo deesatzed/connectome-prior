@@ -538,3 +538,27 @@ Status: passed its per-seed scientific and resource gates; no null was loaded.
 - `results/safe-run.lock` remains unstaged. Its contents were refreshed as the
   normal side effect of this task's mandatory guarded attestation run; it is
   never staged or manually restored.
+
+## 2026-09-12 — E1-v2 frozen topology-null manifest
+
+Status: passed; this admits the bounded-core comparison runner but does not
+yet provide any null outcome.
+
+- The immutable `results/e1_v2_null_manifest.json` binds all six corrected
+  null artifacts: degree, cell-sign, and destructive ER controls at each
+  frozen topology seed 0 and 1. Every artifact reloaded and passed its
+  declared causal-contract checks against the attested `hex_core_v1` graph.
+- The finalizer itself ran serially via `safe_run.py` at 171.6 MiB observed
+  peak RSS under the unchanged 8,192 MiB process-group ceiling.
+- A prior degree retry and the original invalid cell-sign-v2 attempt remain
+  preserved as immutable failed receipts. The finalizer selects exactly one
+  successful resource receipt for a graph/seed pair rather than erasing that
+  history.
+- TDD evidence: focused finalizer tests first failed on its old one-seed,
+  historical-manifest behavior and then passed after the seed-aware immutable
+  finalizer and retry-receipt selection were implemented.
+
+Next: implement a one-graph/one-paired-seed E1-v2 comparison runner that is
+admitted only by both the real-only signal gate and this null manifest. It must
+reuse frozen splits and gain-selection roles, run serially through `safe_run`,
+and aggregate paired effects without treating ER as an isolated wiring test.
