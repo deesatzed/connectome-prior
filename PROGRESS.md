@@ -56,6 +56,33 @@ Status: complete
 Next: Task 4 — preserve the legacy instant implementation under an explicit
 non-scientific engine ID before introducing the reference engine.
 
+## 2026-09-12 — Tasks 4–6a: legacy quarantine and Brian2 reference adapter
+
+Status: complete for the legacy/reference setup; sparse-engine and full parity
+work remain open.
+
+- The old simulator is now `LegacyInstantLIF` with engine ID
+  `legacy_instant_lif_invalid_v1`. `LIF` remains an explicit compatibility
+  alias, while `scientific_receipt()` fails closed.
+- Added a repository-local, Git-ignored `.reference-brian2` environment pinned
+  to Python 3.10, Brian2 2.5.1, NumPy 1.22.3, SciPy 1.8.1, and setuptools
+  67.8.0. It does not modify the production Python 3.13 environment.
+- Added `BrianReferenceLIF`, a small deterministic oracle that uses the
+  declared alpha-LIF equations, `method="linear"`, 0.1 ms clock, 1.8 ms delay,
+  direct stored signed-mV weights, and explicit NumPy code generation.
+- TDD evidence: legacy, environment, and adapter tests each failed first for
+  their missing API/receipt conditions, then passed after implementation.
+- Environment note: v1 captured metadata before an actual Brian2 import. It is
+  preserved and superseded by v2 after adding setuptools and successfully
+  importing Brian2 2.5.1.
+- Regression evidence: production Python ran 47 tests successfully (4 correctly
+  skipped because Brian2 is isolated); the isolated reference environment ran
+  all 5 environment/adapter tests successfully. Source/test compilation and
+  `git diff --check` passed.
+
+Next: implement the sparse alpha-LIF engine and then require fixture-level
+cross-engine parity before any graph-scale work.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

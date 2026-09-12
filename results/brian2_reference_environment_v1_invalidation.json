@@ -1,0 +1,14 @@
+{
+  "status": "SUPERSEDED",
+  "immutable": true,
+  "supersedes": {
+    "path": "results/brian2_reference_environment_v1.json",
+    "sha256": "4260a046e92f91235194f44eb40be823cc4c4dacbe494b0ea6cd2c5ae49a55ba"
+  },
+  "replacement": {
+    "path": "results/brian2_reference_environment_v2.json",
+    "sha256": "e454944504cbddd759480ab26729202a505569b7dda5168eacd90fb444f109da"
+  },
+  "reason": "v1 checked installed package metadata but did not import Brian2. Brian2 2.5.1 required setuptools/pkg_resources in this environment. v2 was issued after adding pinned setuptools=67.8.0 and successfully importing Brian2 2.5.1.",
+  "conclusion": "Use v2 as the semantic-reference environment provenance receipt."
+}

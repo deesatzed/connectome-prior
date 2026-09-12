@@ -1,0 +1,9 @@
+name: connectome-prior-brian2-reference
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - brian2=2.5.1
+  - numpy=1.22.3
+  - scipy=1.8.1
+  - setuptools=67.8.0

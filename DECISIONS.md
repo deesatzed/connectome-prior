@@ -36,3 +36,17 @@ allocation plus overlapping unbounded workloads.
 
 **Consequences:** No background scientific jobs, no `n_proc=-1`, no raised
 ceiling, and no feature-square ridge solve when features exceed samples.
+
+## 2026-09-12 — Isolated Brian2 compatibility environment
+
+**Decision:** Pin the reference oracle in the repository-local
+`.reference-brian2` environment: Python 3.10, Brian2 2.5.1, NumPy 1.22.3,
+SciPy 1.8.1, and setuptools 67.8.0.
+
+**Why:** Brian2 2.5.1 requires `pkg_resources`; the first metadata-only
+environment receipt did not prove that import. The v2 receipt follows an
+actual successful Brian2 import.
+
+**Consequences:** New Brian reference work uses that environment and explicit
+NumPy code generation. The production Python 3.13 environment remains
+dependency-free with respect to Brian2.
