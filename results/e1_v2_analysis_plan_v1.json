@@ -1,0 +1,50 @@
+{
+  "status": "FROZEN",
+  "inputs": {
+    "protocol": "results/e1_v2_protocol_v5.json",
+    "protocol_sha256": "cd0f9c8500921382c0a9825de6341d1a364408d9c5b83b8274584fb1f5dc5229",
+    "signal_gate": "results/e1_v2_signal_gate.json",
+    "signal_gate_sha256": "3d5fd321442677f0c4c6d6ca63d4f44be04a9e6ed65fb80d823985e6fe71b69d",
+    "null_manifest": "results/e1_v2_null_manifest.json",
+    "null_manifest_sha256": "6cf428cb762cf926fad10d9e4d7bac93f5f5f5c32f84c4203b0bc45230bb21e8"
+  },
+  "analysis": {
+    "paired_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "topology_seeds": [
+      0,
+      1
+    ],
+    "topology_aggregation": "mean_null_accuracy_within_paired_seed",
+    "primary_null": "degree",
+    "null_roles": {
+      "degree": "primary_topology_comparator",
+      "cell_sign": "mechanistic_sign_sensitivity",
+      "er": "destructive_sensitivity_control"
+    },
+    "conclusion_rule": {
+      "supported": "degree_bootstrap_95_ci_lower_gt_zero",
+      "unsupported": "degree_bootstrap_95_ci_upper_lte_zero",
+      "otherwise": "INCONCLUSIVE",
+      "whole_connectome": "UNTESTED"
+    },
+    "uncertainty": {
+      "method": "paired bootstrap",
+      "draws": 10000,
+      "seed": 20260912,
+      "no_iqr_equivalence_rule": true
+    },
+    "endpoint": {
+      "metric": "held_out_accuracy",
+      "comparison": "paired real-minus-null per seed",
+      "task": "orientation",
+      "test_samples": 96
+    }
+  },
+  "code_revision": "4ecf3721eb8c9e2d61b230a1f9a2f5f8ec0aa899"
+}
