@@ -1,0 +1,12 @@
+{
+  "name": "er",
+  "weight_unit": "signed_mV",
+  "provenance": {
+    "kind": "null",
+    "method": "Erdos-Renyi, matched density",
+    "seed": 0,
+    "preserves": "node count, edge count, weight multiset, type labels",
+    "destroys": "degree heterogeneity, topology",
+    "role": "destructive_sensitivity_control"
+  }
+}
