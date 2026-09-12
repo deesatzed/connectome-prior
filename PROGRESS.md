@@ -320,6 +320,26 @@ Next: implement the real-only E1-v2 signal runner, enforcing every frozen
 predecessor and producing one guarded receipt per real seed. No null work is
 authorized unless that signal gate passes.
 
+## 2026-09-12 — Task 14a: real-only signal-gate isolation
+
+Status: predecessor/isolation gate complete; scientific execution remains
+unimplemented rather than falling back to the invalid legacy runner.
+
+- Added `e1_v2_signal.run_real_seed`, which requires passed parity and ladder,
+  frozen protocol, and graph-unit attestation before the sole real-core load.
+  It validates the loaded core hash against the frozen protocol.
+- A missing/blocked predecessor provably prevents any graph loader call; the
+  source contains no null loader or null-graph argument.
+- The runner currently stops before simulation because the frozen sparse
+  stimulus/readout execution pipeline is not yet wired. No result receipt was
+  created and no null work can be reached.
+- Regression evidence: full production suite passed 82 tests (5 expected
+  Brian2-isolation skips), compilation and `git diff --check` passed.
+
+Next: wire the frozen event adapter, sparse execution/readout, and
+validation-only gain application into this runner, then run exactly one guarded
+real seed. Do not substitute `lif.py` or the historical E1 decision rule.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
