@@ -1,0 +1,80 @@
+{
+  "gate": "PASSED",
+  "null": "cell_sign",
+  "seed": 0,
+  "swaps_per_edge": null,
+  "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+  "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_cell_sign_v3_seed0.npz",
+  "artifact_sha256": "70304eb6fdd5d1ca7d4215db3d6f61f013c4c102d2bbf4807659c6b172b911a9",
+  "provenance_sha256": "c96668bb6f7f87d868c52f77a1689109c0f2ffde97358f6a4c287a763fb1e05d",
+  "nodes": 27954,
+  "edges": 250592,
+  "build_seconds": 0.002,
+  "provenance": {
+    "kind": "null",
+    "method": "neuron-sign identity permutation",
+    "seed": 0,
+    "preserves": "topology, weight magnitudes, neuron-level E/I counts, type labels",
+    "destroys": "assignment of E/I identity to individual presynaptic neurons",
+    "original_neuron_sign_counts": {
+      "excitatory": 17385,
+      "inhibitory": 10095
+    },
+    "measured_edge_sign_counts": {
+      "excitatory": 163233,
+      "inhibitory": 87359
+    }
+  },
+  "verification": [
+    {
+      "check": "node count matches",
+      "ok": true,
+      "detail": "27,954 vs 27,954"
+    },
+    {
+      "check": "edge count matches",
+      "ok": true,
+      "detail": "250,592 vs 250,592"
+    },
+    {
+      "check": "no self-loops introduced",
+      "ok": true,
+      "detail": "0 vs 0 in real"
+    },
+    {
+      "check": "no duplicate edges",
+      "ok": true,
+      "detail": "0 dupes"
+    },
+    {
+      "check": "weight multiset preserved (magnitudes)",
+      "ok": true,
+      "detail": "a1c32941f3e529f9 vs a1c32941f3e529f9"
+    },
+    {
+      "check": "annotation arrays match elementwise",
+      "ok": true,
+      "detail": "bodies, types, superclass, subclass, nt"
+    },
+    {
+      "check": "topology identical",
+      "ok": true,
+      "detail": "indices and indptr"
+    },
+    {
+      "check": "one sign per presynaptic neuron",
+      "ok": true,
+      "detail": "sign(weight) == shuffled sign[source]"
+    },
+    {
+      "check": "neuron-level E/I counts preserved",
+      "ok": true,
+      "detail": "sorted neuron signs"
+    },
+    {
+      "check": "edge-level E/I counts measured",
+      "ok": true,
+      "detail": "163233E / 87359I"
+    }
+  ]
+}
