@@ -520,6 +520,18 @@ Status: passed its per-seed scientific and resource gates; no null was loaded.
 
 Next: run real seed 4 through one new guarded invocation with unique receipts.
 
+## 2026-09-12 — E1-v2 real-only signal seed 4
+
+Status: passed its per-seed scientific and resource gates; no null was loaded.
+
+- The sequential guarded real-only seed 4 completed with exit 0, 497.8 MiB
+  observed peak RSS, and 729.041 seconds of runner time.
+- Its frozen held-out accuracy was 0.4270833 on 96 test samples, above the
+  fixed test-role baseline plus margin.
+- All five declared real-only seeds have now passed individually. The next
+  step is a receipt-only adjudication of the frozen all-seed rule; null work
+  remains prohibited until that immutable gate receipt says `PASSED`.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
