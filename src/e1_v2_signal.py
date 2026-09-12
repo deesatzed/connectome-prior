@@ -12,6 +12,17 @@ from substrate import GRAPHS_DIR, RESULTS_DIR
 GRAPH_ID = "real"
 
 
+def events_for_image(retina, image, *, seed: int, duration_ms: float, rate_hz: float):
+    """Create the frozen named event stream without any task-label input."""
+    from stimulus import shiu_poisson_v1
+
+    projection = retina.project_v1(image, rate_hz=rate_hz)
+    rates: dict[int, float] = {}
+    for target, rate in zip(projection.targets, projection.rates_hz):
+        rates[int(target)] = rates.get(int(target), 0.0) + float(rate)
+    return shiu_poisson_v1(rates, duration_ms=duration_ms, seed=seed)
+
+
 def _require(path: Path, *, key: str, expected: str, label: str) -> dict:
     path = Path(path)
     if not path.exists():
@@ -27,7 +38,7 @@ def run_real_seed(
     *,
     parity: Path = RESULTS_DIR / "lif_engine_parity_v1.json",
     ladder: Path = RESULTS_DIR / "lif_memory_ladder_v1.json",
-    protocol: Path = RESULTS_DIR / "e1_v2_protocol_v2.json",
+    protocol: Path = RESULTS_DIR / "e1_v2_protocol_v3.json",
     attestation: Path = RESULTS_DIR / "graph_weight_units_v1.json",
 ) -> dict:
     """Validate all frozen predecessors before the single real-core graph load."""

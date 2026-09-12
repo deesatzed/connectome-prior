@@ -356,6 +356,27 @@ Status: v2 frozen; v1 preserved as an incomplete-but-valid predecessor record.
 Next: implement the sparse image-to-event/readout pipeline against protocol v2
 and retain all execution settings in each one-seed result receipt.
 
+## 2026-09-12 — Protocol v3 input-rate correction
+
+Status: frozen before any E1-v2 outcome; v3 is the active real-only runner
+protocol.
+
+- Review of the image-to-event boundary found that the retinal projection rate
+  was still an implicit `Retina.project_v1` method default. A frozen protocol
+  cannot leave that input setting to a code default.
+- TDD evidence: focused E1-v2 protocol/signal tests first failed because
+  `rate_hz` was absent from the protocol and event-helper interface; all six
+  focused tests passed after making the rate explicit.
+- `results/e1_v2_protocol_v3.json` is an immutable `FROZEN` successor that
+  records a 120.0 Hz retinal drive alongside the existing duration, clock,
+  adapter, graph, split, optimizer, and abort contracts. Its matching guarded
+  resource receipt passed with exit 0 and 0.7 MiB observed peak RSS.
+- No E1-v2 real result, null result, gain-selection result, or test outcome
+  was read or written. Protocol v1 and v2 remain preserved immutable records.
+
+Next: wire the v3 image-to-event, sparse execution, readout, and
+validation-only gain pipeline; then attempt exactly one guarded real seed.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

@@ -8,7 +8,7 @@
 6. [x] Build sparse alpha-LIF and prove deterministic cross-engine parity.
 7. [x] Version stimulus adapters and repair null-model causal contracts.
 8. [ ] Add E1-v2 split, gain-training, statistics, and resource-preflight gates.
-9. [ ] Freeze E1-v2 protocol before any claim-bearing null outcome.
+9. [x] Freeze E1-v2 protocol before any claim-bearing null outcome.
 10. [ ] Run sequential signal, null, comparison, and final verification gates.
 
 All graph-loading and scientific work remains subject to `docs/07-resource-safety.md`.

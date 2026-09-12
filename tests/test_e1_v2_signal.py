@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import numpy as np
+
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
@@ -27,3 +29,17 @@ class E1V2SignalTests(unittest.TestCase):
 
         self.assertEqual(module.GRAPH_ID, "real")
         self.assertNotIn("load_null", (SRC / "e1_v2_signal.py").read_text())
+
+    def test_named_projection_becomes_seeded_sparse_event_stream(self):
+        import e1_v2_signal as module
+
+        class RetinaFixture:
+            def project_v1(self, image, rate_hz):
+                from stimulus import project_retina_l1l2_v1
+                return project_retina_l1l2_v1(np.array([0]), np.array([1]), np.array([1.0]), rate_hz)
+
+        stream = module.events_for_image(
+            RetinaFixture(), np.ones((2, 2)), seed=4, duration_ms=15.0, rate_hz=120.0
+        )
+        self.assertEqual(stream.adapter_id, "shiu_poisson_v1")
+        self.assertEqual(stream.parameters["duration_ms"], 15.0)
