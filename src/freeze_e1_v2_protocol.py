@@ -48,3 +48,21 @@ def freeze_protocol(*, output: Path, parity_receipt: Path, memory_ladder_receipt
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2) + "\n")
     return payload
+
+
+if __name__ == "__main__":
+    import argparse
+    from attest_graph_units import attested_unit, sha256_file
+    from e1_v2_protocol_builder import build_protocol
+    from hex_core import load_core
+    from substrate import GRAPHS_DIR, RESULTS_DIR, UPSTREAM_GRAPH
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=RESULTS_DIR / "e1_v2_protocol.json")
+    args = parser.parse_args()
+    core_path = GRAPHS_DIR / "hex_core_v1.npz"
+    attestation = json.loads((RESULTS_DIR / "graph_weight_units_v1.json").read_text())
+    core = load_core(core_path, attested_weight_unit=attested_unit(core_path, attestation))
+    protocol = build_protocol(core, graph_hashes={"upstream_real": sha256_file(UPSTREAM_GRAPH), "bounded_core": sha256_file(core_path)})
+    frozen = freeze_protocol(output=args.output, parity_receipt=RESULTS_DIR / "lif_engine_parity_v1.json", memory_ladder_receipt=RESULTS_DIR / "lif_memory_ladder_v1.json", protocol=protocol)
+    print(f"E1_V2_PROTOCOL={frozen['status']}")

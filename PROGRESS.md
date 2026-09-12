@@ -300,6 +300,26 @@ Status: passed for the defined six-rung ladder.
 Next: expand the protocol freezer's completeness contract and freeze the
 E1-v2 protocol before any claim-bearing outcome is observed.
 
+## 2026-09-12 — Task 13: frozen E1-v2 protocol
+
+Status: frozen before any E1-v2 real or null outcome.
+
+- `results/e1_v2_protocol.json` is immutable and `FROZEN`; its guarded
+  resource receipt records exit 0 and 0.6 MiB peak RSS.
+- It binds upstream-real and bounded-core graph hashes, exact class-balanced
+  384-sample split indices, visual-pathway type gain scope, named stimulus
+  adapters, validation-only optimizer budget, paired and topology seeds,
+  per-role baselines, paired-bootstrap uncertainty, abort rules, and hashes of
+  the passed engine-parity and memory-ladder receipts.
+- The freeze command reads no E1-v2 result or null outcome. It uses the core's
+  historical artifact only after hash-bound unit attestation.
+- Regression evidence: full production suite passed 80 tests (5 expected
+  Brian2-isolation skips), compilation and `git diff --check` passed.
+
+Next: implement the real-only E1-v2 signal runner, enforcing every frozen
+predecessor and producing one guarded receipt per real seed. No null work is
+authorized unless that signal gate passes.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
