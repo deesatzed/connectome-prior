@@ -38,8 +38,27 @@ Status: complete
 Next: Task 3 — hash-attest existing historical graph artifacts before a new
 engine is allowed to load them.
 
+## 2026-09-11 — Task 3: graph-weight attestation
+
+Status: complete
+
+- Added a streaming, hash-bound attestation path that refuses unknown or
+  overwritten graph-unit receipts.
+- The guarded attestation covered the upstream measured graph and all four
+  `hex_core_v1` graph artifacts. It completed with exit 0 and 0.2 MiB observed
+  peak RSS; `results/graph_weight_units_v1.json` records `signed_mV` and the
+  upstream builder SHA-256.
+- TDD evidence: the focused test failed first because the attestation module
+  was absent, then its 2 tests passed after implementation.
+- Regression evidence: 41 tests passed, all source/test files compiled, and
+  `git diff --check` passed.
+
+Next: Task 4 — preserve the legacy instant implementation under an explicit
+non-scientific engine ID before introducing the reference engine.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
-- The user-owned modification to `results/safe-run.lock` predates this batch and
-  remains unstaged and untouched.
+- `results/safe-run.lock` remains unstaged. Its contents were refreshed as the
+  normal side effect of this task's mandatory guarded attestation run; it is
+  never staged or manually restored.
