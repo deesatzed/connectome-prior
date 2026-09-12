@@ -18,9 +18,9 @@ def _load_passed(path: Path, *, field: str, value: str, label: str) -> dict:
 
 
 REQUIRED_PROTOCOL_FIELDS = (
-    "graph_hashes", "retained_input_coverage", "stimulus_adapter", "gain_parameterization",
+    "graph_hashes", "dataset", "retained_input_coverage", "stimulus_adapter", "gain_parameterization",
     "optimizer", "optimizer_budget", "splits", "paired_seeds", "topology_null_seeds",
-    "baselines", "primary_endpoint", "uncertainty_method", "abort_rules", "resource_ladder",
+    "baselines", "readout", "primary_endpoint", "uncertainty_method", "abort_rules", "resource_ladder",
 )
 
 

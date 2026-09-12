@@ -14,6 +14,11 @@ sys.path.insert(0, str(SRC))
 
 
 class E1V2SignalTests(unittest.TestCase):
+    def test_runner_selects_the_latest_frozen_protocol(self):
+        import e1_v2_signal as module
+
+        self.assertEqual(module.DEFAULT_PROTOCOL.name, "e1_v2_protocol_v5.json")
+
     def test_missing_predecessor_blocks_before_any_graph_loader(self):
         import e1_v2_signal as module
 
@@ -43,3 +48,41 @@ class E1V2SignalTests(unittest.TestCase):
         )
         self.assertEqual(stream.adapter_id, "shiu_poisson_v1")
         self.assertEqual(stream.parameters["duration_ms"], 15.0)
+
+    def test_sparse_features_use_frozen_per_image_seeds_and_readout_rates(self):
+        import e1_v2_signal as module
+
+        class RetinaFixture:
+            def project_v1(self, image, rate_hz):
+                from stimulus import project_retina_l1l2_v1
+                return project_retina_l1l2_v1(np.array([0]), np.array([1]), np.array([1.0]), rate_hz)
+
+        class SimulatorFixture:
+            def __init__(self):
+                self.calls = 0
+
+            def run_events(self, *, events, duration_ms, gains):
+                self.calls += 1
+                return {"spike_counts": np.array([0, self.calls, self.calls + 1])}
+
+        simulator = SimulatorFixture()
+        features = module.sparse_features(
+            simulator, RetinaFixture(), np.ones((2, 2, 2)), readout=np.array([1, 2]),
+            paired_seed=7, duration_ms=10.0, rate_hz=120.0, gains=np.ones(3),
+        )
+
+        np.testing.assert_allclose(features, [[100.0, 200.0], [200.0, 300.0]])
+        self.assertEqual(simulator.calls, 2)
+        self.assertEqual(module.event_seed(7, 3), 7000003)
+
+    def test_type_scoped_gains_leave_other_sources_at_unity(self):
+        import e1_v2_signal as module
+
+        class GraphFixture:
+            types = np.array(["L1", "L2", "T4", "other"])
+
+        gains = module.gains_for_type_scope(
+            GraphFixture(), type_scope=("L1", "T4"), candidate=np.array([0.5, 1.5])
+        )
+
+        np.testing.assert_allclose(gains, [0.5, 1.0, 1.5, 1.0])

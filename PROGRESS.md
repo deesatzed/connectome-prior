@@ -395,6 +395,32 @@ has run.
 Next: implement the runner-owned train-fitted, validation-scored objective and
 sparse feature extraction on a tiny fixture before a guarded real-core seed.
 
+## 2026-09-12 — E1-v2 execution-contract completion
+
+Status: v5 is frozen before any E1-v2 outcome; sparse feature primitives pass
+on a fixture only.
+
+- Audit found that v3 still left per-image Poisson seeding, dataset generation,
+  readout fitting, candidate bounds, and multi-seed signal aggregation partly
+  implicit. No scientific outcome existed, so these omissions were repaired by
+  immutable successors rather than rewriting an earlier protocol.
+- `results/e1_v2_protocol_v5.json` is the active frozen protocol. It records
+  the 384-image orientation dataset and seed, the `paired_seed*1000000 +
+  sample_index` event-seed schedule, train-only standardized ridge readout
+  (`alpha=1.0`), `[0.5, 1.5]` gain-candidate bounds, and the rule requiring
+  every paired real seed to clear its test baseline by 0.05. Its guarded
+  resource receipt passed with exit 0 and 0.6 MiB peak RSS.
+- Added fixture-tested helpers which expand only frozen visual-type outgoing
+  gains (all other sources remain unity) and turn a named event stream into
+  sparse-engine visual-projection spike rates. These helpers accept no labels,
+  no graph-path argument, and load no graph themselves.
+- TDD evidence: each added protocol/default/feature behavior failed first;
+  the focused E1-v2 suite then passed.
+
+Next: add a runner-owned train-fitted/validation-scored ridge objective on a
+tiny fixture, then bind it to the real-only guarded runner without reading the
+test labels during gain selection.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

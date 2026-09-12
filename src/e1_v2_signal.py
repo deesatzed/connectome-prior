@@ -4,12 +4,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
+
 from attest_graph_units import attested_unit
 from hex_core import load_core
 from substrate import GRAPHS_DIR, RESULTS_DIR
 
 
 GRAPH_ID = "real"
+DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v5.json"
+EVENT_SEED_MULTIPLIER = 1_000_000
 
 
 def events_for_image(retina, image, *, seed: int, duration_ms: float, rate_hz: float):
@@ -21,6 +25,55 @@ def events_for_image(retina, image, *, seed: int, duration_ms: float, rate_hz: f
     for target, rate in zip(projection.targets, projection.rates_hz):
         rates[int(target)] = rates.get(int(target), 0.0) + float(rate)
     return shiu_poisson_v1(rates, duration_ms=duration_ms, seed=seed)
+
+
+def event_seed(paired_seed: int, sample_index: int) -> int:
+    """Return the v4-frozen independent Poisson seed for one image."""
+    if paired_seed < 0 or sample_index < 0:
+        raise ValueError("paired_seed and sample_index must be non-negative")
+    return paired_seed * EVENT_SEED_MULTIPLIER + sample_index
+
+
+def sparse_features(
+    simulator,
+    retina,
+    images: np.ndarray,
+    *,
+    readout: np.ndarray,
+    paired_seed: int,
+    duration_ms: float,
+    rate_hz: float,
+    gains: np.ndarray,
+) -> np.ndarray:
+    """Return one sparse-engine readout-rate vector per image, without labels."""
+    readout = np.asarray(readout, dtype=np.int64)
+    if readout.ndim != 1 or not len(readout):
+        raise ValueError("readout must be a non-empty one-dimensional index array")
+    rows = np.empty((len(images), len(readout)), dtype=np.float64)
+    for sample_index, image in enumerate(images):
+        stream = events_for_image(
+            retina,
+            image,
+            seed=event_seed(paired_seed, sample_index),
+            duration_ms=duration_ms,
+            rate_hz=rate_hz,
+        )
+        result = simulator.run_events(
+            events=list(stream.events), duration_ms=duration_ms, gains=gains
+        )
+        rows[sample_index] = result["spike_counts"][readout] * (1000.0 / duration_ms)
+    return rows
+
+
+def gains_for_type_scope(graph, *, type_scope: tuple[str, ...], candidate: np.ndarray) -> np.ndarray:
+    """Expand frozen per-type gains to source-neuron multipliers without rewiring."""
+    values = np.asarray(candidate, dtype=np.float64)
+    if values.shape != (len(type_scope),) or not np.all(np.isfinite(values)):
+        raise ValueError("candidate must be a finite value for every frozen type")
+    gains = np.ones(len(graph.types), dtype=np.float64)
+    for cell_type, value in zip(type_scope, values):
+        gains[np.asarray(graph.types) == cell_type] = value
+    return gains
 
 
 def _require(path: Path, *, key: str, expected: str, label: str) -> dict:
@@ -38,7 +91,7 @@ def run_real_seed(
     *,
     parity: Path = RESULTS_DIR / "lif_engine_parity_v1.json",
     ladder: Path = RESULTS_DIR / "lif_memory_ladder_v1.json",
-    protocol: Path = RESULTS_DIR / "e1_v2_protocol_v3.json",
+    protocol: Path = DEFAULT_PROTOCOL,
     attestation: Path = RESULTS_DIR / "graph_weight_units_v1.json",
 ) -> dict:
     """Validate all frozen predecessors before the single real-core graph load."""
