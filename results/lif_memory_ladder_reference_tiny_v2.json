@@ -1,0 +1,33 @@
+{
+  "status": "PASSED",
+  "rung": "reference_tiny",
+  "nodes": 2,
+  "edges": 1,
+  "preflight": {
+    "status": "PASSED",
+    "soft_limit_mib": 6144,
+    "estimated_peak_mib": 0.001,
+    "components_mib": {
+      "connectivity": 0.0,
+      "neuron_state": 0.0,
+      "delay_events": 0.0,
+      "workspace": 0.0,
+      "safety_factor": 2.5
+    },
+    "assumptions": "sparse CSC, bounded event buckets, no dense adjacency"
+  },
+  "engine_id": "brian2_reference_2_5_1",
+  "codegen_target": "numpy",
+  "spike_counts": [
+    1,
+    1
+  ],
+  "spike_times_ms": [
+    [
+      0.2
+    ],
+    [
+      4.4
+    ]
+  ]
+}

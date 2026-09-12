@@ -1,0 +1,15 @@
+{
+  "status": "COMMAND_FAILED",
+  "exit_code": 1,
+  "memory_limit_mib": 8192,
+  "peak_rss_mib": 87.7,
+  "elapsed_seconds": 0.511,
+  "threads": 2,
+  "poll_seconds": 0.25,
+  "command": [
+    "./.reference-brian2/bin/python",
+    "src/run_reference_memory_smoke.py",
+    "--output",
+    "results/lif_memory_ladder_reference_tiny_v1.json"
+  ]
+}

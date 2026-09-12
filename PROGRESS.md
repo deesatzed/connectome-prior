@@ -279,6 +279,27 @@ ladder aggregation remain required.
 Next: add a tiny Brian2 memory-ladder smoke under the same guard, then
 aggregate only the completed receipts into a truthful ladder status.
 
+## 2026-09-12 — Task 12d: complete recorded memory ladder
+
+Status: passed for the defined six-rung ladder.
+
+- Brian2 tiny and induced-1,000 reference smokes passed in the pinned isolated
+  environment under `safe_run.py`, at 89.0 MiB and 265.1 MiB observed peak
+  RSS respectively. The first reference receipt-serialization attempt failed
+  safely at 87.7 MiB and remains preserved as evidence.
+- `results/lif_memory_ladder_v1.json` is an immutable passed aggregate of the
+  six successful sequential guarded rungs: sparse tiny/1k/5k/core and Brian2
+  tiny/1k. It requires each rung result, matching successful resource receipt,
+  and a peak below 8 GiB.
+- This gate does not claim that arbitrary Brian2 graph scales are safe; it
+  records only the explicitly measured rungs and retains the 6 GiB preflight
+  refusal plus 8 GiB hard process monitor for future scope changes.
+- Regression evidence: full production suite passed 78 tests (5 expected
+  Brian2-isolation skips), compilation and `git diff --check` passed.
+
+Next: expand the protocol freezer's completeness contract and freeze the
+E1-v2 protocol before any claim-bearing outcome is observed.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
