@@ -76,7 +76,7 @@ class CorePhaseZeroGateTests(unittest.TestCase):
             root = Path(tmp)
             expected = {
                 "degree": root / "hex_core_degree_v2_seed0.npz",
-                "cell_sign": root / "hex_core_cell_sign_v2_seed0.npz",
+                "cell_sign": root / "hex_core_cell_sign_v3_seed0.npz",
                 "er": root / "hex_core_er_v2_seed0.npz",
             }
             for name, path in expected.items():

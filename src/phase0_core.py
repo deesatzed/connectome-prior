@@ -22,6 +22,7 @@ from verify import report, verify
 
 
 ORDER = ("degree", "cell_sign", "er")
+NULL_VERSION = {"degree": 2, "cell_sign": 3, "er": 2}
 SEED = 0
 SWAPS_PER_EDGE = 10
 CORE_PATH = GRAPHS_DIR / "hex_core_v1.npz"
@@ -34,17 +35,17 @@ MANIFEST_PATH = RESULTS_DIR / "phase0_v2_manifest.json"
 def null_path(name: str, seed: int = SEED, graphs_dir: Path = GRAPHS_DIR) -> Path:
     if name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
-    return Path(graphs_dir) / f"hex_core_{name}_v2_seed{seed}.npz"
+    return Path(graphs_dir) / f"hex_core_{name}_v{NULL_VERSION[name]}_seed{seed}.npz"
 
 
 def receipt_path(name: str, seed: int = SEED, receipts_dir: Path = RESULTS_DIR) -> Path:
     if name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
-    return Path(receipts_dir) / f"phase0_core_{name}_v2_seed{seed}.json"
+    return Path(receipts_dir) / f"phase0_core_{name}_v{NULL_VERSION[name]}_seed{seed}.json"
 
 
 def resource_receipt_path(name: str, seed: int = SEED, receipts_dir: Path = RESULTS_DIR) -> Path:
-    return Path(receipts_dir) / f"phase0_core_{name}_v2_seed{seed}_resource.json"
+    return Path(receipts_dir) / f"phase0_core_{name}_v{NULL_VERSION[name]}_seed{seed}_resource.json"
 
 
 def require_signal_gate(path: Path = SIGNAL_GATE) -> dict:
