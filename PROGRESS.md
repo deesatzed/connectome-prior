@@ -201,6 +201,27 @@ claim-bearing runner or frozen protocol.
 Next: Task 12 — make resource preflight and progressive memory ladders reject
 unsafe configurations, then bind all primitives into the frozen protocol.
 
+## 2026-09-12 — Task 12a: resource and ridge refusal primitives
+
+Status: preflight/solver safety primitives complete; sequential memory-ladder
+evidence remains required.
+
+- `preflight_lif` estimates sparse connectivity, neuron state, bounded delayed
+  arrivals, workspace, and a 2.5x safety factor without allocating workload
+  arrays. It rejects dense connectivity and any predicted peak above 6,144 MiB.
+- `ridge_solver_kind` now makes the dual formulation mandatory whenever
+  features exceed samples and explicitly refuses a forced primal,
+  feature-square solve.
+- TDD evidence: preflight imports first failed because the module was absent;
+  focused refusal and ridge tests then passed. The production suite passed 72
+  tests (5 expected Brian2-isolation skips), compilation and `git diff --check`
+  passed.
+- No memory-ladder rung or graph-loading workload has run in this checkpoint;
+  the ladder must use separate guarded processes and immutable receipts.
+
+Next: implement the sequential ladder runner and execute only its tiny fixture
+rung after its own preflight passes.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

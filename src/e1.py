@@ -63,6 +63,22 @@ SIGNAL_GATE_MARGIN = 0.05
 NULL_ORDER = ["degree", "signshuf", "er"]
 
 
+class RidgeMemoryError(RuntimeError):
+    """A request would allocate a prohibited feature-by-feature ridge system."""
+
+
+def ridge_solver_kind(*, samples: int, features: int, requested: str | None = None) -> str:
+    """Select the only safe ridge formulation for the declared matrix shape."""
+    if samples <= 0 or features <= 0:
+        raise ValueError("samples and features must be positive")
+    safe = "dual" if features > samples else "primal"
+    if requested is not None and requested != safe:
+        if requested == "primal" and features > samples:
+            raise RidgeMemoryError("feature-square primal ridge is prohibited when features exceed samples")
+        raise ValueError(f"requested {requested!r} conflicts with required {safe!r} solver")
+    return safe
+
+
 def passes_signal_gate(result, margin=SIGNAL_GATE_MARGIN):
     """Whether the largest real-graph training split beats chance materially."""
     summary = result.get("summary", {})
@@ -95,7 +111,7 @@ def ridge_fit(X, y, n_classes, alpha=RIDGE_ALPHA):
     """Closed-form multiclass ridge on one-hot targets."""
     Xb = np.hstack([X, np.ones((len(X), 1), dtype=np.float32)])
     Y = np.eye(n_classes, dtype=np.float32)[y]
-    if Xb.shape[1] > Xb.shape[0]:
+    if ridge_solver_kind(samples=Xb.shape[0], features=Xb.shape[1]) == "dual":
         # Dual ridge: solve an n_samples square system. The primal form would
         # allocate n_features^2; at 89,390 connectome features that is ~30 GiB
         # per float32 matrix before solver workspaces.
