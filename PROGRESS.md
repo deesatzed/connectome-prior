@@ -242,6 +242,22 @@ are not represented as passed.
 Next: implement the frozen protocol receipt, which must refuse to claim a
 frozen state until the complete parity and memory-ladder predecessors exist.
 
+## 2026-09-12 — Task 13a: fail-closed protocol freezer
+
+Status: refusal behavior complete; no E1-v2 protocol has been frozen.
+
+- Added `freeze_protocol`, which refuses to write an output when either the
+  exact passed parity receipt or a complete passed memory-ladder receipt is
+  absent. It also refuses overwrite before reading any input.
+- The current partial tiny ladder is intentionally insufficient: the required
+  `results/lif_memory_ladder_v1.json` does not exist, so a frozen protocol
+  cannot be truthfully created yet.
+- TDD evidence: the focused test first failed because the freezer module was
+  absent, then passed by proving the missing-ladder refusal leaves no output.
+
+Next: define and execute the remaining sequential ladder rungs, or stop at a
+preflight/resource failure; only then can protocol completeness be evaluated.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
