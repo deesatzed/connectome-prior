@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
 
 from hex_core import load_core, save_core
+from attest_graph_units import attested_unit
 from nulls import BUILDERS
 from substrate import GRAPHS_DIR, RESULTS_DIR
 from verify import report, verify
@@ -24,6 +25,7 @@ ORDER = ("degree", "cell_sign", "er")
 SEED = 0
 SWAPS_PER_EDGE = 10
 CORE_PATH = GRAPHS_DIR / "hex_core_v1.npz"
+ATTESTATION = RESULTS_DIR / "graph_weight_units_v1.json"
 SIGNAL_GATE = RESULTS_DIR / "e1_v2_signal_gate.json"
 TOPOLOGY_SEEDS = (0, 1)
 MANIFEST_PATH = RESULTS_DIR / "phase0_v2_manifest.json"
@@ -111,6 +113,11 @@ def write_receipt(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2) + "\n")
 
 
+def _load_attested_core(path: Path = CORE_PATH, attestation: Path = ATTESTATION):
+    receipt = json.loads(Path(attestation).read_text())
+    return load_core(path, attested_weight_unit=attested_unit(path, receipt))
+
+
 def build_one(
     name: str,
     *,
@@ -129,7 +136,7 @@ def build_one(
     require_predecessors(name, receipts_dir)
     refuse_existing_output(name, seed, graphs_dir, receipts_dir)
 
-    real = load_core(core_path)
+    real = _load_attested_core(core_path)
     kwargs = {"seed": seed}
     if name == "degree":
         kwargs["swaps_per_edge"] = SWAPS_PER_EDGE
