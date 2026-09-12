@@ -29,7 +29,7 @@ CORE_PATH = GRAPHS_DIR / "hex_core_v1.npz"
 ATTESTATION = RESULTS_DIR / "graph_weight_units_v1.json"
 SIGNAL_GATE = RESULTS_DIR / "e1_v2_signal_gate.json"
 TOPOLOGY_SEEDS = (0, 1)
-MANIFEST_PATH = RESULTS_DIR / "phase0_v2_manifest.json"
+MANIFEST_PATH = RESULTS_DIR / "e1_v2_null_manifest.json"
 
 
 def null_path(name: str, seed: int = SEED, graphs_dir: Path = GRAPHS_DIR) -> Path:
@@ -197,45 +197,64 @@ def finalize(
     graphs_dir: Path = GRAPHS_DIR,
     receipts_dir: Path = RESULTS_DIR,
     manifest_path: Path = MANIFEST_PATH,
+    topology_seeds: tuple[int, ...] = TOPOLOGY_SEEDS,
 ) -> dict:
-    """Reload all ordered nulls and freeze the all-or-nothing v2 manifest."""
+    """Reload all frozen topology-seed nulls and freeze their manifest."""
     require_signal_gate(signal_gate)
+    if tuple(topology_seeds) != TOPOLOGY_SEEDS:
+        raise ValueError("finalize requires exactly the frozen topology seeds")
     if manifest_path.exists():
         raise FileExistsError(f"refusing to overwrite manifest: {manifest_path}")
 
-    real = load_core(core_path)
+    real = _load_attested_core(core_path)
     null_receipts = {}
     all_checks = {}
     for name in ORDER:
-        receipt_file = receipt_path(name, SEED, receipts_dir)
-        if not receipt_file.exists():
-            raise PermissionError(f"cannot finalize: missing {name} receipt")
-        receipt = json.loads(receipt_file.read_text())
-        if receipt.get("gate") != "PASSED" or receipt.get("null") != name:
-            raise PermissionError(f"cannot finalize: {name} receipt is not PASSED")
+        null_receipts[name] = {}
+        all_checks[name] = {}
+        for seed in topology_seeds:
+            receipt_file = receipt_path(name, seed, receipts_dir)
+            if not receipt_file.exists():
+                raise PermissionError(f"cannot finalize: missing {name} seed {seed} receipt")
+            receipt = json.loads(receipt_file.read_text())
+            if (
+                receipt.get("gate") != "PASSED"
+                or receipt.get("null") != name
+                or receipt.get("seed") != seed
+            ):
+                raise PermissionError(
+                    f"cannot finalize: {name} seed {seed} receipt is not PASSED"
+                )
 
-        artifact = null_path(name, SEED, graphs_dir)
-        if sha256_file(artifact) != receipt.get("artifact_sha256"):
-            raise ValueError(f"cannot finalize: {name} artifact hash mismatch")
-        graph = load_core(artifact)
-        checks = verify(graph, real)
-        if not report(checks, f"final core {name}"):
-            raise RuntimeError(f"cannot finalize: {name} reload verification failed")
+            artifact = null_path(name, seed, graphs_dir)
+            if sha256_file(artifact) != receipt.get("artifact_sha256"):
+                raise ValueError(f"cannot finalize: {name} seed {seed} artifact hash mismatch")
+            graph = load_core(artifact)
+            checks = verify(graph, real)
+            if not report(checks, f"final core {name} seed {seed}"):
+                raise RuntimeError(
+                    f"cannot finalize: {name} seed {seed} reload verification failed"
+                )
 
-        resource_file = resource_receipt_path(name, SEED, receipts_dir)
-        if not resource_file.exists():
-            raise PermissionError(f"cannot finalize: missing {name} resource receipt")
-        resource = json.loads(resource_file.read_text())
-        if resource.get("exit_code") != 0:
-            raise PermissionError(f"cannot finalize: {name} guarded run did not pass")
-        null_receipts[name] = {**receipt, "resource": resource}
-        all_checks[name] = checks_json(checks)
-        del graph
+            resource_file = resource_receipt_path(name, seed, receipts_dir)
+            if not resource_file.exists():
+                raise PermissionError(
+                    f"cannot finalize: missing {name} seed {seed} resource receipt"
+                )
+            resource = json.loads(resource_file.read_text())
+            if resource.get("exit_code") != 0:
+                raise PermissionError(
+                    f"cannot finalize: {name} seed {seed} guarded run did not pass"
+                )
+            null_receipts[name][str(seed)] = {**receipt, "resource": resource}
+            all_checks[name][str(seed)] = checks_json(checks)
+            del graph
 
     manifest = {
-        "phase": "core-only Phase 0 v2",
+        "phase": "E1-v2 bounded-core null set",
         "gate": "PASSED",
         "order": list(ORDER),
+        "topology_seeds": list(topology_seeds),
         "core": {
             "artifact": str(core_path),
             "sha256": sha256_file(core_path),
@@ -247,7 +266,7 @@ def finalize(
         "verification": all_checks,
     }
     write_receipt(manifest_path, manifest)
-    print(f"PHASE0_V2_GATE=PASSED manifest={manifest_path}", flush=True)
+    print(f"E1_V2_NULL_GATE=PASSED manifest={manifest_path}", flush=True)
     return manifest
 
 

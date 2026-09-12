@@ -1,4 +1,5 @@
 import importlib.util
+import inspect
 import json
 import tempfile
 import unittest
@@ -24,6 +25,12 @@ class CorePhaseZeroGateTests(unittest.TestCase):
         module = load_module()
         self.assertEqual(module.SIGNAL_GATE.name, "e1_v2_signal_gate.json")
         self.assertEqual(module.TOPOLOGY_SEEDS, (0, 1))
+
+    def test_finalizer_targets_new_e1_v2_manifest_for_every_frozen_topology_seed(self):
+        module = load_module()
+        self.assertEqual(module.MANIFEST_PATH.name, "e1_v2_null_manifest.json")
+        parameter = inspect.signature(module.finalize).parameters["topology_seeds"]
+        self.assertEqual(parameter.default, module.TOPOLOGY_SEEDS)
     def test_cli_accepts_an_explicit_topology_seed(self):
         module = load_module()
         self.assertEqual(module.parse_args(["--null", "degree", "--seed", "9"]).seed, 9)
