@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+import json
 from pathlib import Path
 from unittest import mock
 
@@ -27,6 +28,24 @@ class E1V2SignalTests(unittest.TestCase):
             with mock.patch.object(module, "load_core") as loader:
                 with self.assertRaises((FileNotFoundError, PermissionError)):
                     module.run_real_seed(0, parity=root / "missing", ladder=root / "missing", protocol=root / "missing", attestation=root / "missing")
+            loader.assert_not_called()
+
+    def test_undeclared_seed_blocks_before_any_graph_loader(self):
+        import e1_v2_signal as module
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            parity = root / "parity.json"
+            ladder = root / "ladder.json"
+            protocol = root / "protocol.json"
+            attestation = root / "attestation.json"
+            parity.write_text(json.dumps({"gate": "PASSED"}))
+            ladder.write_text(json.dumps({"gate": "PASSED"}))
+            protocol.write_text(json.dumps({"status": "FROZEN", "protocol": {"paired_seeds": [0]}}))
+            attestation.write_text(json.dumps({"status": "ATTESTED"}))
+            with mock.patch.object(module, "load_core") as loader:
+                with self.assertRaisesRegex(ValueError, "not declared"):
+                    module.run_real_seed(99, parity=parity, ladder=ladder, protocol=protocol, attestation=attestation)
             loader.assert_not_called()
 
     def test_source_has_no_null_loader_or_null_graph_argument(self):

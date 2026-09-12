@@ -124,6 +124,8 @@ def run_real_seed(
     _require(parity, key="gate", expected="PASSED", label="engine parity")
     _require(ladder, key="gate", expected="PASSED", label="memory ladder")
     frozen = _require(protocol, key="status", expected="FROZEN", label="E1-v2 protocol")
+    if seed not in frozen["protocol"].get("paired_seeds", ()):
+        raise ValueError(f"seed {seed} is not declared by the frozen paired-seed protocol")
     attested = _require(attestation, key="status", expected="ATTESTED", label="graph unit attestation")
     core_path = GRAPHS_DIR / "hex_core_v1.npz"
     unit = attested_unit(core_path, attested)
