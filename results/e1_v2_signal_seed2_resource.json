@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "memory_limit_mib": 8192,
+  "peak_rss_mib": 541.0,
+  "elapsed_seconds": 732.193,
+  "threads": 2,
+  "poll_seconds": 0.25,
+  "command": [
+    "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+    "src/e1_v2_signal.py",
+    "--seed",
+    "2",
+    "--output",
+    "results/e1_v2_signal_seed2.json"
+  ]
+}
