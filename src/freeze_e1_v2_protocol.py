@@ -17,13 +17,24 @@ def _load_passed(path: Path, *, field: str, value: str, label: str) -> dict:
     return receipt
 
 
-def freeze_protocol(*, output: Path, parity_receipt: Path, memory_ladder_receipt: Path) -> dict:
+REQUIRED_PROTOCOL_FIELDS = (
+    "graph_hashes", "retained_input_coverage", "stimulus_adapter", "gain_parameterization",
+    "optimizer", "optimizer_budget", "splits", "paired_seeds", "topology_null_seeds",
+    "baselines", "primary_endpoint", "uncertainty_method", "abort_rules", "resource_ladder",
+)
+
+
+def freeze_protocol(*, output: Path, parity_receipt: Path, memory_ladder_receipt: Path, protocol: dict | None = None) -> dict:
     """Refuse protocol creation until exact immutable predecessor gates pass."""
     output = Path(output)
     if output.exists():
         raise FileExistsError(f"refusing to overwrite frozen protocol: {output}")
     parity = _load_passed(parity_receipt, field="gate", value="PASSED", label="engine parity")
     ladder = _load_passed(memory_ladder_receipt, field="gate", value="PASSED", label="memory ladder")
+    protocol = protocol or {}
+    missing = [field for field in REQUIRED_PROTOCOL_FIELDS if field not in protocol]
+    if missing:
+        raise ValueError("protocol is missing required fields: " + ", ".join(missing))
     payload = {
         "status": "FROZEN",
         "predecessors": {
@@ -32,6 +43,7 @@ def freeze_protocol(*, output: Path, parity_receipt: Path, memory_ladder_receipt
         },
         "engine_parity": parity,
         "memory_ladder": ladder,
+        "protocol": protocol,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2) + "\n")
