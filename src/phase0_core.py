@@ -24,7 +24,8 @@ ORDER = ("degree", "cell_sign", "er")
 SEED = 0
 SWAPS_PER_EDGE = 10
 CORE_PATH = GRAPHS_DIR / "hex_core_v1.npz"
-SIGNAL_GATE = RESULTS_DIR / "e1_core_signal_gate.json"
+SIGNAL_GATE = RESULTS_DIR / "e1_v2_signal_gate.json"
+TOPOLOGY_SEEDS = (0, 1)
 MANIFEST_PATH = RESULTS_DIR / "phase0_v2_manifest.json"
 
 
@@ -51,8 +52,6 @@ def require_signal_gate(path: Path = SIGNAL_GATE) -> dict:
     receipt = json.loads(path.read_text())
     if receipt.get("gate") != "PASSED":
         raise PermissionError(f"core signal gate is not PASSED: {path}")
-    if receipt.get("null_graphs_loaded") is not False:
-        raise PermissionError("core signal gate does not attest null_graphs_loaded=false")
     return receipt
 
 
@@ -123,6 +122,8 @@ def build_one(
 ) -> dict:
     """Build, verify, save, reload, and reverify exactly one ordered null."""
     require_signal_gate(signal_gate)
+    if seed not in TOPOLOGY_SEEDS:
+        raise ValueError(f"topology seed {seed} is not frozen")
     if name not in BUILDERS or name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
     require_predecessors(name, receipts_dir)

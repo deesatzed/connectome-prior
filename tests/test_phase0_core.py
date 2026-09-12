@@ -20,6 +20,10 @@ def load_module():
 
 
 class CorePhaseZeroGateTests(unittest.TestCase):
+    def test_uses_e1_v2_signal_gate_and_accepts_frozen_topology_seed(self):
+        module = load_module()
+        self.assertEqual(module.SIGNAL_GATE.name, "e1_v2_signal_gate.json")
+        self.assertEqual(module.TOPOLOGY_SEEDS, (0, 1))
     def test_cli_accepts_an_explicit_topology_seed(self):
         module = load_module()
         self.assertEqual(module.parse_args(["--null", "degree", "--seed", "9"]).seed, 9)
