@@ -142,7 +142,12 @@ def sign_shuffled(g: Graph, seed: int = 0) -> Graph:
 def cell_sign_shuffled(g: Graph, seed: int = 0) -> Graph:
     """Shuffle biological E/I identities across neurons, not individual edges."""
     rng = np.random.default_rng(seed)
-    new_sign = rng.permutation(g.sign.copy()).astype(g.sign.dtype, copy=False)
+    # Unknown/zero-sign neurons cannot become an E/I source: assigning one to
+    # an outgoing column would erase its weight magnitudes. Shuffle only the
+    # biological E/I identities of neurons which actually emit synapses.
+    new_sign = g.sign.copy()
+    eligible = np.flatnonzero((g.sign != 0) & (g.out_degree() > 0))
+    new_sign[eligible] = rng.permutation(new_sign[eligible])
     csr = g.csr.copy()
     csr.data = (np.abs(csr.data) * new_sign[csr.indices]).astype(csr.data.dtype)
     original_counts = {"excitatory": int((g.sign > 0).sum()), "inhibitory": int((g.sign < 0).sum())}
