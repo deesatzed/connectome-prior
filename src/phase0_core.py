@@ -57,11 +57,11 @@ def require_signal_gate(path: Path = SIGNAL_GATE) -> dict:
     return receipt
 
 
-def require_predecessors(name: str, receipts_dir: Path = RESULTS_DIR) -> None:
+def require_predecessors(name: str, receipts_dir: Path = RESULTS_DIR, *, seed: int = SEED) -> None:
     if name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
     for predecessor in ORDER[: ORDER.index(name)]:
-        path = receipt_path(predecessor, SEED, receipts_dir)
+        path = receipt_path(predecessor, seed, receipts_dir)
         if not path.exists():
             raise PermissionError(
                 f"{name} is locked until {predecessor} has a PASSED receipt"
@@ -133,7 +133,7 @@ def build_one(
         raise ValueError(f"topology seed {seed} is not frozen")
     if name not in BUILDERS or name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
-    require_predecessors(name, receipts_dir)
+    require_predecessors(name, receipts_dir, seed=seed)
     refuse_existing_output(name, seed, graphs_dir, receipts_dir)
 
     real = _load_attested_core(core_path)
