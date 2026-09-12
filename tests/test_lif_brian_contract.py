@@ -65,6 +65,26 @@ class BrianReferenceContractTests(unittest.TestCase):
         self.assertLessEqual(result["spike_times_ms"][0][0], 1.0)
         self.assertEqual(result["codegen_target"], "numpy")
 
+    def test_reference_engine_allows_an_empty_sparse_fixture(self) -> None:
+        from lif_brian import BrianReferenceLIF
+
+        graph = graph_with_weight()
+        graph = Graph(
+            name=graph.name,
+            csr=sp.csr_matrix((2, 2)),
+            bodies=graph.bodies,
+            types=graph.types,
+            superclass=graph.superclass,
+            subclass=graph.subclass,
+            nt=graph.nt,
+            sign=graph.sign,
+            weight_unit=graph.weight_unit,
+            provenance=graph.provenance,
+        )
+        result = BrianReferenceLIF(graph).run_scripted_events(events=[], duration_ms=1.0)
+
+        self.assertEqual(result["spike_counts"].tolist(), [0, 0])
+
 
 if __name__ == "__main__":
     unittest.main()

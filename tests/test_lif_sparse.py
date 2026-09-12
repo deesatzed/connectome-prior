@@ -112,6 +112,7 @@ class SparseAlphaLIFTests(unittest.TestCase):
         )
 
         times = result["spike_times_ms"][0]
+        self.assertEqual(result["spike_counts"].tolist(), [1, 0])
         self.assertTrue(np.all(np.diff(times) >= AlphaLIFParams().refractory_ms))
 
     def test_inhibitory_direct_event_does_not_create_a_spike(self) -> None:

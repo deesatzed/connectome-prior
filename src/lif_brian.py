@@ -94,8 +94,14 @@ class BrianReferenceLIF:
             clock=clock,
         )
         coo = self.graph.csr.tocoo()
-        recurrent.connect(i=coo.col, j=coo.row)
-        recurrent.w = coo.data.astype(np.float64) * mV
+        # Brian2 2.5.1 reduces the supplied index arrays internally, so an
+        # explicit connect call for an empty sparse graph is invalid.  The
+        # unconnected Synapses object is the correct zero-edge representation.
+        if coo.nnz:
+            recurrent.connect(i=coo.col, j=coo.row)
+            recurrent.w = coo.data.astype(np.float64) * mV
+        else:
+            recurrent.active = False
 
         monitored = SpikeMonitor(neurons)
         network_objects = [neurons, recurrent, monitored]

@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "memory_limit_mib": 8192,
+  "peak_rss_mib": 101.8,
+  "elapsed_seconds": 1.023,
+  "threads": 2,
+  "poll_seconds": 0.25,
+  "command": [
+    "./.reference-brian2/bin/python",
+    "src/verify_engine_parity.py",
+    "--output",
+    "results/lif_engine_parity_v1.json"
+  ]
+}

@@ -107,6 +107,30 @@ Next: Task 8 — compare every named deterministic fixture with the pinned
 Brian2 reference under a guarded, immutable parity receipt. No graph-scale
 work is authorized until that gate passes.
 
+## 2026-09-12 — Task 8: Brian2/sparse semantic parity
+
+Status: complete for the fixture-level semantic gate.
+
+- Added `verify_engine_parity.py`, which sends a single hashed graph and event
+  stream to both engines and refuses a fixture if counts, spike times (beyond
+  0.1 ms), parameter dictionaries, graph/event hashes, or the pinned Brian2
+  version differ.
+- The immutable receipt `results/lif_engine_parity_v1.json` records a passed
+  gate for quiet, excitatory-chain, inhibitory-cancellation,
+  refractory-arrival, simultaneous-input, and recurrent-loop fixtures.
+- The parity work found and repaired two real adapter defects: Brian2 must
+  deactivate a zero-edge `Synapses` object, and sparse direct arrivals during
+  refractory must not survive to create a delayed phantom spike.
+- Guarded receipt `results/lif_engine_parity_v1_resource.json` records exit 0,
+  101.8 MiB peak RSS, two forced numeric threads, and the 8 GiB ceiling.
+- Regression evidence: production Python passed 58 tests (5 expected isolated
+  Brian2 skips), the pinned reference environment passed all 4 adapter tests,
+  source/test compilation passed, and `git diff --check` passed.
+
+Next: Task 9 — version stimulus adapters and repair null-model causal
+contracts. The parity result licenses only the named tiny fixtures; it does
+not authorize full-graph or null-batch execution.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

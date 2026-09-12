@@ -109,7 +109,10 @@ class SparseAlphaLIF:
             for targets, values in pending.pop(step, ()):
                 np.add.at(g, targets, values)
             for target, amplitude in event_schedule.get(step, ()):
-                v[target] += amplitude
+                # Brian2's ``unless refractory`` state is protected from this
+                # direct event pathway until the refractory interval ends.
+                if refractory_until[target] <= step:
+                    v[target] += amplitude
 
         return {
             "engine_id": self.engine_id,
