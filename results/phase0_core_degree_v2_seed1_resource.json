@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "memory_limit_mib": 8192,
+  "peak_rss_mib": 220.3,
+  "elapsed_seconds": 3.066,
+  "threads": 2,
+  "poll_seconds": 0.25,
+  "command": [
+    "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+    "src/phase0_core.py",
+    "--null",
+    "degree",
+    "--seed",
+    "1"
+  ]
+}
