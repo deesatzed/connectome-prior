@@ -1,0 +1,14 @@
+{
+  "name": "degree",
+  "provenance": {
+    "loaded_from": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/_cache/degree.npz",
+    "kind": "null",
+    "method": "double-edge swap",
+    "seed": 0,
+    "swaps_attempted": 102280000,
+    "swaps_accepted": 101472575,
+    "acceptance_rate": 0.9921,
+    "preserves": "in-degree, out-degree, weight multiset, type labels",
+    "destroys": "which-connects-to-which"
+  }
+}

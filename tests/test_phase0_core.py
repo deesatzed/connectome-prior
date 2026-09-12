@@ -1,0 +1,103 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+MODULE_PATH = PROJECT / "src" / "phase0_core.py"
+
+
+def load_module():
+    if not MODULE_PATH.exists():
+        return None
+    spec = importlib.util.spec_from_file_location("phase0_core", MODULE_PATH)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class CorePhaseZeroGateTests(unittest.TestCase):
+    def test_missing_signal_receipt_prevents_builder_call(self):
+        module = load_module()
+        self.assertIsNotNone(module, "phase0_core.py is missing")
+        builder = mock.Mock()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with mock.patch.object(module, "BUILDERS", {"degree": builder}):
+                with self.assertRaisesRegex(FileNotFoundError, "signal gate"):
+                    module.build_one(
+                        "degree",
+                        signal_gate=root / "missing.json",
+                        core_path=root / "core.npz",
+                        graphs_dir=root / "graphs",
+                        receipts_dir=root / "results",
+                    )
+
+        builder.assert_not_called()
+
+    def test_blocked_signal_receipt_prevents_builder_call(self):
+        module = load_module()
+        self.assertIsNotNone(module, "phase0_core.py is missing")
+        builder = mock.Mock()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gate = root / "signal.json"
+            gate.write_text(json.dumps({"gate": "BLOCKED"}))
+            with mock.patch.object(module, "BUILDERS", {"degree": builder}):
+                with self.assertRaisesRegex(PermissionError, "not PASSED"):
+                    module.build_one(
+                        "degree",
+                        signal_gate=gate,
+                        core_path=root / "core.npz",
+                        graphs_dir=root / "graphs",
+                        receipts_dir=root / "results",
+                    )
+
+        builder.assert_not_called()
+
+    def test_paths_are_versioned_and_existing_output_is_rejected(self):
+        module = load_module()
+        self.assertIsNotNone(module, "phase0_core.py is missing")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            expected = {
+                "degree": root / "hex_core_degree_v1.npz",
+                "signshuf": root / "hex_core_signshuf_v1.npz",
+                "er": root / "hex_core_er_v1.npz",
+            }
+            for name, path in expected.items():
+                self.assertEqual(module.null_path(name, root), path)
+
+            expected["degree"].touch()
+            with self.assertRaisesRegex(FileExistsError, "refusing to overwrite"):
+                module.refuse_existing_output("degree", root, root / "results")
+
+    def test_predecessors_are_required_in_serial_order(self):
+        module = load_module()
+        self.assertIsNotNone(module, "phase0_core.py is missing")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            results = root / "results"
+            results.mkdir()
+
+            module.require_predecessors("degree", results)
+            with self.assertRaisesRegex(PermissionError, "degree"):
+                module.require_predecessors("signshuf", results)
+
+            (results / "phase0_core_degree_v1.json").write_text(
+                json.dumps({"gate": "PASSED", "null": "degree"})
+            )
+            module.require_predecessors("signshuf", results)
+            with self.assertRaisesRegex(PermissionError, "signshuf"):
+                module.require_predecessors("er", results)
+
+
+if __name__ == "__main__":
+    unittest.main()

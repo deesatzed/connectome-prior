@@ -1,0 +1,11 @@
+{
+  "name": "er",
+  "provenance": {
+    "loaded_from": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/_cache/er.npz",
+    "kind": "null",
+    "method": "Erdos-Renyi, matched density",
+    "seed": 0,
+    "preserves": "node count, edge count, weight multiset, type labels",
+    "destroys": "degree heterogeneity, topology"
+  }
+}

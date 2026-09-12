@@ -1,0 +1,242 @@
+{
+  "phase": 0,
+  "seed": 0,
+  "swaps_per_edge": 10,
+  "real": {
+    "n": 165122,
+    "nnz": 10228000,
+    "n_types": 11914,
+    "weight_fingerprint": "8370f0721a637436",
+    "provenance": {
+      "source": "MaleCNS v1.0 minconf-0.5, via flycoinrh build_graph.py",
+      "upstream_path": "/Volumes/WS4TB/cosflyBU/flycoinrh/build/graph.npz",
+      "license": "CC-BY 4.0 (HHMI Janelia FlyEM, Cambridge Connectomics, Google Research)",
+      "kind": "measured"
+    },
+    "note": "not copied into this project; read-only upstream input"
+  },
+  "nulls": {
+    "degree": {
+      "provenance": {
+        "loaded_from": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/_cache/degree.npz",
+        "kind": "null",
+        "method": "double-edge swap",
+        "seed": 0,
+        "swaps_attempted": 102280000,
+        "swaps_accepted": 101472575,
+        "acceptance_rate": 0.9921,
+        "preserves": "in-degree, out-degree, weight multiset, type labels",
+        "destroys": "which-connects-to-which"
+      },
+      "build_seconds": null
+    },
+    "signshuf": {
+      "provenance": {
+        "loaded_from": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/_cache/signshuf.npz",
+        "kind": "null",
+        "method": "edge-sign permutation",
+        "seed": 0,
+        "preserves": "topology, weight magnitudes, global E/I edge ratio, type labels",
+        "destroys": "which connections are excitatory vs inhibitory"
+      },
+      "build_seconds": null
+    },
+    "er": {
+      "provenance": {
+        "loaded_from": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/_cache/er.npz",
+        "kind": "null",
+        "method": "Erdos-Renyi, matched density",
+        "seed": 0,
+        "preserves": "node count, edge count, weight multiset, type labels",
+        "destroys": "degree heterogeneity, topology"
+      },
+      "build_seconds": null
+    }
+  },
+  "verification": {
+    "real": [
+      {
+        "check": "node count matches",
+        "ok": true,
+        "detail": "165,122 vs 165,122"
+      },
+      {
+        "check": "edge count matches",
+        "ok": true,
+        "detail": "10,228,000 vs 10,228,000"
+      },
+      {
+        "check": "no self-loops introduced",
+        "ok": true,
+        "detail": "42 vs 42 in real"
+      },
+      {
+        "check": "no duplicate edges",
+        "ok": true,
+        "detail": "0 dupes"
+      },
+      {
+        "check": "weight multiset preserved (signed)",
+        "ok": true,
+        "detail": "8370f0721a637436 vs 8370f0721a637436"
+      },
+      {
+        "check": "type labels shared",
+        "ok": true,
+        "detail": "11,914 types"
+      }
+    ],
+    "degree": [
+      {
+        "check": "node count matches",
+        "ok": true,
+        "detail": "165,122 vs 165,122"
+      },
+      {
+        "check": "edge count matches",
+        "ok": true,
+        "detail": "10,228,000 vs 10,228,000"
+      },
+      {
+        "check": "no self-loops introduced",
+        "ok": true,
+        "detail": "0 vs 42 in real"
+      },
+      {
+        "check": "no duplicate edges",
+        "ok": true,
+        "detail": "0 dupes"
+      },
+      {
+        "check": "weight multiset preserved (signed)",
+        "ok": true,
+        "detail": "8370f0721a637436 vs 8370f0721a637436"
+      },
+      {
+        "check": "type labels shared",
+        "ok": true,
+        "detail": "11,914 types"
+      },
+      {
+        "check": "out-degree preserved exactly",
+        "ok": true,
+        "detail": "elementwise"
+      },
+      {
+        "check": "in-degree preserved exactly",
+        "ok": true,
+        "detail": "elementwise"
+      },
+      {
+        "check": "rewiring is substantial",
+        "ok": true,
+        "detail": "0.2903% of edges still in original position"
+      },
+      {
+        "check": "swap budget >= 10x nnz",
+        "ok": true,
+        "detail": "102,280,000 attempted, acceptance 99.21%"
+      }
+    ],
+    "signshuf": [
+      {
+        "check": "node count matches",
+        "ok": true,
+        "detail": "165,122 vs 165,122"
+      },
+      {
+        "check": "edge count matches",
+        "ok": true,
+        "detail": "10,228,000 vs 10,228,000"
+      },
+      {
+        "check": "no self-loops introduced",
+        "ok": true,
+        "detail": "42 vs 42 in real"
+      },
+      {
+        "check": "no duplicate edges",
+        "ok": true,
+        "detail": "0 dupes"
+      },
+      {
+        "check": "weight multiset preserved (magnitudes)",
+        "ok": true,
+        "detail": "ec70abe32336bf76 vs ec70abe32336bf76"
+      },
+      {
+        "check": "type labels shared",
+        "ok": true,
+        "detail": "11,914 types"
+      },
+      {
+        "check": "topology identical",
+        "ok": true,
+        "detail": "indices and indptr"
+      },
+      {
+        "check": "global E/I edge ratio preserved",
+        "ok": true,
+        "detail": "6,268,194E / 3,959,806I"
+      },
+      {
+        "check": "sign assignment destroyed",
+        "ok": true,
+        "detail": "47.4% of edges changed sign"
+      },
+      {
+        "check": "magnitudes untouched",
+        "ok": true,
+        "detail": "elementwise |w|"
+      }
+    ],
+    "er": [
+      {
+        "check": "node count matches",
+        "ok": true,
+        "detail": "165,122 vs 165,122"
+      },
+      {
+        "check": "edge count matches",
+        "ok": true,
+        "detail": "10,228,000 vs 10,228,000"
+      },
+      {
+        "check": "no self-loops introduced",
+        "ok": true,
+        "detail": "0 vs 42 in real"
+      },
+      {
+        "check": "no duplicate edges",
+        "ok": true,
+        "detail": "0 dupes"
+      },
+      {
+        "check": "weight multiset preserved (signed)",
+        "ok": true,
+        "detail": "8370f0721a637436 vs 8370f0721a637436"
+      },
+      {
+        "check": "type labels shared",
+        "ok": true,
+        "detail": "11,914 types"
+      },
+      {
+        "check": "degree heterogeneity reduced",
+        "ok": true,
+        "detail": "std 7.8 vs real 100.6"
+      },
+      {
+        "check": "max degree reduced",
+        "ok": true,
+        "detail": "max 103 vs real 9,181"
+      },
+      {
+        "check": "mean degree matches",
+        "ok": true,
+        "detail": "61.94 vs 61.94"
+      }
+    ]
+  },
+  "gate": "PASSED"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "er",
+  "provenance": {
+    "kind": "null",
+    "method": "Erdos-Renyi, matched density",
+    "seed": 0,
+    "preserves": "node count, edge count, weight multiset, type labels",
+    "destroys": "degree heterogeneity, topology"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "degree",
+  "provenance": {
+    "kind": "null",
+    "method": "double-edge swap",
+    "seed": 0,
+    "swaps_attempted": 2505920,
+    "swaps_accepted": 2489582,
+    "acceptance_rate": 0.9935,
+    "preserves": "in-degree, out-degree, presynaptic sign, weight multiset, type labels",
+    "destroys": "which-connects-to-which"
+  }
+}

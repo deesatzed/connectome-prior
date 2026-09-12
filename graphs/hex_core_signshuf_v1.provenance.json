@@ -1,0 +1,10 @@
+{
+  "name": "signshuf",
+  "provenance": {
+    "kind": "null",
+    "method": "edge-sign permutation",
+    "seed": 0,
+    "preserves": "topology, weight magnitudes, global E/I edge ratio, type labels",
+    "destroys": "which connections are excitatory vs inhibitory"
+  }
+}

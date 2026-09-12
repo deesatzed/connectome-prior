@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+graphs/_cache/
+results/*.log
+*.npz
+!graphs/*.provenance.json
+graphs/*.npz
+results/*.json
+!results/phase0_manifest.json
