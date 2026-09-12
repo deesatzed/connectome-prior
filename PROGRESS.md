@@ -435,6 +435,19 @@ Next: compose this helper with frozen candidates and sparse features in the
 real-only runner, retaining explicit receipt and preflight checks before the
 first guarded core seed.
 
+## 2026-09-12 — Seed-admission guard
+
+Status: complete for runner admission; no graph was loaded.
+
+- `run_real_seed` now rejects any seed not present in the active frozen
+  `paired_seeds` list before graph-unit attestation or graph loading.
+- TDD evidence: the focused test initially reached unit attestation for seed
+  99; it now receives the expected declared-seed refusal and proves no graph
+  loader call occurs.
+
+Next: compose the declared seed with output immutability, preflight, sparse
+features, gain optimization, and the train/test receipt boundary.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
