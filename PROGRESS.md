@@ -461,6 +461,24 @@ Status: complete for output admission; no graph was loaded.
 Next: introduce preflight and the composed, frozen sparse execution path under
 the same one-graph/one-seed boundary.
 
+## 2026-09-12 — E1-v2 real-only signal seed 0
+
+Status: passed its per-seed scientific and resource gates; no null was loaded.
+
+- The committed `sparse_alpha_lif_v1` runner completed the frozen v5 real-core
+  seed 0 under `safe_run.py`. It loaded only `hex_core_v1`, passed a 39.856 MiB
+  conservative preflight estimate, and wrote immutable scientific and resource
+  receipts.
+- Observed peak RSS was 480.9 MiB (under the 8,192 MiB hard limit); elapsed
+  time was 724.204 seconds. Held-out accuracy was 0.4895833 against the frozen
+  0.25 test-role majority baseline, clearing the per-seed +0.05 margin.
+- This is one of five required paired real seeds. The v5 rule requires every
+  declared real seed to pass before the real-only signal gate can permit any
+  null artifact or null result.
+
+Next: run real seed 1 through the same single guarded invocation and retain
+its separate immutable receipts. Do not load a null graph.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
