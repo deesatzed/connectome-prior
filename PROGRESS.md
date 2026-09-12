@@ -179,6 +179,28 @@ generated.
 Next: Task 11 — add frozen E1-v2 split, gain-training, statistical, and
 resource-preflight contracts before attempting any new signal evidence.
 
+## 2026-09-12 — Task 11a: E1-v2 role, gain, and statistics primitives
+
+Status: implementation primitives complete; they are not yet bound into a
+claim-bearing runner or frozen protocol.
+
+- `FrozenSplits` creates deterministic, class-stratified, disjoint
+  train/validation/test assignments from a paired seed and serializes all
+  indices plus per-role majority baselines.
+- `BoundedGainOptimizer` exposes only train/validation inputs, fixes its type
+  scope, seed, and candidate budget, and logs candidate hashes, validation
+  scores, and elapsed times. It intentionally has no test-role argument or
+  state.
+- `paired_summary` reports raw paired differences, accuracy resolution,
+  baseline-relative performance, and a seeded bootstrap interval; it has no
+  IQR-overlap conclusion path.
+- TDD evidence: each module was absent at first focused invocation, then its
+  focused contract passed. The full production suite passed 69 tests (5
+  expected Brian2-isolation skips), compilation and `git diff --check` passed.
+
+Next: Task 12 — make resource preflight and progressive memory ladders reject
+unsafe configurations, then bind all primitives into the frozen protocol.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
