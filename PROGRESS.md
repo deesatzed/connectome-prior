@@ -258,6 +258,27 @@ Status: refusal behavior complete; no E1-v2 protocol has been frozen.
 Next: define and execute the remaining sequential ladder rungs, or stop at a
 preflight/resource failure; only then can protocol completeness be evaluated.
 
+## 2026-09-12 — Task 12c: sparse induced/core ladder rungs
+
+Status: sparse rungs through the bounded core passed; Brian2 smoke and final
+ladder aggregation remain required.
+
+- Sequential guarded sparse runs passed for the 1,000-node induced rung
+  (126.2 MiB), 5,000-node induced rung (112.2 MiB), and 27,954-node bounded
+  core (0.6 MiB observed by the 0.25-second sampler). Each result and matching
+  resource receipt is immutable and separately named.
+- The initial core attempt failed safely before simulation because its frozen
+  v1 sidecar predated `weight_unit`. Its immutable failed resource receipt is
+  retained. The retry reads `signed_mV` only through the hash-bound v1 graph
+  attestation; it does not infer the unit or rewrite the historical artifact.
+- All three rungs use the sparse engine only. No null graph, E1 result, or
+  Brian2 scale-up has been run.
+- Regression evidence: full production suite passed 77 tests (5 expected
+  Brian2-isolation skips), compilation and `git diff --check` passed.
+
+Next: add a tiny Brian2 memory-ladder smoke under the same guard, then
+aggregate only the completed receipts into a truthful ladder status.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

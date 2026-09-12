@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "memory_limit_mib": 8192,
+  "peak_rss_mib": 112.2,
+  "elapsed_seconds": 0.512,
+  "threads": 2,
+  "poll_seconds": 0.25,
+  "command": [
+    "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+    "src/run_lif_memory_ladder.py",
+    "--rung",
+    "induced_5000",
+    "--output",
+    "results/lif_memory_ladder_induced_5000_v1.json"
+  ]
+}

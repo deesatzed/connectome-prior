@@ -101,7 +101,7 @@ def save_core(graph, path: Path) -> None:
     )
 
 
-def load_core(path: Path):
+def load_core(path: Path, *, attested_weight_unit: str | None = None):
     """Load a self-contained frozen core graph and its readable provenance."""
     from substrate import Graph
 
@@ -116,6 +116,11 @@ def load_core(path: Path):
             shape=tuple(artifact["shape"]),
         )
         metadata = json.loads(sidecar.read_text())
+        stored_unit = metadata.get("weight_unit")
+        if stored_unit is None:
+            if attested_weight_unit is None:
+                raise ValueError("core artifact has no stored weight_unit; an attestation is required")
+            stored_unit = attested_weight_unit
         return Graph(
             name=metadata["name"],
             csr=csr,
@@ -125,6 +130,6 @@ def load_core(path: Path):
             subclass=artifact["subclass"].astype(str),
             nt=artifact["nt"].astype(str),
             sign=artifact["sign"],
-            weight_unit=str(metadata["weight_unit"]),
+            weight_unit=str(stored_unit),
             provenance=metadata["provenance"],
         )
