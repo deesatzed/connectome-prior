@@ -36,6 +36,7 @@ def graph_from_edges(name, n, pre, post, magnitude, sign):
         subclass=np.full(n, "tiny"),
         nt=np.where(sign > 0, "acetylcholine", "gaba"),
         sign=sign,
+        weight_unit="signed_mV",
         provenance={"kind": "fixture"},
     )
 

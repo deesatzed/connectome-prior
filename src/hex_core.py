@@ -57,6 +57,7 @@ def induced_graph(graph, selected, *, name: str):
         subclass=graph.subclass[selected],
         nt=graph.nt[selected],
         sign=graph.sign[selected],
+        weight_unit=graph.weight_unit,
         provenance=provenance,
     )
 
@@ -85,9 +86,17 @@ def save_core(graph, path: Path) -> None:
         subclass=graph.subclass,
         nt=graph.nt,
         sign=graph.sign,
+        weight_unit=np.asarray(graph.weight_unit),
     )
     sidecar.write_text(
-        json.dumps({"name": graph.name, "provenance": graph.provenance}, indent=2)
+        json.dumps(
+            {
+                "name": graph.name,
+                "weight_unit": graph.weight_unit,
+                "provenance": graph.provenance,
+            },
+            indent=2,
+        )
         + "\n"
     )
 
@@ -116,5 +125,6 @@ def load_core(path: Path):
             subclass=artifact["subclass"].astype(str),
             nt=artifact["nt"].astype(str),
             sign=artifact["sign"],
+            weight_unit=str(metadata["weight_unit"]),
             provenance=metadata["provenance"],
         )

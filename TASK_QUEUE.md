@@ -2,7 +2,7 @@
 
 1. [x] Create the approved dual-engine design, implementation plan, and GOAL.
 2. [x] Preserve and method-invalidate historical bounded-core E1 evidence.
-3. [ ] Add explicit alpha-LIF dynamics and `signed_mV` graph contracts.
+3. [x] Add explicit alpha-LIF dynamics and `signed_mV` graph contracts.
 4. [ ] Attest existing graph units without rewriting historical artifacts.
 5. [ ] Quarantine legacy instant LIF and create Brian2 2.5.1 reference path.
 6. [ ] Build sparse alpha-LIF and prove deterministic cross-engine parity.

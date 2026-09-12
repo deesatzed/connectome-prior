@@ -22,6 +22,22 @@ Verified facts:
 Next: Task 2 — introduce the canonical alpha-LIF parameter and graph-weight
 unit contracts with failing tests first.
 
+## 2026-09-11 — Task 2: dynamics and weight contract
+
+Status: complete
+
+- Added `src/dynamics.py` with the explicit alpha-LIF reference constants,
+  whole-timestep delay validation, `signed_mV` contract, and one-time raw-count
+  conversion.
+- `Graph` and newly saved core artifacts now carry an explicit `weight_unit`.
+- TDD evidence: the focused test first failed because `dynamics` was absent;
+  after implementation, its 5 tests passed.
+- Regression evidence: 39 tests passed, all source/test files compiled, and
+  `git diff --check` passed.
+
+Next: Task 3 — hash-attest existing historical graph artifacts before a new
+engine is allowed to load them.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
