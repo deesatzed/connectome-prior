@@ -12,15 +12,21 @@ sys.path.insert(0, str(SRC))
 
 
 class GainTrainingTests(unittest.TestCase):
-    def test_optimizer_receives_only_train_validation_and_logs_candidates(self):
+    def test_optimizer_selects_by_its_explicit_validation_only_objective(self):
         from gain_training import BoundedGainOptimizer
 
         optimizer = BoundedGainOptimizer(type_scope=("L1", "L2"), seed=4, budget=3)
+        def validation_objective(candidate: np.ndarray) -> float:
+            return -float(np.square(candidate - 1.0).sum())
+
         result = optimizer.optimize(
-            train_features=np.array([[0.0], [1.0]]), train_labels=np.array([0, 1]),
-            validation_features=np.array([[0.0], [1.0]]), validation_labels=np.array([0, 1]),
+            validation_objective=validation_objective,
         )
         self.assertEqual(result.gains.shape, (2,))
         self.assertEqual(len(result.evaluations), 3)
         self.assertTrue(all({"candidate_sha256", "validation_score", "elapsed_seconds"} <= row.keys() for row in result.evaluations))
+        self.assertEqual(
+            max(row["validation_score"] for row in result.evaluations),
+            validation_objective(result.gains),
+        )
         self.assertNotIn("test", repr(optimizer.__dict__).lower())

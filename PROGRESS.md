@@ -377,6 +377,24 @@ protocol.
 Next: wire the v3 image-to-event, sparse execution, readout, and
 validation-only gain pipeline; then attempt exactly one guarded real seed.
 
+## 2026-09-12 — Gain-selection objective correction
+
+Status: optimizer primitive repaired; no gain optimization or graph execution
+has run.
+
+- The prior bounded optimizer recorded a constant placeholder validation score.
+  That would not be a valid basis for selecting gains, even though it did not
+  leak test labels.
+- It now accepts only an explicit finite `validation_objective(candidate)`;
+  the future runner must construct that objective from its frozen train and
+  validation roles. The optimizer has no test-data parameter or retained test
+  state and logs the actual score for every frozen candidate.
+- TDD evidence: the focused test first failed because the objective interface
+  did not exist, then the gain and E1-v2 focused suites passed (7 tests).
+
+Next: implement the runner-owned train-fitted, validation-scored objective and
+sparse feature extraction on a tiny fixture before a guarded real-core seed.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
