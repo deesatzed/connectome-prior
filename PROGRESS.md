@@ -479,6 +479,20 @@ Status: passed its per-seed scientific and resource gates; no null was loaded.
 Next: run real seed 1 through the same single guarded invocation and retain
 its separate immutable receipts. Do not load a null graph.
 
+## 2026-09-12 — E1-v2 real-only signal seed 1
+
+Status: passed its per-seed scientific and resource gates; no null was loaded.
+
+- The sequential guarded real-only seed 1 completed with exit 0, 528.9 MiB
+  observed peak RSS, and 721.888 seconds of runner time.
+- Its frozen held-out accuracy was 0.4583333 on 96 test samples, again above
+  the 0.25 test-role baseline plus the fixed 0.05 margin.
+- Seeds 0 and 1 are individually valid but do not constitute a passed
+  multi-seed signal gate. Seeds 2–4 remain required and null work is still
+  prohibited.
+
+Next: run real seed 2 through one new guarded invocation with unique receipts.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
