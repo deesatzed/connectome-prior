@@ -23,4 +23,5 @@ class E1V2ProtocolBuilderTests(unittest.TestCase):
         protocol = build_protocol(graph, graph_hashes={"core": "abc"})
         self.assertTrue(set(REQUIRED_PROTOCOL_FIELDS) <= protocol.keys())
         self.assertEqual(protocol["stimulus_adapter"]["id"], "shiu_poisson_v1")
+        self.assertEqual(protocol["stimulus_adapter"]["duration_ms"], 15.0)
         self.assertIn("train", protocol["splits"])

@@ -1,0 +1,1033 @@
+{
+  "status": "FROZEN",
+  "predecessors": {
+    "engine_parity_sha256": "eb35e312976f22a8f9b92c6b6df4e48c9cd6079181aa03775cc2ec20a1ba863b",
+    "memory_ladder_sha256": "e43035aaaa3d2210890861d22a467e6f046eaf55caeb2a107bc7eadb724fbf02"
+  },
+  "engine_parity": {
+    "gate": "PASSED",
+    "engine_ids": {
+      "reference": "brian2_reference_2_5_1",
+      "sparse": "sparse_alpha_lif_v1"
+    },
+    "brian2_version": "2.5.1",
+    "time_tolerance_ms": 0.1,
+    "fixtures": [
+      {
+        "name": "quiet",
+        "passed": true,
+        "reasons": [],
+        "reference": {
+          "spike_counts": [
+            0,
+            0
+          ],
+          "spike_times_ms": [
+            [],
+            []
+          ]
+        },
+        "sparse": {
+          "spike_counts": [
+            0,
+            0
+          ],
+          "spike_times_ms": [
+            [],
+            []
+          ]
+        },
+        "engine_parameters": {
+          "v_rest_mv": -52.0,
+          "v_reset_mv": -52.0,
+          "v_threshold_mv": -45.0,
+          "tau_m_ms": 20.0,
+          "tau_syn_ms": 5.0,
+          "refractory_ms": 2.2,
+          "delay_ms": 1.8,
+          "dt_ms": 0.1,
+          "raw_synapse_mv": 0.275
+        },
+        "graph_sha256": "af5a7f1da7ad79f3f506cc3125ea55e0e80741ab5f53ca8cbf739d1c3af910e1",
+        "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "name": "excitatory_chain",
+        "passed": true,
+        "reasons": [],
+        "reference": {
+          "spike_counts": [
+            1,
+            1,
+            1
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            [
+              4.4
+            ],
+            [
+              8.6
+            ]
+          ]
+        },
+        "sparse": {
+          "spike_counts": [
+            1,
+            1,
+            1
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            [
+              4.4
+            ],
+            [
+              8.6
+            ]
+          ]
+        },
+        "engine_parameters": {
+          "v_rest_mv": -52.0,
+          "v_reset_mv": -52.0,
+          "v_threshold_mv": -45.0,
+          "tau_m_ms": 20.0,
+          "tau_syn_ms": 5.0,
+          "refractory_ms": 2.2,
+          "delay_ms": 1.8,
+          "dt_ms": 0.1,
+          "raw_synapse_mv": 0.275
+        },
+        "graph_sha256": "a744054b56c7bbbf8337778f34d295d92448f6aacc8870cfb8cad3df650cbde7",
+        "events_sha256": "918a6dbe652db074881ecb3c74382dd7c8fec7e8460b790168fab34fd622bbb2"
+      },
+      {
+        "name": "inhibitory_cancellation",
+        "passed": true,
+        "reasons": [],
+        "reference": {
+          "spike_counts": [
+            1,
+            1,
+            0
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            [
+              0.2
+            ],
+            []
+          ]
+        },
+        "sparse": {
+          "spike_counts": [
+            1,
+            1,
+            0
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            [
+              0.2
+            ],
+            []
+          ]
+        },
+        "engine_parameters": {
+          "v_rest_mv": -52.0,
+          "v_reset_mv": -52.0,
+          "v_threshold_mv": -45.0,
+          "tau_m_ms": 20.0,
+          "tau_syn_ms": 5.0,
+          "refractory_ms": 2.2,
+          "delay_ms": 1.8,
+          "dt_ms": 0.1,
+          "raw_synapse_mv": 0.275
+        },
+        "graph_sha256": "db040606011b330f3314e2e648b9c9c6e03a8ad621dbed601645fbf2b1c93ee3",
+        "events_sha256": "f40ce5db3b93994b961f2fc380201621088175ab7dba5e50843c559aa4423d59"
+      },
+      {
+        "name": "refractory_arrival",
+        "passed": true,
+        "reasons": [],
+        "reference": {
+          "spike_counts": [
+            1,
+            0
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            []
+          ]
+        },
+        "sparse": {
+          "spike_counts": [
+            1,
+            0
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            []
+          ]
+        },
+        "engine_parameters": {
+          "v_rest_mv": -52.0,
+          "v_reset_mv": -52.0,
+          "v_threshold_mv": -45.0,
+          "tau_m_ms": 20.0,
+          "tau_syn_ms": 5.0,
+          "refractory_ms": 2.2,
+          "delay_ms": 1.8,
+          "dt_ms": 0.1,
+          "raw_synapse_mv": 0.275
+        },
+        "graph_sha256": "af5a7f1da7ad79f3f506cc3125ea55e0e80741ab5f53ca8cbf739d1c3af910e1",
+        "events_sha256": "a5aa726314818b6e2a11b23d0809aa04795c43ff2fbb76e87c10a811e778053e"
+      },
+      {
+        "name": "simultaneous_input",
+        "passed": true,
+        "reasons": [],
+        "reference": {
+          "spike_counts": [
+            1,
+            0
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            []
+          ]
+        },
+        "sparse": {
+          "spike_counts": [
+            1,
+            0
+          ],
+          "spike_times_ms": [
+            [
+              0.2
+            ],
+            []
+          ]
+        },
+        "engine_parameters": {
+          "v_rest_mv": -52.0,
+          "v_reset_mv": -52.0,
+          "v_threshold_mv": -45.0,
+          "tau_m_ms": 20.0,
+          "tau_syn_ms": 5.0,
+          "refractory_ms": 2.2,
+          "delay_ms": 1.8,
+          "dt_ms": 0.1,
+          "raw_synapse_mv": 0.275
+        },
+        "graph_sha256": "af5a7f1da7ad79f3f506cc3125ea55e0e80741ab5f53ca8cbf739d1c3af910e1",
+        "events_sha256": "36f3bc38f5f1014bc9a72ecf978a7e0894a8a1c3e7865d49fa078c78dd2b76d7"
+      },
+      {
+        "name": "recurrent_loop",
+        "passed": true,
+        "reasons": [],
+        "reference": {
+          "spike_counts": [
+            2,
+            2
+          ],
+          "spike_times_ms": [
+            [
+              0.2,
+              8.6
+            ],
+            [
+              4.4,
+              12.8
+            ]
+          ]
+        },
+        "sparse": {
+          "spike_counts": [
+            2,
+            2
+          ],
+          "spike_times_ms": [
+            [
+              0.2,
+              8.6
+            ],
+            [
+              4.4,
+              12.8
+            ]
+          ]
+        },
+        "engine_parameters": {
+          "v_rest_mv": -52.0,
+          "v_reset_mv": -52.0,
+          "v_threshold_mv": -45.0,
+          "tau_m_ms": 20.0,
+          "tau_syn_ms": 5.0,
+          "refractory_ms": 2.2,
+          "delay_ms": 1.8,
+          "dt_ms": 0.1,
+          "raw_synapse_mv": 0.275
+        },
+        "graph_sha256": "fcebef00d14db658f21d807acb94f1aeeee447fde0f1a748efbb947b369c9161",
+        "events_sha256": "918a6dbe652db074881ecb3c74382dd7c8fec7e8460b790168fab34fd622bbb2"
+      }
+    ]
+  },
+  "memory_ladder": {
+    "gate": "PASSED",
+    "execution": "sequential_guarded",
+    "memory_limit_mib": 8192,
+    "rungs": [
+      {
+        "name": "tiny",
+        "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_tiny_v1.json",
+        "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_tiny_v1_resource.json",
+        "peak_rss_mib": 0.6
+      },
+      {
+        "name": "induced_1000",
+        "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_1000_v1.json",
+        "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_1000_v1_resource.json",
+        "peak_rss_mib": 126.2
+      },
+      {
+        "name": "induced_5000",
+        "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_5000_v1.json",
+        "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_5000_v1_resource.json",
+        "peak_rss_mib": 112.2
+      },
+      {
+        "name": "core",
+        "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_core_v2.json",
+        "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_core_v2_resource.json",
+        "peak_rss_mib": 0.6
+      },
+      {
+        "name": "reference_tiny",
+        "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_tiny_v2.json",
+        "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_tiny_v2_resource.json",
+        "peak_rss_mib": 89.0
+      },
+      {
+        "name": "reference_induced_1000",
+        "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_induced_1000_v1.json",
+        "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_induced_1000_v1_resource.json",
+        "peak_rss_mib": 265.1
+      }
+    ]
+  },
+  "protocol": {
+    "graph_hashes": {
+      "upstream_real": "8feb08a0d2a80cbcf69328f9707d5dd748d73d2e12246526d96e48d995f843b9",
+      "bounded_core": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171"
+    },
+    "retained_input_coverage": {
+      "scope": [
+        "ol_sensory",
+        "ol_intrinsic",
+        "visual_projection"
+      ],
+      "gain_type_count": 216,
+      "gain_budget": {
+        "superclasses": [
+          {
+            "superclass": "ol_sensory",
+            "neurons": 0,
+            "types": 0
+          },
+          {
+            "superclass": "ol_intrinsic",
+            "neurons": 23720,
+            "types": 15
+          },
+          {
+            "superclass": "visual_projection",
+            "neurons": 4234,
+            "types": 201
+          }
+        ],
+        "total_neurons": 27954,
+        "trainable_gains": 216
+      }
+    },
+    "stimulus_adapter": {
+      "id": "shiu_poisson_v1",
+      "projection_id": "project_retina_l1l2_v1",
+      "direct_voltage_amplitude_mv": 68.75,
+      "duration_ms": 15.0,
+      "dt_ms": 0.1
+    },
+    "gain_parameterization": {
+      "scope": "outgoing weights by frozen visual-pathway type",
+      "types": [
+        "C2",
+        "C3",
+        "L1",
+        "L2",
+        "L3",
+        "L5",
+        "LC10_unclear",
+        "LC10a",
+        "LC10b",
+        "LC10c-1",
+        "LC10c-2",
+        "LC10d",
+        "LC11",
+        "LC12",
+        "LC13",
+        "LC15",
+        "LC16",
+        "LC17",
+        "LC18",
+        "LC19",
+        "LC20a",
+        "LC20b",
+        "LC21",
+        "LC22",
+        "LC23",
+        "LC24",
+        "LC25",
+        "LC26",
+        "LC27",
+        "LC28",
+        "LC29",
+        "LC30",
+        "LC31a",
+        "LC31b",
+        "LC33",
+        "LC35a",
+        "LC35b",
+        "LC36",
+        "LC37",
+        "LC39a",
+        "LC39b",
+        "LC4",
+        "LC43",
+        "LC6",
+        "LC9",
+        "LLPC1",
+        "LLPC2",
+        "LLPC3",
+        "LLPC_unclear",
+        "LPC1",
+        "LPC2",
+        "LPC_unclear",
+        "LPLC1",
+        "LPLC2",
+        "LPLC4",
+        "LPLC_unclear",
+        "LPT100",
+        "LPT101",
+        "LPT26",
+        "LPT30",
+        "LPT31",
+        "LPT50",
+        "LPT54",
+        "LT11",
+        "LT1a",
+        "LT1b",
+        "LT1d",
+        "LT47",
+        "LT51",
+        "LT52",
+        "LT60",
+        "LT61a",
+        "LT61b",
+        "LT62",
+        "LT66",
+        "LT67",
+        "LT68",
+        "LT69",
+        "LT73",
+        "LT74",
+        "LT75",
+        "LT77",
+        "LT78",
+        "LT79",
+        "LT81",
+        "LT82a",
+        "LT82b",
+        "LT83",
+        "LT84",
+        "LT87",
+        "LoVP1",
+        "LoVP10",
+        "LoVP102",
+        "LoVP107",
+        "LoVP108",
+        "LoVP109",
+        "LoVP12",
+        "LoVP14",
+        "LoVP16",
+        "LoVP18",
+        "LoVP2",
+        "LoVP23",
+        "LoVP25",
+        "LoVP26",
+        "LoVP32",
+        "LoVP4",
+        "LoVP40",
+        "LoVP42",
+        "LoVP43",
+        "LoVP46",
+        "LoVP48",
+        "LoVP5",
+        "LoVP50",
+        "LoVP52",
+        "LoVP53",
+        "LoVP54",
+        "LoVP55",
+        "LoVP56",
+        "LoVP57",
+        "LoVP58",
+        "LoVP59",
+        "LoVP6",
+        "LoVP61",
+        "LoVP62",
+        "LoVP67",
+        "LoVP68",
+        "LoVP69",
+        "LoVP7",
+        "LoVP71",
+        "LoVP72",
+        "LoVP75",
+        "LoVP78",
+        "LoVP8",
+        "LoVP85",
+        "LoVP88",
+        "LoVP92",
+        "LoVP93",
+        "LoVP98",
+        "LoVP99",
+        "LoVP_unclear",
+        "MeTu1",
+        "MeTu2a",
+        "MeTu2b",
+        "MeTu3b",
+        "MeTu3c",
+        "MeTu4_unclear",
+        "MeTu4a",
+        "MeTu4b",
+        "MeTu4c",
+        "MeTu4d",
+        "MeTu4e",
+        "MeTu4f",
+        "MeVP1",
+        "MeVP10",
+        "MeVP11",
+        "MeVP12",
+        "MeVP14",
+        "MeVP16",
+        "MeVP17",
+        "MeVP18",
+        "MeVP2",
+        "MeVP22",
+        "MeVP23",
+        "MeVP24",
+        "MeVP26",
+        "MeVP28",
+        "MeVP29",
+        "MeVP3",
+        "MeVP36",
+        "MeVP38",
+        "MeVP4",
+        "MeVP47",
+        "MeVP48",
+        "MeVP49",
+        "MeVP5",
+        "MeVP50",
+        "MeVP51",
+        "MeVP52",
+        "MeVP53",
+        "MeVP58",
+        "MeVP6",
+        "MeVP60",
+        "MeVP61",
+        "MeVP62",
+        "MeVP64",
+        "MeVP6_unclear",
+        "MeVP7",
+        "MeVP8",
+        "MeVP9",
+        "MeVPLo1",
+        "MeVPLo2",
+        "MeVPLp1",
+        "MeVPMe1",
+        "MeVPMe2",
+        "MeVPMe3",
+        "MeVPMe6",
+        "MeVPMe9",
+        "MeVPaMe1",
+        "Mi1",
+        "Mi4",
+        "Mi9",
+        "Nod3",
+        "Nod5",
+        "SLP250",
+        "T1",
+        "Tm1",
+        "Tm2",
+        "Tm20",
+        "Tm4",
+        "Tm9",
+        "TmY14",
+        "aMe1",
+        "aMe12",
+        "aMe3",
+        "aMe5",
+        "vCal1"
+      ]
+    },
+    "optimizer": "bounded_validation_candidate_search_v1",
+    "optimizer_budget": {
+      "candidates": 32,
+      "seed": 20260912,
+      "selection_role": "validation_only"
+    },
+    "splits": {
+      "paired_seed": 20260912,
+      "train": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        9,
+        13,
+        15,
+        16,
+        17,
+        19,
+        20,
+        23,
+        25,
+        26,
+        28,
+        33,
+        35,
+        37,
+        40,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        66,
+        67,
+        71,
+        74,
+        75,
+        76,
+        79,
+        80,
+        82,
+        83,
+        84,
+        86,
+        87,
+        95,
+        96,
+        97,
+        98,
+        100,
+        101,
+        102,
+        104,
+        106,
+        107,
+        108,
+        111,
+        114,
+        116,
+        120,
+        122,
+        123,
+        124,
+        128,
+        131,
+        133,
+        135,
+        136,
+        137,
+        138,
+        140,
+        141,
+        142,
+        143,
+        144,
+        147,
+        148,
+        151,
+        152,
+        153,
+        155,
+        160,
+        161,
+        163,
+        164,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        176,
+        180,
+        181,
+        183,
+        184,
+        186,
+        187,
+        189,
+        193,
+        195,
+        197,
+        199,
+        200,
+        202,
+        207,
+        212,
+        215,
+        216,
+        218,
+        222,
+        225,
+        226,
+        227,
+        230,
+        231,
+        232,
+        234,
+        240,
+        241,
+        243,
+        245,
+        246,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        258,
+        260,
+        261,
+        266,
+        267,
+        269,
+        278,
+        280,
+        281,
+        282,
+        283,
+        285,
+        287,
+        288,
+        290,
+        293,
+        294,
+        295,
+        296,
+        301,
+        302,
+        304,
+        306,
+        307,
+        309,
+        310,
+        311,
+        312,
+        314,
+        317,
+        319,
+        324,
+        325,
+        327,
+        330,
+        333,
+        334,
+        335,
+        336,
+        340,
+        342,
+        343,
+        344,
+        346,
+        347,
+        349,
+        352,
+        355,
+        359,
+        363,
+        364,
+        365,
+        368,
+        369,
+        372,
+        374,
+        375,
+        380,
+        381
+      ],
+      "validation": [
+        2,
+        7,
+        10,
+        31,
+        36,
+        39,
+        47,
+        57,
+        70,
+        72,
+        73,
+        77,
+        78,
+        81,
+        92,
+        93,
+        94,
+        103,
+        110,
+        112,
+        117,
+        118,
+        119,
+        121,
+        125,
+        127,
+        134,
+        139,
+        145,
+        149,
+        150,
+        154,
+        157,
+        158,
+        159,
+        165,
+        173,
+        174,
+        177,
+        178,
+        182,
+        190,
+        191,
+        192,
+        196,
+        203,
+        204,
+        206,
+        210,
+        213,
+        221,
+        224,
+        229,
+        235,
+        237,
+        238,
+        239,
+        244,
+        247,
+        248,
+        256,
+        257,
+        259,
+        262,
+        263,
+        264,
+        265,
+        268,
+        270,
+        273,
+        276,
+        277,
+        286,
+        292,
+        300,
+        313,
+        315,
+        316,
+        323,
+        328,
+        332,
+        337,
+        338,
+        341,
+        345,
+        348,
+        350,
+        356,
+        357,
+        358,
+        361,
+        370,
+        371,
+        373,
+        376,
+        377
+      ],
+      "test": [
+        5,
+        8,
+        11,
+        12,
+        14,
+        18,
+        21,
+        22,
+        24,
+        27,
+        29,
+        30,
+        32,
+        34,
+        38,
+        41,
+        42,
+        52,
+        53,
+        54,
+        55,
+        64,
+        68,
+        69,
+        85,
+        88,
+        89,
+        90,
+        91,
+        99,
+        105,
+        109,
+        113,
+        115,
+        126,
+        129,
+        130,
+        132,
+        146,
+        156,
+        162,
+        172,
+        175,
+        179,
+        185,
+        188,
+        194,
+        198,
+        201,
+        205,
+        208,
+        209,
+        211,
+        214,
+        217,
+        219,
+        220,
+        223,
+        228,
+        233,
+        236,
+        242,
+        255,
+        271,
+        272,
+        274,
+        275,
+        279,
+        284,
+        289,
+        291,
+        297,
+        298,
+        299,
+        303,
+        305,
+        308,
+        318,
+        320,
+        321,
+        322,
+        326,
+        329,
+        331,
+        339,
+        351,
+        353,
+        354,
+        360,
+        362,
+        366,
+        367,
+        378,
+        379,
+        382,
+        383
+      ]
+    },
+    "paired_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "topology_null_seeds": [
+      0,
+      1
+    ],
+    "baselines": {
+      "train": 0.25,
+      "validation": 0.25,
+      "test": 0.25
+    },
+    "primary_endpoint": {
+      "metric": "held_out_accuracy",
+      "comparison": "paired real-minus-null per seed",
+      "task": "orientation",
+      "test_samples": 96
+    },
+    "uncertainty_method": {
+      "method": "paired bootstrap",
+      "draws": 10000,
+      "seed": 20260912,
+      "no_iqr_equivalence_rule": true
+    },
+    "abort_rules": {
+      "signal_gate": "real must exceed per-split majority baseline by 0.05",
+      "on_failure": "BLOCKED; no null generation or tuning",
+      "memory": "exit 125 or preflight above 6144 MiB blocks scale-up"
+    },
+    "resource_ladder": "results/lif_memory_ladder_v1.json"
+  }
+}

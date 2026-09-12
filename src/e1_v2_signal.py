@@ -27,7 +27,7 @@ def run_real_seed(
     *,
     parity: Path = RESULTS_DIR / "lif_engine_parity_v1.json",
     ladder: Path = RESULTS_DIR / "lif_memory_ladder_v1.json",
-    protocol: Path = RESULTS_DIR / "e1_v2_protocol.json",
+    protocol: Path = RESULTS_DIR / "e1_v2_protocol_v2.json",
     attestation: Path = RESULTS_DIR / "graph_weight_units_v1.json",
 ) -> dict:
     """Validate all frozen predecessors before the single real-core graph load."""

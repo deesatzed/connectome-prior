@@ -340,6 +340,22 @@ Next: wire the frozen event adapter, sparse execution/readout, and
 validation-only gain application into this runner, then run exactly one guarded
 real seed. Do not substitute `lif.py` or the historical E1 decision rule.
 
+## 2026-09-12 — Protocol v2 clarification before real execution
+
+Status: v2 frozen; v1 preserved as an incomplete-but-valid predecessor record.
+
+- Review found that `e1_v2_protocol.json` named the input adapter but omitted
+  simulation duration and event-clock granularity. Using an implicit runtime
+  default would violate the freeze boundary.
+- Before any E1-v2 outcome, froze
+  `results/e1_v2_protocol_v2.json` with explicit 15.0 ms duration and 0.1 ms
+  event clock; its guarded resource receipt passed at 0.6 MiB.
+- The real-only runner now defaults to protocol v2. Neither v1 nor v2 has
+  produced a real or null outcome.
+
+Next: implement the sparse image-to-event/readout pipeline against protocol v2
+and retain all execution settings in each one-seed result receipt.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
