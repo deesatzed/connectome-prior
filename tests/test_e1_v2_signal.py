@@ -48,6 +48,17 @@ class E1V2SignalTests(unittest.TestCase):
                     module.run_real_seed(99, parity=parity, ladder=ladder, protocol=protocol, attestation=attestation)
             loader.assert_not_called()
 
+    def test_existing_seed_receipt_blocks_before_any_graph_loader(self):
+        import e1_v2_signal as module
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "already-written.json"
+            output.write_text("{}")
+            with mock.patch.object(module, "load_core") as loader:
+                with self.assertRaises(FileExistsError):
+                    module.run_real_seed(0, output=output)
+            loader.assert_not_called()
+
     def test_source_has_no_null_loader_or_null_graph_argument(self):
         import e1_v2_signal as module
 

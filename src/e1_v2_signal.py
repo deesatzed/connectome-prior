@@ -112,6 +112,10 @@ def _require(path: Path, *, key: str, expected: str, label: str) -> dict:
     return payload
 
 
+def result_path(seed: int, *, results_dir: Path = RESULTS_DIR) -> Path:
+    return Path(results_dir) / f"e1_v2_signal_seed{seed}.json"
+
+
 def run_real_seed(
     seed: int,
     *,
@@ -119,8 +123,12 @@ def run_real_seed(
     ladder: Path = RESULTS_DIR / "lif_memory_ladder_v1.json",
     protocol: Path = DEFAULT_PROTOCOL,
     attestation: Path = RESULTS_DIR / "graph_weight_units_v1.json",
+    output: Path | None = None,
 ) -> dict:
     """Validate all frozen predecessors before the single real-core graph load."""
+    output = Path(output) if output is not None else result_path(seed)
+    if output.exists():
+        raise FileExistsError(f"refusing to overwrite real-only signal receipt: {output}")
     _require(parity, key="gate", expected="PASSED", label="engine parity")
     _require(ladder, key="gate", expected="PASSED", label="memory ladder")
     frozen = _require(protocol, key="status", expected="FROZEN", label="E1-v2 protocol")
