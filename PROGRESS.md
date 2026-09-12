@@ -448,6 +448,19 @@ Status: complete for runner admission; no graph was loaded.
 Next: compose the declared seed with output immutability, preflight, sparse
 features, gain optimization, and the train/test receipt boundary.
 
+## 2026-09-12 — Immutable real-seed receipt boundary
+
+Status: complete for output admission; no graph was loaded.
+
+- `run_real_seed` now derives a unique `e1_v2_signal_seed<N>.json` path and
+  refuses a caller-supplied or default path that already exists before any
+  predecessor check or graph loader call.
+- TDD evidence: the focused test first failed because the runner had no output
+  argument; it now proves the overwrite refusal and zero loader calls.
+
+Next: introduce preflight and the composed, frozen sparse execution path under
+the same one-graph/one-seed boundary.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.
