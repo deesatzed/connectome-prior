@@ -150,6 +150,35 @@ Status: complete for the adapter boundary.
 
 Next: Task 10 — repair and verify causal null contracts on tiny fixtures only.
 
+## 2026-09-12 — Task 10: causal null contracts
+
+Status: complete for code and tiny-fixture verification; no null artifact was
+generated.
+
+- Added `cell_sign`, the scientific sign null: it permutes E/I identity across
+  presynaptic neurons, assigns each outgoing edge that source's one shuffled
+  sign, preserves neuron-level E/I counts, and records the resulting edge-level
+  E/I counts instead of falsely asserting they are invariant.
+- The old edge-level `signshuf` builder remains only for historical receipt
+  reproduction. New Phase-0 order uses `degree`, `cell_sign`, then the ER
+  destructive sensitivity control.
+- Verification now requires `bodies`, types, superclass, subclass, and
+  neurotransmitter annotations to match elementwise. It also requires two
+  independent degree seeds to yield distinct topology on the fixture.
+- Future Phase-0 artifact, provenance, and receipt paths include the null
+  version and topology seed (for example `hex_core_degree_v2_seed9.npz`) and
+  refuse overwrite. The Phase-0 CLI accepts `--seed`.
+- TDD evidence: imports/paths first failed for the absent cell-sign builder and
+  seed-aware naming, then focused contracts passed. The complete production
+  suite passed 66 tests (5 expected Brian2-isolation skips), compilation and
+  `git diff --check` passed.
+- No graph was loaded and no null was generated: the historical real-only
+  signal gate remains stopped at a failed seed, so the goal's no-null stop rule
+  still applies.
+
+Next: Task 11 — add frozen E1-v2 split, gain-training, statistical, and
+resource-preflight contracts before attempting any new signal evidence.
+
 ## Worktree truth
 
 - Branch: `codex/dual-lif-method-repair`.

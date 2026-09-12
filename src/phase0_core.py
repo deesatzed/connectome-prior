@@ -20,7 +20,7 @@ from substrate import GRAPHS_DIR, RESULTS_DIR
 from verify import report, verify
 
 
-ORDER = ("degree", "signshuf", "er")
+ORDER = ("degree", "cell_sign", "er")
 SEED = 0
 SWAPS_PER_EDGE = 10
 CORE_PATH = GRAPHS_DIR / "hex_core_v1.npz"
@@ -28,20 +28,20 @@ SIGNAL_GATE = RESULTS_DIR / "e1_core_signal_gate.json"
 MANIFEST_PATH = RESULTS_DIR / "phase0_v2_manifest.json"
 
 
-def null_path(name: str, graphs_dir: Path = GRAPHS_DIR) -> Path:
+def null_path(name: str, seed: int = SEED, graphs_dir: Path = GRAPHS_DIR) -> Path:
     if name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
-    return Path(graphs_dir) / f"hex_core_{name}_v1.npz"
+    return Path(graphs_dir) / f"hex_core_{name}_v2_seed{seed}.npz"
 
 
-def receipt_path(name: str, receipts_dir: Path = RESULTS_DIR) -> Path:
+def receipt_path(name: str, seed: int = SEED, receipts_dir: Path = RESULTS_DIR) -> Path:
     if name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
-    return Path(receipts_dir) / f"phase0_core_{name}_v1.json"
+    return Path(receipts_dir) / f"phase0_core_{name}_v2_seed{seed}.json"
 
 
-def resource_receipt_path(name: str, receipts_dir: Path = RESULTS_DIR) -> Path:
-    return Path(receipts_dir) / f"phase0_core_{name}_resource.json"
+def resource_receipt_path(name: str, seed: int = SEED, receipts_dir: Path = RESULTS_DIR) -> Path:
+    return Path(receipts_dir) / f"phase0_core_{name}_v2_seed{seed}_resource.json"
 
 
 def require_signal_gate(path: Path = SIGNAL_GATE) -> dict:
@@ -60,7 +60,7 @@ def require_predecessors(name: str, receipts_dir: Path = RESULTS_DIR) -> None:
     if name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
     for predecessor in ORDER[: ORDER.index(name)]:
-        path = receipt_path(predecessor, receipts_dir)
+        path = receipt_path(predecessor, SEED, receipts_dir)
         if not path.exists():
             raise PermissionError(
                 f"{name} is locked until {predecessor} has a PASSED receipt"
@@ -74,14 +74,15 @@ def require_predecessors(name: str, receipts_dir: Path = RESULTS_DIR) -> None:
 
 def refuse_existing_output(
     name: str,
+    seed: int = SEED,
     graphs_dir: Path = GRAPHS_DIR,
     receipts_dir: Path = RESULTS_DIR,
 ) -> None:
-    output = null_path(name, graphs_dir)
+    output = null_path(name, seed, graphs_dir)
     candidates = (
         output,
         output.with_suffix(".provenance.json"),
-        receipt_path(name, receipts_dir),
+        receipt_path(name, seed, receipts_dir),
     )
     existing = [str(path) for path in candidates if path.exists()]
     if existing:
@@ -114,6 +115,7 @@ def write_receipt(path: Path, payload: dict) -> None:
 def build_one(
     name: str,
     *,
+    seed: int = SEED,
     signal_gate: Path = SIGNAL_GATE,
     core_path: Path = CORE_PATH,
     graphs_dir: Path = GRAPHS_DIR,
@@ -124,10 +126,10 @@ def build_one(
     if name not in BUILDERS or name not in ORDER:
         raise ValueError(f"unknown core null: {name}")
     require_predecessors(name, receipts_dir)
-    refuse_existing_output(name, graphs_dir, receipts_dir)
+    refuse_existing_output(name, seed, graphs_dir, receipts_dir)
 
     real = load_core(core_path)
-    kwargs = {"seed": SEED}
+    kwargs = {"seed": seed}
     if name == "degree":
         kwargs["swaps_per_edge"] = SWAPS_PER_EDGE
 
@@ -136,8 +138,8 @@ def build_one(
     elapsed = time.monotonic() - started
     checks = verify(null, real)
     first_ok = report(checks, f"core {name}")
-    output = null_path(name, graphs_dir)
-    receipt = receipt_path(name, receipts_dir)
+    output = null_path(name, seed, graphs_dir)
+    receipt = receipt_path(name, seed, receipts_dir)
     if not first_ok:
         payload = {
             "gate": "BLOCKED",
@@ -156,7 +158,7 @@ def build_one(
     payload = {
         "gate": "PASSED" if reload_ok else "BLOCKED",
         "null": name,
-        "seed": SEED,
+        "seed": seed,
         "swaps_per_edge": SWAPS_PER_EDGE if name == "degree" else None,
         "core_sha256": sha256_file(core_path),
         "artifact": str(output),
@@ -196,14 +198,14 @@ def finalize(
     null_receipts = {}
     all_checks = {}
     for name in ORDER:
-        receipt_file = receipt_path(name, receipts_dir)
+        receipt_file = receipt_path(name, SEED, receipts_dir)
         if not receipt_file.exists():
             raise PermissionError(f"cannot finalize: missing {name} receipt")
         receipt = json.loads(receipt_file.read_text())
         if receipt.get("gate") != "PASSED" or receipt.get("null") != name:
             raise PermissionError(f"cannot finalize: {name} receipt is not PASSED")
 
-        artifact = null_path(name, graphs_dir)
+        artifact = null_path(name, SEED, graphs_dir)
         if sha256_file(artifact) != receipt.get("artifact_sha256"):
             raise ValueError(f"cannot finalize: {name} artifact hash mismatch")
         graph = load_core(artifact)
@@ -211,7 +213,7 @@ def finalize(
         if not report(checks, f"final core {name}"):
             raise RuntimeError(f"cannot finalize: {name} reload verification failed")
 
-        resource_file = resource_receipt_path(name, receipts_dir)
+        resource_file = resource_receipt_path(name, SEED, receipts_dir)
         if not resource_file.exists():
             raise PermissionError(f"cannot finalize: missing {name} resource receipt")
         resource = json.loads(resource_file.read_text())
@@ -245,6 +247,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--null", choices=ORDER)
     action.add_argument("--finalize", action="store_true")
+    parser.add_argument("--seed", type=int, default=SEED)
     return parser.parse_args(argv)
 
 
@@ -253,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.finalize:
         finalize()
     else:
-        build_one(args.null)
+        build_one(args.null, seed=args.seed)
     return 0
 
 

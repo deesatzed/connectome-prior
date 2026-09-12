@@ -10,7 +10,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
 from lif import LIF, Params
-from nulls import degree_preserving
+from nulls import cell_sign_shuffled, degree_preserving, erdos_renyi
 from substrate import Graph
 from verify import verify
 
@@ -116,6 +116,48 @@ class DegreeNullTests(unittest.TestCase):
         by_name = {check.name: check for check in checks}
         self.assertIn("presynaptic sign remains biological", by_name)
         self.assertFalse(by_name["presynaptic sign remains biological"].ok)
+
+    def test_independent_degree_topology_seeds_produce_distinct_wiring(self):
+        first = degree_preserving(self.real, seed=7, swaps_per_edge=10, block=31)
+        second = degree_preserving(self.real, seed=8, swaps_per_edge=10, block=31)
+
+        self.assertFalse(
+            np.array_equal(first.csr.indices, second.csr.indices)
+            and np.array_equal(first.csr.indptr, second.csr.indptr)
+            and np.array_equal(first.csr.data, second.csr.data)
+        )
+
+
+class CausalNullContractTests(unittest.TestCase):
+    def setUp(self):
+        self.real = graph_from_edges(
+            "real", n=6, pre=[0, 0, 1, 2, 3, 4], post=[1, 2, 3, 4, 5, 0],
+            magnitude=[1, 2, 3, 4, 5, 6], sign=[1, -1, 1, -1, 1, -1],
+        )
+
+    def test_cell_sign_null_preserves_neuron_counts_and_assigns_one_source_sign(self):
+        null = cell_sign_shuffled(self.real, seed=2)
+        coo = null.csr.tocoo()
+
+        np.testing.assert_array_equal(np.sort(null.sign), np.sort(self.real.sign))
+        np.testing.assert_array_equal(np.sign(coo.data), null.sign[coo.col])
+        checks = {check.name: check for check in verify(null, self.real)}
+        self.assertTrue(checks["neuron-level E/I counts preserved"].ok)
+        self.assertIn("edge-level E/I counts measured", checks)
+
+    def test_verifier_requires_annotation_arrays_to_match_elementwise(self):
+        broken = Graph(
+            name="degree", csr=self.real.csr, bodies=self.real.bodies,
+            types=np.roll(self.real.types, 1), superclass=self.real.superclass,
+            subclass=self.real.subclass, nt=self.real.nt, sign=self.real.sign,
+            weight_unit=self.real.weight_unit, provenance={"swaps_attempted": 60},
+        )
+        checks = {check.name: check for check in verify(broken, self.real)}
+        self.assertFalse(checks["annotation arrays match elementwise"].ok)
+
+    def test_er_is_explicitly_a_destructive_sensitivity_control(self):
+        null = erdos_renyi(self.real, seed=3)
+        self.assertEqual(null.provenance["role"], "destructive_sensitivity_control")
 
 
 class ExternalDriveTests(unittest.TestCase):
