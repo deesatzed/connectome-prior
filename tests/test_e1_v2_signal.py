@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 import numpy as np
+import scipy.sparse as sp
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
@@ -19,6 +20,13 @@ class E1V2SignalTests(unittest.TestCase):
         import e1_v2_signal as module
 
         self.assertEqual(module.DEFAULT_PROTOCOL.name, "e1_v2_protocol_v5.json")
+
+    def test_cli_requires_one_seed_and_immutable_output_path(self):
+        import e1_v2_signal as module
+
+        args = module.parse_args(["--seed", "0", "--output", "receipt.json"])
+        self.assertEqual(args.seed, 0)
+        self.assertEqual(args.output, Path("receipt.json"))
 
     def test_missing_predecessor_blocks_before_any_graph_loader(self):
         import e1_v2_signal as module
@@ -161,3 +169,42 @@ class E1V2SignalTests(unittest.TestCase):
 
         self.assertEqual(len(result["gain_evaluations"]), 1)
         self.assertIn("held_out_accuracy", result)
+
+    def test_runner_preflights_then_writes_one_real_seed_receipt(self):
+        import e1_v2_signal as module
+
+        class GraphFixture:
+            n = 3
+            csr = sp.csr_matrix((3, 3))
+            types = np.array(["L1", "L2", "vp"])
+            superclass = np.array(["ol_sensory", "ol_sensory", "visual_projection"])
+            weight_unit = "signed_mV"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            parity, ladder, protocol, attestation, output = [root / name for name in ("p.json", "l.json", "protocol.json", "a.json", "out.json")]
+            parity.write_text(json.dumps({"gate": "PASSED"}))
+            ladder.write_text(json.dumps({"gate": "PASSED"}))
+            protocol.write_text(json.dumps({"status": "FROZEN", "protocol": {
+                "paired_seeds": [0], "graph_hashes": {"bounded_core": "hash"},
+                "dataset": {"task": "orientation", "samples": 4, "seed": 1},
+                "stimulus_adapter": {"id": "shiu_poisson_v1", "duration_ms": 10.0, "dt_ms": 0.1},
+                "readout": {"population": "visual_projection"},
+            }}))
+            attestation.write_text(json.dumps({"status": "ATTESTED"}))
+            graph = GraphFixture()
+            with mock.patch.object(module, "attested_unit", return_value="signed_mV"), \
+                 mock.patch.object(module, "load_core", return_value=graph), \
+                 mock.patch.object(module, "sha256_file", return_value="hash"), \
+                 mock.patch.object(module, "preflight_lif", return_value={"status": "PASSED"}) as preflight, \
+                 mock.patch.object(module, "Retina", return_value=object()), \
+                 mock.patch.object(module, "SparseAlphaLIF", return_value=object()) as sparse_engine, \
+                 mock.patch.object(module, "dataset", return_value=(np.zeros((4, 2, 2)), np.array([0, 1, 0, 1]))), \
+                 mock.patch.object(module, "execute_frozen_signal", return_value={"held_out_accuracy": 0.5, "gain_evaluations": []}):
+                sparse_engine.engine_id = "sparse_alpha_lif_v1"
+                receipt = module.run_real_seed(0, parity=parity, ladder=ladder, protocol=protocol, attestation=attestation, output=output)
+            self.assertEqual(receipt["run_status"], "COMPLETE")
+            self.assertIn("dynamics", receipt)
+            self.assertIn("code_revision", receipt)
+            self.assertTrue(output.exists())
+            preflight.assert_called_once()

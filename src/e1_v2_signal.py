@@ -2,14 +2,23 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import time
+import argparse
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
 
-from attest_graph_units import attested_unit
+from attest_graph_units import attested_unit, sha256_file
 from e1 import ridge_fit, ridge_predict
+from dynamics import AlphaLIFParams
 from hex_core import load_core
+from lif_sparse import SparseAlphaLIF
+from resource_preflight import preflight_lif
+from retina import Retina
 from substrate import GRAPHS_DIR, RESULTS_DIR
+from tasks import TASKS, dataset
 
 
 GRAPH_ID = "real"
@@ -211,6 +220,67 @@ def run_real_seed(
     core_path = GRAPHS_DIR / "hex_core_v1.npz"
     unit = attested_unit(core_path, attested)
     graph = load_core(core_path, attested_weight_unit=unit)
-    if frozen["protocol"]["graph_hashes"].get("bounded_core") != __import__("attest_graph_units").sha256_file(core_path):
+    if frozen["protocol"]["graph_hashes"].get("bounded_core") != sha256_file(core_path):
         raise PermissionError("frozen protocol does not bind the loaded bounded core")
-    raise RuntimeError("E1-v2 real execution is not implemented; no scientific result was written")
+    settings = frozen["protocol"]
+    stimulus = settings["stimulus_adapter"]
+    preflight = preflight_lif(
+        nodes=graph.n,
+        edges=int(graph.csr.nnz),
+        steps=int(round(float(stimulus["duration_ms"]) / float(stimulus["dt_ms"]))),
+    )
+    images, labels = dataset(
+        settings["dataset"]["task"], int(settings["dataset"]["samples"]), seed=int(settings["dataset"]["seed"])
+    )
+    readout = np.flatnonzero(np.asarray(graph.superclass) == settings["readout"]["population"])
+    if not len(readout):
+        raise ValueError("frozen readout population is absent from the bounded core")
+    started = time.monotonic()
+    execution = execute_frozen_signal(
+        graph,
+        Retina(graph),
+        SparseAlphaLIF(graph),
+        images,
+        labels,
+        readout=readout,
+        paired_seed=seed,
+        protocol=settings,
+        n_classes=TASKS[settings["dataset"]["task"]]["n_classes"],
+    )
+    receipt = {
+        "run_status": "COMPLETE",
+        "graph": GRAPH_ID,
+        "graph_sha256": sha256_file(core_path),
+        "weight_unit": unit,
+        "engine_id": SparseAlphaLIF.engine_id,
+        "dynamics": asdict(AlphaLIFParams()),
+        "code_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "seed": seed,
+        "stimulus_id": stimulus["id"],
+        "protocol_path": str(protocol),
+        "preflight": preflight,
+        "readout_neurons": int(len(readout)),
+        "elapsed_seconds": round(time.monotonic() - started, 3),
+        **execution,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(receipt, indent=2) + "\n")
+    return receipt
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", required=True, type=int)
+    parser.add_argument("--output", required=True, type=Path)
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    receipt = run_real_seed(args.seed, output=args.output)
+    print(f"E1_V2_SIGNAL=COMPLETE seed={args.seed} accuracy={receipt['held_out_accuracy']:.4f}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
