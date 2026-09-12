@@ -130,3 +130,34 @@ class E1V2SignalTests(unittest.TestCase):
         )
 
         self.assertEqual(score, 1.0)
+
+    def test_composed_execution_selects_gains_without_test_role_in_objective(self):
+        import e1_v2_signal as module
+
+        class GraphFixture:
+            types = np.array(["L1", "vp"])
+
+        class RetinaFixture:
+            def project_v1(self, image, rate_hz):
+                from stimulus import project_retina_l1l2_v1
+                return project_retina_l1l2_v1(np.array([0]), np.array([1]), np.array([1.0]), rate_hz)
+
+        class SimulatorFixture:
+            def run_events(self, *, events, duration_ms, gains):
+                return {"spike_counts": np.array([0, int(gains[0] >= 1.0)])}
+
+        protocol = {
+            "splits": {"train": [0, 1], "validation": [2], "test": [3]},
+            "gain_parameterization": {"types": ["L1"]},
+            "optimizer_budget": {"candidates": 1, "seed": 4},
+            "stimulus_adapter": {"duration_ms": 10.0, "rate_hz": 120.0},
+            "readout": {"ridge_alpha": 1.0},
+        }
+        result = module.execute_frozen_signal(
+            GraphFixture(), RetinaFixture(), SimulatorFixture(), np.ones((4, 2, 2)),
+            np.array([0, 1, 0, 1]), readout=np.array([1]), paired_seed=0,
+            protocol=protocol, n_classes=2,
+        )
+
+        self.assertEqual(len(result["gain_evaluations"]), 1)
+        self.assertIn("held_out_accuracy", result)

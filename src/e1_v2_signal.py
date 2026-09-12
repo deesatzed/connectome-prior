@@ -102,6 +102,79 @@ def train_fitted_validation_accuracy(
     return float((predicted == validation_y).mean())
 
 
+def execute_frozen_signal(
+    graph,
+    retina,
+    simulator,
+    images: np.ndarray,
+    labels: np.ndarray,
+    *,
+    readout: np.ndarray,
+    paired_seed: int,
+    protocol: dict,
+    n_classes: int,
+) -> dict:
+    """Run the frozen gain-selection and final held-out evaluation roles."""
+    from gain_training import BoundedGainOptimizer
+
+    splits = protocol["splits"]
+    train = np.asarray(splits["train"], dtype=np.int64)
+    validation = np.asarray(splits["validation"], dtype=np.int64)
+    test = np.asarray(splits["test"], dtype=np.int64)
+    if not len(train) or not len(validation) or not len(test):
+        raise ValueError("frozen train, validation, and test roles must be non-empty")
+    type_scope = tuple(protocol["gain_parameterization"]["types"])
+    budget = protocol["optimizer_budget"]
+    stimulus = protocol["stimulus_adapter"]
+    ridge_alpha = float(protocol["readout"]["ridge_alpha"])
+
+    def features_for(indices: np.ndarray, candidate: np.ndarray) -> np.ndarray:
+        return sparse_features(
+            simulator,
+            retina,
+            np.asarray(images)[indices],
+            readout=readout,
+            paired_seed=paired_seed,
+            duration_ms=float(stimulus["duration_ms"]),
+            rate_hz=float(stimulus["rate_hz"]),
+            gains=gains_for_type_scope(graph, type_scope=type_scope, candidate=candidate),
+        )
+
+    def validation_objective(candidate: np.ndarray) -> float:
+        # Test indices/labels are deliberately not reachable in this closure.
+        return train_fitted_validation_accuracy(
+            train_features=features_for(train, candidate),
+            train_labels=np.asarray(labels)[train],
+            validation_features=features_for(validation, candidate),
+            validation_labels=np.asarray(labels)[validation],
+            n_classes=n_classes,
+            ridge_alpha=ridge_alpha,
+        )
+
+    optimizer = BoundedGainOptimizer(
+        type_scope=type_scope, seed=int(budget["seed"]), budget=int(budget["candidates"])
+    )
+    selected = optimizer.optimize(validation_objective=validation_objective)
+    train_features = features_for(train, selected.gains)
+    test_features = features_for(test, selected.gains)
+    held_out_accuracy = train_fitted_validation_accuracy(
+        train_features=train_features,
+        train_labels=np.asarray(labels)[train],
+        validation_features=test_features,
+        validation_labels=np.asarray(labels)[test],
+        n_classes=n_classes,
+        ridge_alpha=ridge_alpha,
+    )
+    return {
+        "held_out_accuracy": held_out_accuracy,
+        "selected_gains": selected.gains.tolist(),
+        "gain_evaluations": selected.evaluations,
+        "train_samples": int(len(train)),
+        "validation_samples": int(len(validation)),
+        "test_samples": int(len(test)),
+    }
+
+
 def _require(path: Path, *, key: str, expected: str, label: str) -> dict:
     path = Path(path)
     if not path.exists():
