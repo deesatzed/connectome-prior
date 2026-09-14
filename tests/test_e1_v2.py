@@ -25,7 +25,7 @@ class E1V2NullRunnerTests(unittest.TestCase):
 
         self.assertEqual(
             module.result_path("degree", 1, 4, Path("receipts")).name,
-            "e1_v2_degree_topology1_seed4.json",
+            "e1_v2_v6_degree_topology1_seed4.json",
         )
 
     def test_missing_predecessor_blocks_before_null_graph_load(self):

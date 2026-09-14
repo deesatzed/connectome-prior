@@ -15,6 +15,6 @@ class SignalGateTests(unittest.TestCase):
             protocol = root / "protocol.json"
             protocol.write_text(json.dumps({"status": "FROZEN", "protocol": {"paired_seeds": [0, 1], "baselines": {"test": .25}, "abort_rules": {"signal_gate": {"minimum_margin": .05}}}}))
             for seed in [0, 1]:
-                (root / f"e1_v2_signal_seed{seed}.json").write_text(json.dumps({"run_status": "COMPLETE", "held_out_accuracy": .4}))
-                (root / f"e1_v2_signal_seed{seed}_resource.json").write_text(json.dumps({"status": "COMPLETE", "exit_code": 0}))
+                (root / f"e1_v2_signal_v6_seed{seed}.json").write_text(json.dumps({"run_status": "COMPLETE", "held_out_accuracy": .4}))
+                (root / f"e1_v2_signal_v6_seed{seed}_resource.json").write_text(json.dumps({"status": "COMPLETE", "exit_code": 0}))
             self.assertEqual(adjudicate(protocol, root)["gate"], "PASSED")

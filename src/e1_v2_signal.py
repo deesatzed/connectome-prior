@@ -24,6 +24,7 @@ from tasks import TASKS, dataset
 GRAPH_ID = "real"
 DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v6.json"
 EVENT_SEED_MULTIPLIER = 1_000_000
+EVIDENCE_VERSION = "v6"
 
 
 def events_for_image(retina, image, *, seed: int, duration_ms: float, rate_hz: float):
@@ -202,7 +203,7 @@ def _require(path: Path, *, key: str, expected: str, label: str) -> dict:
 
 
 def result_path(seed: int, *, results_dir: Path = RESULTS_DIR) -> Path:
-    return Path(results_dir) / f"e1_v2_signal_seed{seed}.json"
+    return Path(results_dir) / f"e1_v2_signal_{EVIDENCE_VERSION}_seed{seed}.json"
 
 
 def run_real_seed(

@@ -27,12 +27,13 @@ DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v6.json"
 DEFAULT_SIGNAL_GATE = RESULTS_DIR / "e1_v2_signal_gate.json"
 DEFAULT_NULL_MANIFEST = RESULTS_DIR / "e1_v2_null_manifest.json"
 DEFAULT_ANALYSIS_PLAN = RESULTS_DIR / "e1_v2_analysis_plan_v2.json"
+EVIDENCE_VERSION = "v6"
 
 
 def result_path(name: str, topology_seed: int, paired_seed: int, results_dir: Path = RESULTS_DIR) -> Path:
     if name not in NULLS:
         raise ValueError(f"unknown E1-v2 null: {name}")
-    return Path(results_dir) / f"e1_v2_{name}_topology{topology_seed}_seed{paired_seed}.json"
+    return Path(results_dir) / f"e1_v2_{EVIDENCE_VERSION}_{name}_topology{topology_seed}_seed{paired_seed}.json"
 
 
 def require(path: Path, *, key: str, expected: str, label: str) -> dict:

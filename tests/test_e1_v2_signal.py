@@ -28,6 +28,14 @@ class E1V2SignalTests(unittest.TestCase):
         self.assertEqual(args.seed, 0)
         self.assertEqual(args.output, Path("receipt.json"))
 
+    def test_result_paths_are_versioned_for_corrected_protocol(self):
+        import e1_v2_signal as module
+
+        self.assertEqual(
+            module.result_path(4, results_dir=Path("receipts")).name,
+            "e1_v2_signal_v6_seed4.json",
+        )
+
     def test_missing_predecessor_blocks_before_any_graph_loader(self):
         import e1_v2_signal as module
 
