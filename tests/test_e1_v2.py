@@ -19,6 +19,7 @@ class E1V2NullRunnerTests(unittest.TestCase):
 
         self.assertEqual(module.DEFAULT_PROTOCOL.name, "e1_v2_protocol_v6.json")
         self.assertEqual(module.DEFAULT_ANALYSIS_PLAN.name, "e1_v2_analysis_plan_v2.json")
+        self.assertEqual(module.DEFAULT_SIGNAL_GATE.name, "e1_v2_signal_gate_v6.json")
 
     def test_result_paths_are_unique_per_null_topology_and_paired_seed(self):
         import e1_v2 as module

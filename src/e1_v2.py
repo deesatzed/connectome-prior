@@ -24,7 +24,7 @@ from tasks import TASKS, dataset
 
 NULLS = ("degree", "cell_sign", "er")
 DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v6.json"
-DEFAULT_SIGNAL_GATE = RESULTS_DIR / "e1_v2_signal_gate.json"
+DEFAULT_SIGNAL_GATE = RESULTS_DIR / "e1_v2_signal_gate_v6.json"
 DEFAULT_NULL_MANIFEST = RESULTS_DIR / "e1_v2_null_manifest.json"
 DEFAULT_ANALYSIS_PLAN = RESULTS_DIR / "e1_v2_analysis_plan_v2.json"
 EVIDENCE_VERSION = "v6"
