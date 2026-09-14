@@ -35,7 +35,14 @@ class E1V2SignalTests(unittest.TestCase):
             root = Path(tmp)
             with mock.patch.object(module, "load_core") as loader:
                 with self.assertRaises((FileNotFoundError, PermissionError)):
-                    module.run_real_seed(0, parity=root / "missing", ladder=root / "missing", protocol=root / "missing", attestation=root / "missing")
+                    module.run_real_seed(
+                        0,
+                        parity=root / "missing",
+                        ladder=root / "missing",
+                        protocol=root / "missing",
+                        attestation=root / "missing",
+                        output=root / "out.json",
+                    )
             loader.assert_not_called()
 
     def test_undeclared_seed_blocks_before_any_graph_loader(self):
@@ -106,12 +113,35 @@ class E1V2SignalTests(unittest.TestCase):
         simulator = SimulatorFixture()
         features = module.sparse_features(
             simulator, RetinaFixture(), np.ones((2, 2, 2)), readout=np.array([1, 2]),
-            paired_seed=7, duration_ms=10.0, rate_hz=120.0, gains=np.ones(3),
+            sample_indices=np.array([0, 1]), paired_seed=7, duration_ms=10.0,
+            rate_hz=120.0, gains=np.ones(3),
         )
 
         np.testing.assert_allclose(features, [[100.0, 200.0], [200.0, 300.0]])
         self.assertEqual(simulator.calls, 2)
         self.assertEqual(module.event_seed(7, 3), 7000003)
+
+    def test_sparse_features_bind_event_seeds_to_original_dataset_indices(self):
+        import e1_v2_signal as module
+
+        class SimulatorFixture:
+            def run_events(self, *, events, duration_ms, gains):
+                return {"spike_counts": np.array([0, 1])}
+
+        observed_seeds = []
+
+        def event_fixture(retina, image, *, seed, duration_ms, rate_hz):
+            observed_seeds.append(seed)
+            return type("Stream", (), {"events": ()})()
+
+        with mock.patch.object(module, "events_for_image", side_effect=event_fixture):
+            module.sparse_features(
+                SimulatorFixture(), object(), np.ones((2, 2, 2)),
+                sample_indices=np.array([5, 8]), readout=np.array([1]),
+                paired_seed=7, duration_ms=10.0, rate_hz=120.0, gains=np.ones(2),
+            )
+
+        self.assertEqual(observed_seeds, [7000005, 7000008])
 
     def test_type_scoped_gains_leave_other_sources_at_unity(self):
         import e1_v2_signal as module

@@ -49,6 +49,7 @@ def sparse_features(
     retina,
     images: np.ndarray,
     *,
+    sample_indices: np.ndarray,
     readout: np.ndarray,
     paired_seed: int,
     duration_ms: float,
@@ -57,21 +58,26 @@ def sparse_features(
 ) -> np.ndarray:
     """Return one sparse-engine readout-rate vector per image, without labels."""
     readout = np.asarray(readout, dtype=np.int64)
+    sample_indices = np.asarray(sample_indices, dtype=np.int64)
     if readout.ndim != 1 or not len(readout):
         raise ValueError("readout must be a non-empty one-dimensional index array")
+    if sample_indices.ndim != 1 or len(sample_indices) != len(images):
+        raise ValueError("sample_indices must align one-to-one with images")
+    if np.any(sample_indices < 0) or len(np.unique(sample_indices)) != len(sample_indices):
+        raise ValueError("sample_indices must be unique non-negative dataset indices")
     rows = np.empty((len(images), len(readout)), dtype=np.float64)
-    for sample_index, image in enumerate(images):
+    for row_index, (sample_index, image) in enumerate(zip(sample_indices, images)):
         stream = events_for_image(
             retina,
             image,
-            seed=event_seed(paired_seed, sample_index),
+            seed=event_seed(paired_seed, int(sample_index)),
             duration_ms=duration_ms,
             rate_hz=rate_hz,
         )
         result = simulator.run_events(
             events=list(stream.events), duration_ms=duration_ms, gains=gains
         )
-        rows[sample_index] = result["spike_counts"][readout] * (1000.0 / duration_ms)
+        rows[row_index] = result["spike_counts"][readout] * (1000.0 / duration_ms)
     return rows
 
 
@@ -142,6 +148,7 @@ def execute_frozen_signal(
             simulator,
             retina,
             np.asarray(images)[indices],
+            sample_indices=indices,
             readout=readout,
             paired_seed=paired_seed,
             duration_ms=float(stimulus["duration_ms"]),

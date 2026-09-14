@@ -34,6 +34,7 @@ class E1V2NullRunnerTests(unittest.TestCase):
                         signal_gate=root / "missing.json",
                         null_manifest=root / "missing.json",
                         analysis_plan=root / "missing.json",
+                        output=root / "out.json",
                     )
             loader.assert_not_called()
 
