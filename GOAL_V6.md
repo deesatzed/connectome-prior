@@ -17,10 +17,9 @@ CURRENT CHECKPOINT (verified 2026-09-14):
   - `results/e1_v2_analysis_plan_v2.json`
   - `results/e1_v2_null_manifest.json`
 - All five corrected real-only v6 seeds passed the frozen 0.30 signal gate.
-- Completed, committed null units: degree topology 0 with paired seeds 0–4,
-  and degree topology 1 with paired seed 0. These are evidence only; they
-  must not change the protocol, null contract, endpoint, threshold, or
-  execution order.
+- Completed, committed null units: the entire degree matrix (topologies 0 and
+  1, paired seeds 0–4). These are evidence only; they must not change the
+  protocol, null contract, endpoint, threshold, or execution order.
 - `results/e1_v2_v5_schedule_invalidation.json` preserves and classifies the
   prior v5 result lineage as `METHOD_INVALID` due to role-local event indexing.
 - The user-owned `results/safe-run.lock` modification is expected dirty state.

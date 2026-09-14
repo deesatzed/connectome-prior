@@ -562,6 +562,23 @@ and receipt-only aggregation are complete.
   one guarded unit at a time; do not interpret, tune against, or aggregate
   partial outcomes.
 
+## 2026-09-14 — Corrected E1-v2 v6 degree matrix complete
+
+Status: all 10 required primary degree units are complete and committed; the
+cell-sign sensitivity matrix is next. No bounded-core conclusion is authorized
+until all 30 units and the receipt-only frozen analysis are complete.
+
+- Degree topology 1 paired seeds 1–4 completed after the preceding checkpoint.
+  Each was a separate foreground guarded process with one graph loaded,
+  `signed_mV`, the frozen v6 protocol/analysis-plan hashes, exit code 0, and
+  two forced numeric threads.
+- Their observed peaks were 557.7, 550.4, 557.1, and 552.5 MiB. Together with
+  topology 0 and topology 1 seed 0, the completed degree matrix peak is 563.5
+  MiB, below the unchanged 8,192 MiB ceiling.
+- The next frozen unit is `cell_sign`, topology 0, paired seed 0. Its role is
+  mechanistic sign sensitivity only; do not treat it as an isolated primary
+  topology comparison.
+
 ## 2026-09-12 — E1-v2 frozen topology-null manifest
 
 Status: passed; this admits the bounded-core comparison runner but does not
