@@ -19,7 +19,7 @@ class E1V2SignalTests(unittest.TestCase):
     def test_runner_selects_the_latest_frozen_protocol(self):
         import e1_v2_signal as module
 
-        self.assertEqual(module.DEFAULT_PROTOCOL.name, "e1_v2_protocol_v5.json")
+        self.assertEqual(module.DEFAULT_PROTOCOL.name, "e1_v2_protocol_v6.json")
 
     def test_cli_requires_one_seed_and_immutable_output_path(self):
         import e1_v2_signal as module

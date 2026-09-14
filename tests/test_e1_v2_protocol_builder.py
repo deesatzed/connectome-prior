@@ -25,7 +25,10 @@ class E1V2ProtocolBuilderTests(unittest.TestCase):
         self.assertEqual(protocol["stimulus_adapter"]["id"], "shiu_poisson_v1")
         self.assertEqual(protocol["stimulus_adapter"]["duration_ms"], 15.0)
         self.assertEqual(protocol["stimulus_adapter"]["rate_hz"], 120.0)
-        self.assertEqual(protocol["stimulus_adapter"]["event_seed_schedule"], "paired_seed_times_1000000_plus_sample_index")
+        self.assertEqual(
+            protocol["stimulus_adapter"]["event_seed_schedule"],
+            "paired_seed_times_1000000_plus_original_dataset_index",
+        )
         self.assertEqual(protocol["dataset"], {"task": "orientation", "samples": 384, "seed": 20260912})
         self.assertEqual(protocol["readout"]["classifier"], "ridge_v1")
         self.assertEqual(protocol["readout"]["ridge_alpha"], 1.0)

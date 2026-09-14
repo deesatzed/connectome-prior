@@ -25,7 +25,7 @@ def build_protocol(graph, *, graph_hashes: dict[str, str]) -> dict:
         "graph_hashes": dict(graph_hashes),
         "dataset": {"task": TASK, "samples": 384, "seed": SPLIT_SEED},
         "retained_input_coverage": {"scope": VISUAL_PATHWAY, "gain_type_count": int(len(types)), "gain_budget": budget(graph, VISUAL_PATHWAY)},
-        "stimulus_adapter": {"id": "shiu_poisson_v1", "projection_id": "project_retina_l1l2_v1", "direct_voltage_amplitude_mv": 68.75, "rate_hz": 120.0, "duration_ms": 15.0, "dt_ms": 0.1, "event_seed_schedule": "paired_seed_times_1000000_plus_sample_index"},
+        "stimulus_adapter": {"id": "shiu_poisson_v1", "projection_id": "project_retina_l1l2_v1", "direct_voltage_amplitude_mv": 68.75, "rate_hz": 120.0, "duration_ms": 15.0, "dt_ms": 0.1, "event_seed_schedule": "paired_seed_times_1000000_plus_original_dataset_index"},
         "gain_parameterization": {"scope": "outgoing weights by frozen visual-pathway type", "types": types.tolist()},
         "optimizer": "bounded_validation_candidate_search_v1",
         "optimizer_budget": {"candidates": 32, "seed": SPLIT_SEED, "candidate_bounds": [0.5, 1.5], "selection_role": "validation_only"},

@@ -23,10 +23,10 @@ from tasks import TASKS, dataset
 
 
 NULLS = ("degree", "cell_sign", "er")
-DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v5.json"
+DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v6.json"
 DEFAULT_SIGNAL_GATE = RESULTS_DIR / "e1_v2_signal_gate.json"
 DEFAULT_NULL_MANIFEST = RESULTS_DIR / "e1_v2_null_manifest.json"
-DEFAULT_ANALYSIS_PLAN = RESULTS_DIR / "e1_v2_analysis_plan_v1.json"
+DEFAULT_ANALYSIS_PLAN = RESULTS_DIR / "e1_v2_analysis_plan_v2.json"
 
 
 def result_path(name: str, topology_seed: int, paired_seed: int, results_dir: Path = RESULTS_DIR) -> Path:

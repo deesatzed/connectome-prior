@@ -22,7 +22,7 @@ from tasks import TASKS, dataset
 
 
 GRAPH_ID = "real"
-DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v5.json"
+DEFAULT_PROTOCOL = RESULTS_DIR / "e1_v2_protocol_v6.json"
 EVENT_SEED_MULTIPLIER = 1_000_000
 
 
