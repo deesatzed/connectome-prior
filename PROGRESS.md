@@ -539,6 +539,29 @@ Status: passed its per-seed scientific and resource gates; no null was loaded.
   normal side effect of this task's mandatory guarded attestation run; it is
   never staged or manually restored.
 
+## 2026-09-14 — Corrected E1-v2 v6 signal gate, analysis plan, and degree checkpoint
+
+Status: v6 predecessor gates passed and frozen; 6 of 30 required v6 null
+units are complete. No conclusion is authorized until the entire frozen matrix
+and receipt-only aggregation are complete.
+
+- The corrected v6 real-only gate at `results/e1_v2_signal_gate_v6.json`
+  passed all five frozen paired seeds at the 0.30 threshold. The outcome-free
+  `results/e1_v2_analysis_plan_v2.json` binds the v6 protocol, signal gate,
+  and null manifest hashes before null interpretation.
+- The v5 results remain separately preserved as `METHOD_INVALID` because their
+  event seeds were indexed by role-local position. No v5 outcome is a v6 input.
+- Degree topology 0 completed paired seeds 0–4; degree topology 1 completed
+  paired seed 0. Each unit ran in its own foreground `safe_run.py` process,
+  produced a committed scientific/resource receipt pair, exited 0, retained
+  `signed_mV` and v6 protocol/analysis-plan bindings, and loaded one graph.
+- Observed degree-unit peaks through this checkpoint were 480.7, 510.0,
+  548.5, 550.2, 542.7, and 563.5 MiB, all below the unchanged 8,192 MiB
+  ceiling. Resource receipts forced two numeric threads.
+- The next frozen unit is degree topology 1, paired seed 1. Continue exactly
+  one guarded unit at a time; do not interpret, tune against, or aggregate
+  partial outcomes.
+
 ## 2026-09-12 — E1-v2 frozen topology-null manifest
 
 Status: passed; this admits the bounded-core comparison runner but does not
