@@ -1,0 +1,14 @@
+{
+  "status": "SUPERSEDED_REPORTING_SCHEMA",
+  "supersedes": {
+    "path": "results/e1_v2_summary.json",
+    "sha256": "78bd95d7c009a3873987ca54e4520365bb3363867ff533d09a70a28bef3f53e2"
+  },
+  "successor": {
+    "path": "results/e1_v2_summary_v2.json",
+    "sha256": "f6eced394435e8ed4e7f53877317490b7f7c2e613187420164f0664cfe1749e4"
+  },
+  "reason": "The v1 report omitted required receipt hash inventory, per-unit resource peaks, topology-level paired values, and an explicit empty missing-or-failed-unit inventory. Its frozen paired-bootstrap calculation and bounded-core conclusion are retained and recomputed unchanged by v2.",
+  "method_status": "V6_PROTOCOL_AND_ANALYSIS_RULE_UNCHANGED",
+  "whole_connectome": "UNTESTED"
+}

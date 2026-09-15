@@ -95,7 +95,7 @@ PROOF OF DONE:
    jq -e '.status == "FROZEN"' results/e1_v2_protocol_v6.json
    jq -e '.gate == "PASSED"' results/e1_v2_signal_gate_v6.json
    jq -e '.status == "FROZEN"' results/e1_v2_analysis_plan_v2.json
-   jq -e '.run_status == "COMPLETE"' results/e1_v2_summary.json
+   jq -e '.run_status == "COMPLETE"' results/e1_v2_summary_v2.json
    git diff --check
    ```
 

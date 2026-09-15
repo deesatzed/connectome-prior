@@ -1,12 +1,14 @@
-# E1 status — E1-v2 pending; historical bounded result method-invalid
+# E1 status — corrected bounded-core v6 complete; historical result method-invalid
 
 ## 2026-09-15 corrected E1-v2 v6 — UNSUPPORTED_IN_BOUNDED_CORE
 
 The corrected, frozen v6 protocol passed its real-only signal gate and all 30
 serial guarded null units. Its receipt-only degree comparison reports a mean
 real-minus-degree difference of -0.234375 with frozen paired-bootstrap 95% CI
-[-0.2708333, -0.20625], therefore **UNSUPPORTED_IN_BOUNDED_CORE**. This result
-does not support a whole-connectome claim; that claim remains **UNTESTED**.
+[-0.2708333, -0.20625], therefore **UNSUPPORTED_IN_BOUNDED_CORE**. The
+hash-bound `e1_v2_summary_v2.json` is the complete reporting successor to the
+preserved initial summary. This result does not support a whole-connectome
+claim; that claim remains **UNTESTED**.
 Historical evidence below remains `INCONCLUSIVE / METHOD-INVALID`.
 
 ## 2026-09-11 historical bounded-core result — INCONCLUSIVE / METHOD-INVALID

@@ -1,0 +1,271 @@
+{
+  "conclusion": "UNSUPPORTED_IN_BOUNDED_CORE",
+  "format": "e1_v2_summary_v2",
+  "frozen_analysis": {
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20260912,
+    "primary_null": "degree",
+    "topology_aggregation": "mean_null_accuracy_within_paired_seed"
+  },
+  "input_hashes": {
+    "e1_v2_analysis_plan_v2.json": "f840fbda8fb4f8f669834218b4bc28952816fef9b75f14941d029f335db25c6e",
+    "e1_v2_null_manifest.json": "6cf428cb762cf926fad10d9e4d7bac93f5f5f5c32f84c4203b0bc45230bb21e8",
+    "e1_v2_protocol_v6.json": "f7e9c751c0de8bd9a0170e9b61d50928f0c60f14bbab1be502c95a69847331e9",
+    "e1_v2_signal_gate_v6.json": "0eafbff41be10d61edf9d68a5bf00ed94a568d1882ebb25d5bb51e90ee9167b4",
+    "e1_v2_signal_v6_seed0.json": "d78027a29bfa652ff0bf89c2e4a19993710b4d7b3c374939f3bc38c6b8be1162",
+    "e1_v2_signal_v6_seed0_resource.json": "ce1962aa696e80f1393b97efb54533ec3fc958d9afc1a7655278c229855df89a",
+    "e1_v2_signal_v6_seed1.json": "081cd77c3a3df9a4ccd113fdabe93a725de7b8fd142d6baf2de8b1c6b5968842",
+    "e1_v2_signal_v6_seed1_resource.json": "3cc2de99e16848f4e9183961280b02e9e9ede7a353a1fc2ed4c81725196e180f",
+    "e1_v2_signal_v6_seed2.json": "fb91a66f341182272eaf0557bf6f1e5870ece4a67e6dd62408caaaaf1e9c00b6",
+    "e1_v2_signal_v6_seed2_resource.json": "c72d2e3f819bf0b52f36161aaa75c2c4cb6990ded40860c205b8d1fba5fd1d06",
+    "e1_v2_signal_v6_seed3.json": "014c2fd5c128ab2603e8d77ab1262644327c8c758ddc32dc82f2995c68f13298",
+    "e1_v2_signal_v6_seed3_resource.json": "1394afecdd36b895429710f07990519c1b12cb98bff6d7973d7b3d0cf954d0d1",
+    "e1_v2_signal_v6_seed4.json": "b62af4d442b81c219f8871e0763dd85aedeb26cafd10bdebaa4f9b2f2840b948",
+    "e1_v2_signal_v6_seed4_resource.json": "f5ed60bde4f7a1f46ff471952468cd573dd17fe98a618647f840f02cc404188b",
+    "e1_v2_v6_cell_sign_topology0_seed0.json": "c09e8e6a77bc1e45360c1fcda42d17d43ccc209d112fe7cbe486d1a31ba890a6",
+    "e1_v2_v6_cell_sign_topology0_seed0_resource.json": "dc7ed30174631209cf0d6f5723f3734d0a9207413f11154e9a934d2af81dc0af",
+    "e1_v2_v6_cell_sign_topology0_seed1.json": "7ba20e9a2deda9e333f7c007257f5a1ba1d3a1437fe5c8903783e652bd2fe172",
+    "e1_v2_v6_cell_sign_topology0_seed1_resource.json": "ecfb792c5401e159bc4edef107b3d160cd2f825537c7921880bd255b2f36b1b9",
+    "e1_v2_v6_cell_sign_topology0_seed2.json": "5b26a00626d18309732f64c796a80e920c88f3c7d7348b77bdbfa2173dd7279d",
+    "e1_v2_v6_cell_sign_topology0_seed2_resource.json": "8ea6050f15d688593b1e938f9a89d3753dda3fd820584da37b61677572d0f580",
+    "e1_v2_v6_cell_sign_topology0_seed3.json": "00c6d743bffdfb8534bacb090c875298e9677ba1f80fd069029247c19d8ae1b2",
+    "e1_v2_v6_cell_sign_topology0_seed3_resource.json": "dfd082caa62218cde2ad40a0291a69cd7395778c704438a1a0891a8234081ab9",
+    "e1_v2_v6_cell_sign_topology0_seed4.json": "7d57bbc05679fb59df9b244ecbabf8f9c8d6d01433ff3e339ded362e60c038e4",
+    "e1_v2_v6_cell_sign_topology0_seed4_resource.json": "4d1c6d7e090fa0d0812d8235432f67185e9f54040b25f0d34ccaecfa99bf1af8",
+    "e1_v2_v6_cell_sign_topology1_seed0.json": "c643f881eea6f6761dd6f60f24bce6c6d73364543f46b3052fbfa0e6abaf704c",
+    "e1_v2_v6_cell_sign_topology1_seed0_resource.json": "406fe8edb60430986272a2de45b1c551330f80c9bef4dc34a6b44b136ce6c99d",
+    "e1_v2_v6_cell_sign_topology1_seed1.json": "1de028c2359efbe5dc1e49105a23461f567b298f793701d6694628b682253139",
+    "e1_v2_v6_cell_sign_topology1_seed1_resource.json": "ee5b02187f81b93724ee9a77ed74294ddb1cea65a68cf024f6cdf34b892145c5",
+    "e1_v2_v6_cell_sign_topology1_seed2.json": "8ea82a40fe9f72f7c75c85dafba7914e8d9556fde3470508bd2cf4d8361a7d23",
+    "e1_v2_v6_cell_sign_topology1_seed2_resource.json": "a6f9315808a0f2845668b88a7cdf71121525c17513cf88087221573c87603679",
+    "e1_v2_v6_cell_sign_topology1_seed3.json": "74a6ade0f8de90257208af5e80e38ac9f669f4f934de879b8482d33dbde7532b",
+    "e1_v2_v6_cell_sign_topology1_seed3_resource.json": "3d7a2f893d100df257ee01e09d9caf9ef6af1b7593dc8834a8306524c7a8df74",
+    "e1_v2_v6_cell_sign_topology1_seed4.json": "c373a34ec9f235cd3e7f125f74c6ad6c3da0c572a981b2a6dd7438e6cd3a8625",
+    "e1_v2_v6_cell_sign_topology1_seed4_resource.json": "67d9f995c75d7b4fbeb2fa3ebc1dd79be6c2c7514badec480236544942e79829",
+    "e1_v2_v6_degree_topology0_seed0.json": "ec6380fd6ec68ba36f4975f1418f9f6cf8aae7db475277f1a1e455116d825a55",
+    "e1_v2_v6_degree_topology0_seed0_resource.json": "a9ee26a2847e42e037e13b0f4e375edf3fca1f91591c8a8e582a495c2d36fd5e",
+    "e1_v2_v6_degree_topology0_seed1.json": "ac93d7cb069d36f0f6c4296ac931de89904c4711103f6fdd33a18b4d7dddbc12",
+    "e1_v2_v6_degree_topology0_seed1_resource.json": "dd00e7c6dc74fe745c53851fb8983e876912c8c8e1df4280beedd037db2e8cd8",
+    "e1_v2_v6_degree_topology0_seed2.json": "b7387ff98766e5866908feaff3a361bb5f9b478f1c08ca5d7ef4e4635bdfee6c",
+    "e1_v2_v6_degree_topology0_seed2_resource.json": "7d4335fc826598c124b0c1b9ad8fdbad7309ae5cb785755f48977433e320110d",
+    "e1_v2_v6_degree_topology0_seed3.json": "689e6b506c5bfc8192518546c6d2bcd192e54e188ee14bbc9979e59ca7ca6e9c",
+    "e1_v2_v6_degree_topology0_seed3_resource.json": "41dd0a10eebe7bbb4f17d81887744dd731c68243a0da02ee5cf602861681115d",
+    "e1_v2_v6_degree_topology0_seed4.json": "77f136e1e0cbcaf077db95197b11afed35aaf34ead71d8b66ffd5e41fed9abf0",
+    "e1_v2_v6_degree_topology0_seed4_resource.json": "cbaa263d735241ae744ed0bef2e3cfeaeaa68d412a1dbd8c34dd293dc479953d",
+    "e1_v2_v6_degree_topology1_seed0.json": "6d5bb49fd1239189ec6d756203de58a09db01f4d96bf0edeff2a51396a0a8b19",
+    "e1_v2_v6_degree_topology1_seed0_resource.json": "22711e300504baccad6df7aa77050e4b4187b3a22525f765c91551f7600b4045",
+    "e1_v2_v6_degree_topology1_seed1.json": "f99229544844f95c8c73b5a3611cbcb0bbc15c3f915531fa33bd5dbb9ba2bf4e",
+    "e1_v2_v6_degree_topology1_seed1_resource.json": "2e0939d53d914cab7cb691d0e2f7cdea4c95e4533dcf106c9864f318571c8e97",
+    "e1_v2_v6_degree_topology1_seed2.json": "8c3b90c790e05a206617f38f0621a7861483c64409db67d8e6026da15f49d25f",
+    "e1_v2_v6_degree_topology1_seed2_resource.json": "417b206742090b4575ed1c2c686a3f0aa6d186a3c08fd452ac2e33dc82c57d23",
+    "e1_v2_v6_degree_topology1_seed3.json": "86d4acba19dfe3ec3feafbee8e11a113365a37cc00a58c210087d6b6486bbf72",
+    "e1_v2_v6_degree_topology1_seed3_resource.json": "9765d018221c63476f6a54155b4232f111453d980f1a8e108cbf99f688b6c874",
+    "e1_v2_v6_degree_topology1_seed4.json": "0a544f9f6041ccd457cdea7846aaffc9758598555ba4b5734d3e6d619fa51843",
+    "e1_v2_v6_degree_topology1_seed4_resource.json": "ef87b83598900d74721b016fc85b249cf11ad0ff30fbb1c7c0e5c56f35ce9a33",
+    "e1_v2_v6_er_topology0_seed0.json": "cf4453b534702507aabd410118d9c4d245be29cb562a9af6d0d34b7a675c6b77",
+    "e1_v2_v6_er_topology0_seed0_resource.json": "d307da7e7b5d7e884072e5492e05c37b679e46920370012a2c056418ebdbeac4",
+    "e1_v2_v6_er_topology0_seed1.json": "3e619a05cc670d0ef1c4945ffa64c685a7e95ccf0ce17ca477c6a59e0d8e3b7a",
+    "e1_v2_v6_er_topology0_seed1_resource.json": "24f34983bd3bab199ddee58d85449e3c2ff7a6b6d6e10531f8d1bc9ff73a9da7",
+    "e1_v2_v6_er_topology0_seed2.json": "3d441195ac108fc646b4e80b6080c099db259dedc68d0e0ae9d587da72cbf2e3",
+    "e1_v2_v6_er_topology0_seed2_resource.json": "44c17add8e8e4f03987157c0b1aa04c4aa137df9a54bcf2a6bb54f593bade6b1",
+    "e1_v2_v6_er_topology0_seed3.json": "9697d1f1afeaf791a697e0f05ab0801548e21923008ea5247c0ec1d2fe56b87d",
+    "e1_v2_v6_er_topology0_seed3_resource.json": "564a8259ec3829a5950b4ad0c346f0b9ff1e821a81657aa7571e8a1fa801f6d3",
+    "e1_v2_v6_er_topology0_seed4.json": "0d64bdbba79bc7c959ff258a4abb439480586318c64c4ab7d7fd590a1e450d59",
+    "e1_v2_v6_er_topology0_seed4_resource.json": "0ff50fd21c0cd1f0b6814a836f839700ddfedd6efed54c62a945ebb2ddcd1c37",
+    "e1_v2_v6_er_topology1_seed0.json": "ad20ea5dd93adb69a1ec974fdf8bd5778b43be35ad974d480b5628d14711d555",
+    "e1_v2_v6_er_topology1_seed0_resource.json": "6edbcb323a48b9f925332eebf51f8a4872b937c6159964c9944484f0b2436bcf",
+    "e1_v2_v6_er_topology1_seed1.json": "8084bd4b9f8c4059046afa66551746aaf0b0193c7fc89f5f5141ecf675db93bd",
+    "e1_v2_v6_er_topology1_seed1_resource.json": "d96ef998e13cf9caa379df20b196f899e19a5dc7114dda979b233b0fe717e93a",
+    "e1_v2_v6_er_topology1_seed2.json": "7ab18ce8664aa8b11f3c6086d015ead13545b5556625b73e25fa109cdfe2266d",
+    "e1_v2_v6_er_topology1_seed2_resource.json": "edac8e284cc006f040aeea191cf90fafae9d3a76f160c612c0b385bdd0de6107",
+    "e1_v2_v6_er_topology1_seed3.json": "dbb25ab1759331a8ec52b05621b719beae5070a6d832016a639d17a937e14276",
+    "e1_v2_v6_er_topology1_seed3_resource.json": "dac44ae4edea219c0d1dfaacec32cca69de6a61d0bc0c3e64918c8de86877278",
+    "e1_v2_v6_er_topology1_seed4.json": "ac915fc5dfd0cf62fdf28d16f1b53d93496a705677edf92ea5bc6a564800c43b",
+    "e1_v2_v6_er_topology1_seed4_resource.json": "9f6a8e4461bc7166f89e2c926bbb3dc45b38f79601d7a97be8d38260d0047e70"
+  },
+  "missing_or_failed_units": [],
+  "real_accuracy": [
+    0.4375,
+    0.4791666666666667,
+    0.40625,
+    0.4583333333333333,
+    0.4895833333333333
+  ],
+  "resource_peaks_mib": {
+    "cell_sign": {
+      "e1_v2_v6_cell_sign_topology0_seed0": 536.9,
+      "e1_v2_v6_cell_sign_topology0_seed1": 550.5,
+      "e1_v2_v6_cell_sign_topology0_seed2": 524.2,
+      "e1_v2_v6_cell_sign_topology0_seed3": 555.8,
+      "e1_v2_v6_cell_sign_topology0_seed4": 552.8,
+      "e1_v2_v6_cell_sign_topology1_seed0": 562.0,
+      "e1_v2_v6_cell_sign_topology1_seed1": 546.6,
+      "e1_v2_v6_cell_sign_topology1_seed2": 535.8,
+      "e1_v2_v6_cell_sign_topology1_seed3": 541.1,
+      "e1_v2_v6_cell_sign_topology1_seed4": 547.8
+    },
+    "degree": {
+      "e1_v2_v6_degree_topology0_seed0": 480.7,
+      "e1_v2_v6_degree_topology0_seed1": 510.0,
+      "e1_v2_v6_degree_topology0_seed2": 548.5,
+      "e1_v2_v6_degree_topology0_seed3": 550.2,
+      "e1_v2_v6_degree_topology0_seed4": 542.7,
+      "e1_v2_v6_degree_topology1_seed0": 563.5,
+      "e1_v2_v6_degree_topology1_seed1": 557.7,
+      "e1_v2_v6_degree_topology1_seed2": 550.4,
+      "e1_v2_v6_degree_topology1_seed3": 557.1,
+      "e1_v2_v6_degree_topology1_seed4": 552.5
+    },
+    "er": {
+      "e1_v2_v6_er_topology0_seed0": 554.2,
+      "e1_v2_v6_er_topology0_seed1": 557.4,
+      "e1_v2_v6_er_topology0_seed2": 547.7,
+      "e1_v2_v6_er_topology0_seed3": 536.8,
+      "e1_v2_v6_er_topology0_seed4": 546.7,
+      "e1_v2_v6_er_topology1_seed0": 556.7,
+      "e1_v2_v6_er_topology1_seed1": 529.7,
+      "e1_v2_v6_er_topology1_seed2": 521.7,
+      "e1_v2_v6_er_topology1_seed3": 534.3,
+      "e1_v2_v6_er_topology1_seed4": 541.8
+    },
+    "real": {
+      "e1_v2_signal_v6_seed0": 490.9,
+      "e1_v2_signal_v6_seed1": 470.4,
+      "e1_v2_signal_v6_seed2": 512.0,
+      "e1_v2_signal_v6_seed3": 494.9,
+      "e1_v2_signal_v6_seed4": 474.6
+    }
+  },
+  "run_status": "COMPLETE",
+  "summaries": {
+    "cell_sign": {
+      "accuracy_resolution": 0.010416666666666666,
+      "baseline": 0.25,
+      "baseline_relative_null": 0.09375,
+      "baseline_relative_real": 0.204166666667,
+      "bootstrap_95_ci": [
+        0.08541666666666667,
+        0.13333333333333333
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20260912,
+      "mean_paired_difference": 0.11041666666666665,
+      "paired_differences": [
+        0.09375,
+        0.130208333333,
+        0.067708333333,
+        0.114583333333,
+        0.145833333333
+      ]
+    },
+    "degree": {
+      "accuracy_resolution": 0.010416666666666666,
+      "baseline": 0.25,
+      "baseline_relative_null": 0.438541666667,
+      "baseline_relative_real": 0.204166666667,
+      "bootstrap_95_ci": [
+        -0.27083333333333337,
+        -0.20624999999999996
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20260912,
+      "mean_paired_difference": -0.234375,
+      "paired_differences": [
+        -0.192708333333,
+        -0.239583333333,
+        -0.302083333333,
+        -0.213541666667,
+        -0.223958333333
+      ]
+    },
+    "er": {
+      "accuracy_resolution": 0.010416666666666666,
+      "baseline": 0.25,
+      "baseline_relative_null": 0.128125,
+      "baseline_relative_real": 0.204166666667,
+      "bootstrap_95_ci": [
+        0.028125,
+        0.11562499999999995
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20260912,
+      "mean_paired_difference": 0.07604166666666665,
+      "paired_differences": [
+        0.09375,
+        0.0625,
+        -0.015625,
+        0.140625,
+        0.098958333333
+      ]
+    }
+  },
+  "topology_accuracy": {
+    "cell_sign": {
+      "0": [
+        0.3333333333333333,
+        0.3541666666666667
+      ],
+      "1": [
+        0.2708333333333333,
+        0.4270833333333333
+      ],
+      "2": [
+        0.3229166666666667,
+        0.3541666666666667
+      ],
+      "3": [
+        0.34375,
+        0.34375
+      ],
+      "4": [
+        0.2916666666666667,
+        0.3958333333333333
+      ]
+    },
+    "degree": {
+      "0": [
+        0.6041666666666666,
+        0.65625
+      ],
+      "1": [
+        0.7395833333333334,
+        0.6979166666666666
+      ],
+      "2": [
+        0.6979166666666666,
+        0.71875
+      ],
+      "3": [
+        0.6979166666666666,
+        0.6458333333333334
+      ],
+      "4": [
+        0.7083333333333334,
+        0.71875
+      ]
+    },
+    "er": {
+      "0": [
+        0.3854166666666667,
+        0.3020833333333333
+      ],
+      "1": [
+        0.3854166666666667,
+        0.4479166666666667
+      ],
+      "2": [
+        0.46875,
+        0.375
+      ],
+      "3": [
+        0.34375,
+        0.2916666666666667
+      ],
+      "4": [
+        0.3854166666666667,
+        0.3958333333333333
+      ]
+    }
+  },
+  "whole_connectome": "UNTESTED"
+}

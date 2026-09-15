@@ -21,12 +21,11 @@ CURRENT CHECKPOINT (verified 2026-09-14):
   units (topologies 0 and 1, paired seeds 0–4). These are evidence only; they
   must not change the protocol, null contract, endpoint, threshold, or
   execution order.
-- `results/e1_v2_summary.json` records the frozen paired-bootstrap conclusion
-  `UNSUPPORTED_IN_BOUNDED_CORE` with the whole-connectome claim `UNTESTED`.
-  It is preserved as immutable evidence. Before this goal can be marked
-  complete, its required provenance/peak inventory must be independently
-  verified or a new versioned summary must be produced with an explicit
-  supersession record; it must never be overwritten.
+- `results/e1_v2_summary.json` is preserved as the immutable initial report.
+  Its hash-bound reporting-schema supersession record points to
+  `results/e1_v2_summary_v2.json`, which retains the frozen paired-bootstrap
+  conclusion `UNSUPPORTED_IN_BOUNDED_CORE`, the whole-connectome state
+  `UNTESTED`, and the complete provenance/peak inventory.
 - `results/e1_v2_v5_schedule_invalidation.json` preserves and classifies the
   prior v5 result lineage as `METHOD_INVALID` due to role-local event indexing.
 - The user-owned `results/safe-run.lock` modification is expected dirty state.
@@ -70,8 +69,10 @@ PROOF OF DONE:
    - It aggregates the two topology results within each paired seed exactly as
      `mean_null_accuracy_within_paired_seed`, then applies the frozen degree
      paired-bootstrap rule with 10,000 draws and seed 20260912.
-   - `results/e1_v2_summary.json` is immutable and has `run_status ==
-     "COMPLETE"`; it reports raw paired values, effect sizes, paired interval,
+   - `results/e1_v2_summary.json` is immutable and is superseded only by the
+     hash-bound `results/e1_v2_summary_v1_supersession.json`. Its immutable
+     `results/e1_v2_summary_v2.json` successor has `run_status == "COMPLETE"`;
+     it reports raw paired values, effect sizes, paired interval,
      per-split baselines, accuracy resolution, every resource peak, all input
      hashes, missing/failed units (empty on success), exactly one allowed
      bounded-core conclusion, and `whole_connectome: "UNTESTED"`.
@@ -120,7 +121,7 @@ PROOF OF DONE:
    jq -e '.status == "FROZEN"' results/e1_v2_protocol_v6.json
    jq -e '.gate == "PASSED"' results/e1_v2_signal_gate_v6.json
    jq -e '.status == "FROZEN"' results/e1_v2_analysis_plan_v2.json
-   jq -e '.run_status == "COMPLETE"' results/e1_v2_summary.json
+   jq -e '.run_status == "COMPLETE"' results/e1_v2_summary_v2.json
    git diff --check
    git status --short --branch
    ```
