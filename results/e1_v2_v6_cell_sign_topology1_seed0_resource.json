@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "memory_limit_mib": 8192,
+  "peak_rss_mib": 562.0,
+  "elapsed_seconds": 726.717,
+  "threads": 2,
+  "poll_seconds": 0.25,
+  "command": [
+    "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+    "src/e1_v2.py",
+    "--null",
+    "cell_sign",
+    "--topology-seed",
+    "1",
+    "--seed",
+    "0",
+    "--output",
+    "results/e1_v2_v6_cell_sign_topology1_seed0.json"
+  ]
+}
