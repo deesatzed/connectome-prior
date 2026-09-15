@@ -15,6 +15,13 @@ Status: scientific matrix and receipt-only aggregation complete.
   incomplete reporting schema. The v2 successor independently recomputes the
   same frozen conclusion and carries 74 input hashes, every resource peak,
   topology-level paired values, and an explicit empty missing/failed inventory.
+- The preserved v1 summary SHA-256 is
+  `78bd95d7c009a3873987ca54e4520365bb3363867ff533d09a70a28bef3f53e2`;
+  the complete v2 successor SHA-256 is
+  `f6eced394435e8ed4e7f53877317490b7f7c2e613187420164f0664cfe1749e4`.
+  Focused aggregation and verifier suites both passed with exit 0 before the
+  v2 receipt was committed. The retained unrelated dirty state is
+  `results/safe-run.lock`.
 
 ## 2026-09-11 — Task 1: historical-method invalidation
 
