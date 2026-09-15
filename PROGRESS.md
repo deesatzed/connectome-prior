@@ -1,5 +1,15 @@
 # Progress
 
+## 2026-09-15 — Corrected E1-v2 v6 conclusion
+
+Status: scientific matrix and receipt-only aggregation complete.
+
+- All 30 frozen v6 null units completed separately through `safe_run.py`; no
+  resource receipt exceeded 563.5 MiB or failed its 8 GiB guard.
+- `results/e1_v2_summary.json` reports `UNSUPPORTED_IN_BOUNDED_CORE`: the
+  frozen degree paired-bootstrap 95% CI is [-0.2708333, -0.20625].
+- This is not a whole-connectome conclusion; that claim remains `UNTESTED`.
+
 ## 2026-09-11 — Task 1: historical-method invalidation
 
 Status: complete
