@@ -9,6 +9,11 @@ Status: scientific matrix and receipt-only aggregation complete.
 - `results/e1_v2_summary.json` reports `UNSUPPORTED_IN_BOUNDED_CORE`: the
   frozen degree paired-bootstrap 95% CI is [-0.2708333, -0.20625].
 - This is not a whole-connectome conclusion; that claim remains `UNTESTED`.
+- Final verifier characterization test passed on 2026-09-15 (exit 0). The
+  existing summary is immutable and has the correct frozen result, but its
+  minimal schema omits the provenance/peak inventory required by `GOAL_V6.md`.
+  Preserve it; close that reporting-contract gap only with independent
+  verification or a versioned successor plus supersession record.
 
 ## 2026-09-11 — Task 1: historical-method invalidation
 

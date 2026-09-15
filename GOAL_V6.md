@@ -17,10 +17,16 @@ CURRENT CHECKPOINT (verified 2026-09-14):
   - `results/e1_v2_analysis_plan_v2.json`
   - `results/e1_v2_null_manifest.json`
 - All five corrected real-only v6 seeds passed the frozen 0.30 signal gate.
-- Completed, committed null units: the entire degree and cell-sign matrices
-  (topologies 0 and 1, paired seeds 0–4). These are evidence only; they must
-  not change the protocol, null contract, endpoint, threshold, or execution
-  order.
+- Completed, committed null units: all 30 frozen degree, cell-sign, and ER
+  units (topologies 0 and 1, paired seeds 0–4). These are evidence only; they
+  must not change the protocol, null contract, endpoint, threshold, or
+  execution order.
+- `results/e1_v2_summary.json` records the frozen paired-bootstrap conclusion
+  `UNSUPPORTED_IN_BOUNDED_CORE` with the whole-connectome claim `UNTESTED`.
+  It is preserved as immutable evidence. Before this goal can be marked
+  complete, its required provenance/peak inventory must be independently
+  verified or a new versioned summary must be produced with an explicit
+  supersession record; it must never be overwritten.
 - `results/e1_v2_v5_schedule_invalidation.json` preserves and classifies the
   prior v5 result lineage as `METHOD_INVALID` due to role-local event indexing.
 - The user-owned `results/safe-run.lock` modification is expected dirty state.
