@@ -1,5 +1,12 @@
 # Hex-column core status
 
+## Corrected E1-v2 v6 conclusion
+
+`results/e1_v2_summary.json` records **UNSUPPORTED_IN_BOUNDED_CORE** under the
+frozen degree paired-bootstrap rule (95% CI [-0.2708333, -0.20625]). It is
+bounded-core evidence only; the original whole-connectome Claim 1 is
+**UNTESTED**. Historical results below remain method-invalid.
+
 Date: 2026-09-11
 
 ## Current gate

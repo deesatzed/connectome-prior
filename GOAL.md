@@ -92,7 +92,7 @@ PROOF OF DONE:
    /Users/o2satz/miniforge3/envs/py313/bin/python3 src/verify_method_contract.py
    jq -e '.gate == "PASSED"' results/lif_engine_parity_v1.json
    jq -e '.gate == "PASSED"' results/lif_memory_ladder_v1.json
-   jq -e '.status == "FROZEN"' results/e1_v2_protocol.json
+   jq -e '.status == "FROZEN"' results/e1_v2_protocol_v6.json
    jq -e '.run_status == "COMPLETE"' results/e1_v2_summary.json
    git diff --check
    ```
