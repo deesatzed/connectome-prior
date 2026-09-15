@@ -54,12 +54,14 @@ class AnalyseTests(unittest.TestCase):
                 "protocol_path": "results/e1_v2_protocol_v6.json",
                 "weight_unit": "signed_mV", "engine_id": "sparse_alpha_lif_v1",
                 "test_samples": 96, "held_out_accuracy": .4 + seed / 100,
+                "stimulus_id": "shiu_poisson_v1", "dynamics": {"dt_ms": .1},
+                "code_revision": "abc123", "elapsed_seconds": 1,
                 "preflight": {"status": "PASSED", "soft_limit_mib": 6144,
                               "estimated_peak_mib": 40},
             })
             write_json(results / f"e1_v2_signal_v6_seed{seed}_resource.json", {
                 "status": "COMPLETE", "exit_code": 0, "threads": 2,
-                "memory_limit_mib": 8192, "peak_rss_mib": 100,
+                "memory_limit_mib": 8192, "peak_rss_mib": 100, "elapsed_seconds": 1,
             })
         for name, role in (("degree", "primary_topology_comparator"),
                            ("cell_sign", "mechanistic_sign_sensitivity"),
@@ -74,12 +76,14 @@ class AnalyseTests(unittest.TestCase):
                         "weight_unit": "signed_mV", "engine_id": "sparse_alpha_lif_v1",
                         "protocol_sha256": protocol_hash, "analysis_plan_sha256": plan_hash,
                         "test_samples": 96, "held_out_accuracy": .5 + seed / 100,
+                        "stimulus_id": "shiu_poisson_v1", "dynamics": {"dt_ms": .1},
+                        "code_revision": "abc123", "elapsed_seconds": 1,
                         "preflight": {"status": "PASSED", "soft_limit_mib": 6144,
                                       "estimated_peak_mib": 40},
                     })
                     write_json(results / f"{stem}_resource.json", {
                         "status": "COMPLETE", "exit_code": 0, "threads": 2,
-                        "memory_limit_mib": 8192, "peak_rss_mib": 100,
+                        "memory_limit_mib": 8192, "peak_rss_mib": 100, "elapsed_seconds": 1,
                     })
         return plan, results
 
@@ -97,6 +101,16 @@ class AnalyseTests(unittest.TestCase):
             plan, results = self.make_chain(Path(d))
             path = results / "e1_v2_v6_degree_topology0_seed0.json"
             payload = json.loads(path.read_text()); payload["null_role"] = "wrong"
+            write_json(path, payload)
+            with self.assertRaises(ValueError):
+                module.aggregate(plan, results, results / "out.json")
+
+    def test_rejects_missing_scientific_provenance(self):
+        import analyse_e1_v2 as module
+        with tempfile.TemporaryDirectory() as d:
+            plan, results = self.make_chain(Path(d))
+            path = results / "e1_v2_v6_degree_topology0_seed0.json"
+            payload = json.loads(path.read_text()); del payload["stimulus_id"]
             write_json(path, payload)
             with self.assertRaises(ValueError):
                 module.aggregate(plan, results, results / "out.json")

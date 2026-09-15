@@ -43,6 +43,9 @@ def _resource(path: Path, input_hashes: dict, peaks: dict) -> dict:
     peak = data.get("peak_rss_mib")
     _require(isinstance(peak, (int, float)) and 0 <= peak < 8192,
              f"unsafe resource peak: {path}")
+    _require(isinstance(data.get("elapsed_seconds"), (int, float))
+             and data["elapsed_seconds"] >= 0,
+             f"missing resource elapsed time: {path}")
     input_hashes[path.name] = _hash(path)
     peaks[path.stem.removesuffix("_resource")] = peak
     return data
@@ -55,6 +58,18 @@ def _preflight(receipt: dict, path: Path) -> None:
              and isinstance(preflight.get("estimated_peak_mib"), (int, float))
              and preflight["estimated_peak_mib"] < 6144,
              f"unsafe preflight: {path}")
+
+
+def _scientific_provenance(receipt: dict, path: Path) -> None:
+    _require(isinstance(receipt.get("stimulus_id"), str) and receipt["stimulus_id"],
+             f"missing stimulus identity: {path}")
+    _require(isinstance(receipt.get("dynamics"), dict) and receipt["dynamics"],
+             f"missing dynamics: {path}")
+    _require(isinstance(receipt.get("code_revision"), str) and receipt["code_revision"],
+             f"missing code revision: {path}")
+    _require(isinstance(receipt.get("elapsed_seconds"), (int, float))
+             and receipt["elapsed_seconds"] >= 0,
+             f"missing scientific elapsed time: {path}")
 
 
 def _frozen_inputs(plan: dict, results: Path, input_hashes: dict) -> tuple[dict, str, str]:
@@ -98,6 +113,7 @@ def _validate_null(receipt: dict, path: Path, name: str, topology: int, seed: in
              f"wrong frozen input hash: {path}")
     _require(receipt.get("test_samples") == 96, f"wrong endpoint: {path}")
     _preflight(receipt, path)
+    _scientific_provenance(receipt, path)
     score = receipt.get("held_out_accuracy")
     _require(isinstance(score, (int, float)) and 0 <= score <= 1,
              f"invalid accuracy: {path}")
@@ -112,6 +128,7 @@ def _validate_real(receipt: dict, path: Path, seed: int) -> float:
     _require(receipt.get("weight_unit") == UNIT and receipt.get("engine_id") == ENGINE
              and receipt.get("test_samples") == 96, f"wrong real method: {path}")
     _preflight(receipt, path)
+    _scientific_provenance(receipt, path)
     score = receipt.get("held_out_accuracy")
     _require(isinstance(score, (int, float)) and 0 <= score <= 1,
              f"invalid real accuracy: {path}")
