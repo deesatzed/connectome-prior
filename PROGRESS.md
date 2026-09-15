@@ -579,6 +579,24 @@ until all 30 units and the receipt-only frozen analysis are complete.
   mechanistic sign sensitivity only; do not treat it as an isolated primary
   topology comparison.
 
+## 2026-09-15 — Corrected E1-v2 v6 cell-sign matrix complete
+
+Status: all 10 required cell-sign sensitivity units are complete and committed;
+the final 10-unit ER destructive-sensitivity matrix is next. No bounded-core
+conclusion is authorized until all 30 units and the frozen receipt-only
+analysis are complete.
+
+- Cell-sign topology 0 and topology 1 each completed paired seeds 0–4 as
+  distinct guarded foreground processes. Each result records one graph loaded,
+  `signed_mV`, the frozen v6 protocol/analysis-plan hashes, and its declared
+  `mechanistic_sign_sensitivity` role.
+- Every cell-sign resource receipt exited 0 with two forced numeric threads.
+  Observed peaks ranged from 524.2 to 562.0 MiB, below the unchanged 8,192 MiB
+  ceiling.
+- The next frozen unit is `er`, topology 0, paired seed 0. ER is a destructive
+  sensitivity control and must not be treated as an isolated topology-effect
+  comparator.
+
 ## 2026-09-12 — E1-v2 frozen topology-null manifest
 
 Status: passed; this admits the bounded-core comparison runner but does not
