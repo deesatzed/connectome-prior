@@ -22,6 +22,12 @@ Status: scientific matrix and receipt-only aggregation complete.
   Focused aggregation and verifier suites both passed with exit 0 before the
   v2 receipt was committed. The retained unrelated dirty state is
   `results/safe-run.lock`.
+- Final verification on 2026-09-15: the production command
+  `python3 -m unittest discover -s tests -p 'test_*.py' -v` ran 113 tests with
+  5 isolated-Brian2 skips and exit 0; `py_compile`, the read-only method
+  verifier, all six frozen-result `jq` gates, and `git diff --check` also
+  exited 0. `git status --short --branch` showed only the preserved dirty
+  `results/safe-run.lock`.
 
 ## 2026-09-11 — Task 1: historical-method invalidation
 
