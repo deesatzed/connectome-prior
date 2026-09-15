@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+.reference-brian2/
 .DS_Store
 graphs/_cache/
 results/*.log

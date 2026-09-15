@@ -1,5 +1,5 @@
 """
-Leaky integrate-and-fire dynamics, identical across all four graphs.
+Legacy instantaneous LIF dynamics retained only for historical reproduction.
 
 Written standalone rather than imported from the upstream flycoinrh checkout so
 that this project controls the dynamics exactly and every graph is guaranteed
@@ -32,13 +32,15 @@ class Params:
     w_syn: float = 0.275      # mV per synapse (Shiu et al. 2024)
 
 
-class LIF:
-    """Spiking simulator over a fixed connectome.
+class LegacyInstantLIF:
+    """Historical instantaneous-voltage simulator, not a scientific engine.
 
     Cost scales with the number of neurons that actually spike, not with the
     population, because propagation is a gather over the CSC columns of the
     neurons that fired.
     """
+
+    engine_id = "legacy_instant_lif_invalid_v1"
 
     def __init__(self, g: Graph, p: Params = Params()):
         self.g = g
@@ -53,6 +55,13 @@ class LIF:
         self.type_names, self.type_code = g.type_code()
         self.decay = np.float32(np.exp(-p.dt / p.tau_m))
         self.refr_steps = int(np.ceil(p.refractory / p.dt))
+
+    def scientific_receipt(self) -> dict:
+        """Fail closed: historical dynamics cannot produce new evidence."""
+        raise PermissionError(
+            "legacy instant LIF cannot emit scientific receipts; "
+            "use an explicitly selected repaired engine"
+        )
 
     def run(
         self,
@@ -222,3 +231,8 @@ class LIF:
                 spike_count += m[populations]
         secs = recorded * p.dt / 1000.0
         return (spike_count / max(secs, 1e-9)).astype(np.float32)
+
+
+# Compatibility alias for historical scripts only. New evidence-producing
+# runners must name a repaired engine explicitly.
+LIF = LegacyInstantLIF

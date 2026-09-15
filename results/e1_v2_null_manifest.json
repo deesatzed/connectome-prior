@@ -1,0 +1,912 @@
+{
+  "phase": "E1-v2 bounded-core null set",
+  "gate": "PASSED",
+  "order": [
+    "degree",
+    "cell_sign",
+    "er"
+  ],
+  "topology_seeds": [
+    0,
+    1
+  ],
+  "core": {
+    "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_v1.npz",
+    "sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+    "nodes": 27954,
+    "edges": 250592
+  },
+  "signal_gate": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/e1_v2_signal_gate.json",
+  "nulls": {
+    "degree": {
+      "0": {
+        "gate": "PASSED",
+        "null": "degree",
+        "seed": 0,
+        "swaps_per_edge": 10,
+        "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+        "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_degree_v2_seed0.npz",
+        "artifact_sha256": "748c457f7a20b7d6a429c0498f93154d082320a3c011c50a6783a7cd61771448",
+        "provenance_sha256": "05f20b9f28ddf35e7c6fca513ddccf156b6dd64d76a12440e527bd9b347712db",
+        "nodes": 27954,
+        "edges": 250592,
+        "build_seconds": 2.562,
+        "provenance": {
+          "kind": "null",
+          "method": "double-edge swap",
+          "seed": 0,
+          "swaps_attempted": 2505920,
+          "swaps_accepted": 2489582,
+          "acceptance_rate": 0.9935,
+          "preserves": "in-degree, out-degree, presynaptic sign, weight multiset, type labels",
+          "destroys": "which-connects-to-which"
+        },
+        "verification": [
+          {
+            "check": "node count matches",
+            "ok": true,
+            "detail": "27,954 vs 27,954"
+          },
+          {
+            "check": "edge count matches",
+            "ok": true,
+            "detail": "250,592 vs 250,592"
+          },
+          {
+            "check": "no self-loops introduced",
+            "ok": true,
+            "detail": "0 vs 0 in real"
+          },
+          {
+            "check": "no duplicate edges",
+            "ok": true,
+            "detail": "0 dupes"
+          },
+          {
+            "check": "weight multiset preserved (signed)",
+            "ok": true,
+            "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+          },
+          {
+            "check": "annotation arrays match elementwise",
+            "ok": true,
+            "detail": "bodies, types, superclass, subclass, nt"
+          },
+          {
+            "check": "out-degree preserved exactly",
+            "ok": true,
+            "detail": "elementwise"
+          },
+          {
+            "check": "in-degree preserved exactly",
+            "ok": true,
+            "detail": "elementwise"
+          },
+          {
+            "check": "presynaptic sign remains biological",
+            "ok": true,
+            "detail": "sign(weight) == sign[presynaptic neuron]"
+          },
+          {
+            "check": "rewiring is substantial",
+            "ok": true,
+            "detail": "0.3105% of edges still in original position"
+          },
+          {
+            "check": "swap budget >= 10x nnz",
+            "ok": true,
+            "detail": "2,505,920 attempted, acceptance 99.35%"
+          }
+        ],
+        "resource_receipt": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/phase0_core_degree_v2_seed0_resource_v2.json",
+        "resource": {
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "memory_limit_mib": 8192,
+          "peak_rss_mib": 201.1,
+          "elapsed_seconds": 3.311,
+          "threads": 2,
+          "poll_seconds": 0.25,
+          "command": [
+            "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+            "src/phase0_core.py",
+            "--null",
+            "degree",
+            "--seed",
+            "0"
+          ]
+        }
+      },
+      "1": {
+        "gate": "PASSED",
+        "null": "degree",
+        "seed": 1,
+        "swaps_per_edge": 10,
+        "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+        "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_degree_v2_seed1.npz",
+        "artifact_sha256": "118d13ba9179575c3e41d8979fd60919db89d32276e04ded29f9ab84a394e754",
+        "provenance_sha256": "ec425727822869e81a717f25859acca04b6c41d24b6f325f1471b1905bb4d8ef",
+        "nodes": 27954,
+        "edges": 250592,
+        "build_seconds": 2.547,
+        "provenance": {
+          "kind": "null",
+          "method": "double-edge swap",
+          "seed": 1,
+          "swaps_attempted": 2505920,
+          "swaps_accepted": 2489685,
+          "acceptance_rate": 0.9935,
+          "preserves": "in-degree, out-degree, presynaptic sign, weight multiset, type labels",
+          "destroys": "which-connects-to-which"
+        },
+        "verification": [
+          {
+            "check": "node count matches",
+            "ok": true,
+            "detail": "27,954 vs 27,954"
+          },
+          {
+            "check": "edge count matches",
+            "ok": true,
+            "detail": "250,592 vs 250,592"
+          },
+          {
+            "check": "no self-loops introduced",
+            "ok": true,
+            "detail": "0 vs 0 in real"
+          },
+          {
+            "check": "no duplicate edges",
+            "ok": true,
+            "detail": "0 dupes"
+          },
+          {
+            "check": "weight multiset preserved (signed)",
+            "ok": true,
+            "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+          },
+          {
+            "check": "annotation arrays match elementwise",
+            "ok": true,
+            "detail": "bodies, types, superclass, subclass, nt"
+          },
+          {
+            "check": "out-degree preserved exactly",
+            "ok": true,
+            "detail": "elementwise"
+          },
+          {
+            "check": "in-degree preserved exactly",
+            "ok": true,
+            "detail": "elementwise"
+          },
+          {
+            "check": "presynaptic sign remains biological",
+            "ok": true,
+            "detail": "sign(weight) == sign[presynaptic neuron]"
+          },
+          {
+            "check": "rewiring is substantial",
+            "ok": true,
+            "detail": "0.3224% of edges still in original position"
+          },
+          {
+            "check": "swap budget >= 10x nnz",
+            "ok": true,
+            "detail": "2,505,920 attempted, acceptance 99.35%"
+          }
+        ],
+        "resource_receipt": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/phase0_core_degree_v2_seed1_resource.json",
+        "resource": {
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "memory_limit_mib": 8192,
+          "peak_rss_mib": 220.3,
+          "elapsed_seconds": 3.066,
+          "threads": 2,
+          "poll_seconds": 0.25,
+          "command": [
+            "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+            "src/phase0_core.py",
+            "--null",
+            "degree",
+            "--seed",
+            "1"
+          ]
+        }
+      }
+    },
+    "cell_sign": {
+      "0": {
+        "gate": "PASSED",
+        "null": "cell_sign",
+        "seed": 0,
+        "swaps_per_edge": null,
+        "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+        "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_cell_sign_v3_seed0.npz",
+        "artifact_sha256": "70304eb6fdd5d1ca7d4215db3d6f61f013c4c102d2bbf4807659c6b172b911a9",
+        "provenance_sha256": "c96668bb6f7f87d868c52f77a1689109c0f2ffde97358f6a4c287a763fb1e05d",
+        "nodes": 27954,
+        "edges": 250592,
+        "build_seconds": 0.002,
+        "provenance": {
+          "kind": "null",
+          "method": "neuron-sign identity permutation",
+          "seed": 0,
+          "preserves": "topology, weight magnitudes, neuron-level E/I counts, type labels",
+          "destroys": "assignment of E/I identity to individual presynaptic neurons",
+          "original_neuron_sign_counts": {
+            "excitatory": 17385,
+            "inhibitory": 10095
+          },
+          "measured_edge_sign_counts": {
+            "excitatory": 163233,
+            "inhibitory": 87359
+          }
+        },
+        "verification": [
+          {
+            "check": "node count matches",
+            "ok": true,
+            "detail": "27,954 vs 27,954"
+          },
+          {
+            "check": "edge count matches",
+            "ok": true,
+            "detail": "250,592 vs 250,592"
+          },
+          {
+            "check": "no self-loops introduced",
+            "ok": true,
+            "detail": "0 vs 0 in real"
+          },
+          {
+            "check": "no duplicate edges",
+            "ok": true,
+            "detail": "0 dupes"
+          },
+          {
+            "check": "weight multiset preserved (magnitudes)",
+            "ok": true,
+            "detail": "a1c32941f3e529f9 vs a1c32941f3e529f9"
+          },
+          {
+            "check": "annotation arrays match elementwise",
+            "ok": true,
+            "detail": "bodies, types, superclass, subclass, nt"
+          },
+          {
+            "check": "topology identical",
+            "ok": true,
+            "detail": "indices and indptr"
+          },
+          {
+            "check": "one sign per presynaptic neuron",
+            "ok": true,
+            "detail": "sign(weight) == shuffled sign[source]"
+          },
+          {
+            "check": "neuron-level E/I counts preserved",
+            "ok": true,
+            "detail": "sorted neuron signs"
+          },
+          {
+            "check": "edge-level E/I counts measured",
+            "ok": true,
+            "detail": "163233E / 87359I"
+          }
+        ],
+        "resource_receipt": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/phase0_core_cell_sign_v3_seed0_resource.json",
+        "resource": {
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "memory_limit_mib": 8192,
+          "peak_rss_mib": 99.9,
+          "elapsed_seconds": 0.512,
+          "threads": 2,
+          "poll_seconds": 0.25,
+          "command": [
+            "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+            "src/phase0_core.py",
+            "--null",
+            "cell_sign",
+            "--seed",
+            "0"
+          ]
+        }
+      },
+      "1": {
+        "gate": "PASSED",
+        "null": "cell_sign",
+        "seed": 1,
+        "swaps_per_edge": null,
+        "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+        "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_cell_sign_v3_seed1.npz",
+        "artifact_sha256": "1f76c8bd6be3f96629beddc3ae67b82e17a5be7799e197bf3ff1c6f6d7a3e4f3",
+        "provenance_sha256": "e6c67398dca4fb926fff2b803744c09299f510216acd215cd52e40dede83541c",
+        "nodes": 27954,
+        "edges": 250592,
+        "build_seconds": 0.002,
+        "provenance": {
+          "kind": "null",
+          "method": "neuron-sign identity permutation",
+          "seed": 1,
+          "preserves": "topology, weight magnitudes, neuron-level E/I counts, type labels",
+          "destroys": "assignment of E/I identity to individual presynaptic neurons",
+          "original_neuron_sign_counts": {
+            "excitatory": 17385,
+            "inhibitory": 10095
+          },
+          "measured_edge_sign_counts": {
+            "excitatory": 164191,
+            "inhibitory": 86401
+          }
+        },
+        "verification": [
+          {
+            "check": "node count matches",
+            "ok": true,
+            "detail": "27,954 vs 27,954"
+          },
+          {
+            "check": "edge count matches",
+            "ok": true,
+            "detail": "250,592 vs 250,592"
+          },
+          {
+            "check": "no self-loops introduced",
+            "ok": true,
+            "detail": "0 vs 0 in real"
+          },
+          {
+            "check": "no duplicate edges",
+            "ok": true,
+            "detail": "0 dupes"
+          },
+          {
+            "check": "weight multiset preserved (magnitudes)",
+            "ok": true,
+            "detail": "a1c32941f3e529f9 vs a1c32941f3e529f9"
+          },
+          {
+            "check": "annotation arrays match elementwise",
+            "ok": true,
+            "detail": "bodies, types, superclass, subclass, nt"
+          },
+          {
+            "check": "topology identical",
+            "ok": true,
+            "detail": "indices and indptr"
+          },
+          {
+            "check": "one sign per presynaptic neuron",
+            "ok": true,
+            "detail": "sign(weight) == shuffled sign[source]"
+          },
+          {
+            "check": "neuron-level E/I counts preserved",
+            "ok": true,
+            "detail": "sorted neuron signs"
+          },
+          {
+            "check": "edge-level E/I counts measured",
+            "ok": true,
+            "detail": "164191E / 86401I"
+          }
+        ],
+        "resource_receipt": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/phase0_core_cell_sign_v3_seed1_resource.json",
+        "resource": {
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "memory_limit_mib": 8192,
+          "peak_rss_mib": 93.6,
+          "elapsed_seconds": 0.511,
+          "threads": 2,
+          "poll_seconds": 0.25,
+          "command": [
+            "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+            "src/phase0_core.py",
+            "--null",
+            "cell_sign",
+            "--seed",
+            "1"
+          ]
+        }
+      }
+    },
+    "er": {
+      "0": {
+        "gate": "PASSED",
+        "null": "er",
+        "seed": 0,
+        "swaps_per_edge": null,
+        "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+        "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_er_v2_seed0.npz",
+        "artifact_sha256": "cdc7b737950eaaa9ead19116eb296bd87c7c8d7b259519f70dad77d169d93f4d",
+        "provenance_sha256": "f5568e5c1dd75fc08bf8b7e9b17c3aa1e59b74f932627596eb6f746e06d2db7f",
+        "nodes": 27954,
+        "edges": 250592,
+        "build_seconds": 0.033,
+        "provenance": {
+          "kind": "null",
+          "method": "Erdos-Renyi, matched density",
+          "seed": 0,
+          "preserves": "node count, edge count, weight multiset, type labels",
+          "destroys": "degree heterogeneity, topology",
+          "role": "destructive_sensitivity_control"
+        },
+        "verification": [
+          {
+            "check": "node count matches",
+            "ok": true,
+            "detail": "27,954 vs 27,954"
+          },
+          {
+            "check": "edge count matches",
+            "ok": true,
+            "detail": "250,592 vs 250,592"
+          },
+          {
+            "check": "no self-loops introduced",
+            "ok": true,
+            "detail": "0 vs 0 in real"
+          },
+          {
+            "check": "no duplicate edges",
+            "ok": true,
+            "detail": "0 dupes"
+          },
+          {
+            "check": "weight multiset preserved (signed)",
+            "ok": true,
+            "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+          },
+          {
+            "check": "annotation arrays match elementwise",
+            "ok": true,
+            "detail": "bodies, types, superclass, subclass, nt"
+          },
+          {
+            "check": "degree heterogeneity reduced",
+            "ok": true,
+            "detail": "std 3.0 vs real 8.0"
+          },
+          {
+            "check": "max degree reduced",
+            "ok": true,
+            "detail": "max 23 vs real 200"
+          },
+          {
+            "check": "mean degree matches",
+            "ok": true,
+            "detail": "8.96 vs 8.96"
+          }
+        ],
+        "resource_receipt": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/phase0_core_er_v2_seed0_resource.json",
+        "resource": {
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "memory_limit_mib": 8192,
+          "peak_rss_mib": 109.7,
+          "elapsed_seconds": 0.511,
+          "threads": 2,
+          "poll_seconds": 0.25,
+          "command": [
+            "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+            "src/phase0_core.py",
+            "--null",
+            "er",
+            "--seed",
+            "0"
+          ]
+        }
+      },
+      "1": {
+        "gate": "PASSED",
+        "null": "er",
+        "seed": 1,
+        "swaps_per_edge": null,
+        "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+        "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_er_v2_seed1.npz",
+        "artifact_sha256": "e5725a7e36b21016776db6cbe2c29a75a2770a936eb0bfee279c693fc77719f2",
+        "provenance_sha256": "6d5c60f5b31b70ae7a099a9e8a5ae5b5cfa2e3907d5fabed8edfe54d8251bd6e",
+        "nodes": 27954,
+        "edges": 250592,
+        "build_seconds": 0.034,
+        "provenance": {
+          "kind": "null",
+          "method": "Erdos-Renyi, matched density",
+          "seed": 1,
+          "preserves": "node count, edge count, weight multiset, type labels",
+          "destroys": "degree heterogeneity, topology",
+          "role": "destructive_sensitivity_control"
+        },
+        "verification": [
+          {
+            "check": "node count matches",
+            "ok": true,
+            "detail": "27,954 vs 27,954"
+          },
+          {
+            "check": "edge count matches",
+            "ok": true,
+            "detail": "250,592 vs 250,592"
+          },
+          {
+            "check": "no self-loops introduced",
+            "ok": true,
+            "detail": "0 vs 0 in real"
+          },
+          {
+            "check": "no duplicate edges",
+            "ok": true,
+            "detail": "0 dupes"
+          },
+          {
+            "check": "weight multiset preserved (signed)",
+            "ok": true,
+            "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+          },
+          {
+            "check": "annotation arrays match elementwise",
+            "ok": true,
+            "detail": "bodies, types, superclass, subclass, nt"
+          },
+          {
+            "check": "degree heterogeneity reduced",
+            "ok": true,
+            "detail": "std 3.0 vs real 8.0"
+          },
+          {
+            "check": "max degree reduced",
+            "ok": true,
+            "detail": "max 23 vs real 200"
+          },
+          {
+            "check": "mean degree matches",
+            "ok": true,
+            "detail": "8.96 vs 8.96"
+          }
+        ],
+        "resource_receipt": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/phase0_core_er_v2_seed1_resource.json",
+        "resource": {
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "memory_limit_mib": 8192,
+          "peak_rss_mib": 111.7,
+          "elapsed_seconds": 0.512,
+          "threads": 2,
+          "poll_seconds": 0.25,
+          "command": [
+            "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+            "src/phase0_core.py",
+            "--null",
+            "er",
+            "--seed",
+            "1"
+          ]
+        }
+      }
+    }
+  },
+  "verification": {
+    "degree": {
+      "0": [
+        {
+          "check": "node count matches",
+          "ok": true,
+          "detail": "27,954 vs 27,954"
+        },
+        {
+          "check": "edge count matches",
+          "ok": true,
+          "detail": "250,592 vs 250,592"
+        },
+        {
+          "check": "no self-loops introduced",
+          "ok": true,
+          "detail": "0 vs 0 in real"
+        },
+        {
+          "check": "no duplicate edges",
+          "ok": true,
+          "detail": "0 dupes"
+        },
+        {
+          "check": "weight multiset preserved (signed)",
+          "ok": true,
+          "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+        },
+        {
+          "check": "annotation arrays match elementwise",
+          "ok": true,
+          "detail": "bodies, types, superclass, subclass, nt"
+        },
+        {
+          "check": "out-degree preserved exactly",
+          "ok": true,
+          "detail": "elementwise"
+        },
+        {
+          "check": "in-degree preserved exactly",
+          "ok": true,
+          "detail": "elementwise"
+        },
+        {
+          "check": "presynaptic sign remains biological",
+          "ok": true,
+          "detail": "sign(weight) == sign[presynaptic neuron]"
+        },
+        {
+          "check": "rewiring is substantial",
+          "ok": true,
+          "detail": "0.3105% of edges still in original position"
+        },
+        {
+          "check": "swap budget >= 10x nnz",
+          "ok": true,
+          "detail": "2,505,920 attempted, acceptance 99.35%"
+        }
+      ],
+      "1": [
+        {
+          "check": "node count matches",
+          "ok": true,
+          "detail": "27,954 vs 27,954"
+        },
+        {
+          "check": "edge count matches",
+          "ok": true,
+          "detail": "250,592 vs 250,592"
+        },
+        {
+          "check": "no self-loops introduced",
+          "ok": true,
+          "detail": "0 vs 0 in real"
+        },
+        {
+          "check": "no duplicate edges",
+          "ok": true,
+          "detail": "0 dupes"
+        },
+        {
+          "check": "weight multiset preserved (signed)",
+          "ok": true,
+          "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+        },
+        {
+          "check": "annotation arrays match elementwise",
+          "ok": true,
+          "detail": "bodies, types, superclass, subclass, nt"
+        },
+        {
+          "check": "out-degree preserved exactly",
+          "ok": true,
+          "detail": "elementwise"
+        },
+        {
+          "check": "in-degree preserved exactly",
+          "ok": true,
+          "detail": "elementwise"
+        },
+        {
+          "check": "presynaptic sign remains biological",
+          "ok": true,
+          "detail": "sign(weight) == sign[presynaptic neuron]"
+        },
+        {
+          "check": "rewiring is substantial",
+          "ok": true,
+          "detail": "0.3224% of edges still in original position"
+        },
+        {
+          "check": "swap budget >= 10x nnz",
+          "ok": true,
+          "detail": "2,505,920 attempted, acceptance 99.35%"
+        }
+      ]
+    },
+    "cell_sign": {
+      "0": [
+        {
+          "check": "node count matches",
+          "ok": true,
+          "detail": "27,954 vs 27,954"
+        },
+        {
+          "check": "edge count matches",
+          "ok": true,
+          "detail": "250,592 vs 250,592"
+        },
+        {
+          "check": "no self-loops introduced",
+          "ok": true,
+          "detail": "0 vs 0 in real"
+        },
+        {
+          "check": "no duplicate edges",
+          "ok": true,
+          "detail": "0 dupes"
+        },
+        {
+          "check": "weight multiset preserved (magnitudes)",
+          "ok": true,
+          "detail": "a1c32941f3e529f9 vs a1c32941f3e529f9"
+        },
+        {
+          "check": "annotation arrays match elementwise",
+          "ok": true,
+          "detail": "bodies, types, superclass, subclass, nt"
+        },
+        {
+          "check": "topology identical",
+          "ok": true,
+          "detail": "indices and indptr"
+        },
+        {
+          "check": "one sign per presynaptic neuron",
+          "ok": true,
+          "detail": "sign(weight) == shuffled sign[source]"
+        },
+        {
+          "check": "neuron-level E/I counts preserved",
+          "ok": true,
+          "detail": "sorted neuron signs"
+        },
+        {
+          "check": "edge-level E/I counts measured",
+          "ok": true,
+          "detail": "163233E / 87359I"
+        }
+      ],
+      "1": [
+        {
+          "check": "node count matches",
+          "ok": true,
+          "detail": "27,954 vs 27,954"
+        },
+        {
+          "check": "edge count matches",
+          "ok": true,
+          "detail": "250,592 vs 250,592"
+        },
+        {
+          "check": "no self-loops introduced",
+          "ok": true,
+          "detail": "0 vs 0 in real"
+        },
+        {
+          "check": "no duplicate edges",
+          "ok": true,
+          "detail": "0 dupes"
+        },
+        {
+          "check": "weight multiset preserved (magnitudes)",
+          "ok": true,
+          "detail": "a1c32941f3e529f9 vs a1c32941f3e529f9"
+        },
+        {
+          "check": "annotation arrays match elementwise",
+          "ok": true,
+          "detail": "bodies, types, superclass, subclass, nt"
+        },
+        {
+          "check": "topology identical",
+          "ok": true,
+          "detail": "indices and indptr"
+        },
+        {
+          "check": "one sign per presynaptic neuron",
+          "ok": true,
+          "detail": "sign(weight) == shuffled sign[source]"
+        },
+        {
+          "check": "neuron-level E/I counts preserved",
+          "ok": true,
+          "detail": "sorted neuron signs"
+        },
+        {
+          "check": "edge-level E/I counts measured",
+          "ok": true,
+          "detail": "164191E / 86401I"
+        }
+      ]
+    },
+    "er": {
+      "0": [
+        {
+          "check": "node count matches",
+          "ok": true,
+          "detail": "27,954 vs 27,954"
+        },
+        {
+          "check": "edge count matches",
+          "ok": true,
+          "detail": "250,592 vs 250,592"
+        },
+        {
+          "check": "no self-loops introduced",
+          "ok": true,
+          "detail": "0 vs 0 in real"
+        },
+        {
+          "check": "no duplicate edges",
+          "ok": true,
+          "detail": "0 dupes"
+        },
+        {
+          "check": "weight multiset preserved (signed)",
+          "ok": true,
+          "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+        },
+        {
+          "check": "annotation arrays match elementwise",
+          "ok": true,
+          "detail": "bodies, types, superclass, subclass, nt"
+        },
+        {
+          "check": "degree heterogeneity reduced",
+          "ok": true,
+          "detail": "std 3.0 vs real 8.0"
+        },
+        {
+          "check": "max degree reduced",
+          "ok": true,
+          "detail": "max 23 vs real 200"
+        },
+        {
+          "check": "mean degree matches",
+          "ok": true,
+          "detail": "8.96 vs 8.96"
+        }
+      ],
+      "1": [
+        {
+          "check": "node count matches",
+          "ok": true,
+          "detail": "27,954 vs 27,954"
+        },
+        {
+          "check": "edge count matches",
+          "ok": true,
+          "detail": "250,592 vs 250,592"
+        },
+        {
+          "check": "no self-loops introduced",
+          "ok": true,
+          "detail": "0 vs 0 in real"
+        },
+        {
+          "check": "no duplicate edges",
+          "ok": true,
+          "detail": "0 dupes"
+        },
+        {
+          "check": "weight multiset preserved (signed)",
+          "ok": true,
+          "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+        },
+        {
+          "check": "annotation arrays match elementwise",
+          "ok": true,
+          "detail": "bodies, types, superclass, subclass, nt"
+        },
+        {
+          "check": "degree heterogeneity reduced",
+          "ok": true,
+          "detail": "std 3.0 vs real 8.0"
+        },
+        {
+          "check": "max degree reduced",
+          "ok": true,
+          "detail": "max 23 vs real 200"
+        },
+        {
+          "check": "mean degree matches",
+          "ok": true,
+          "detail": "8.96 vs 8.96"
+        }
+      ]
+    }
+  }
+}

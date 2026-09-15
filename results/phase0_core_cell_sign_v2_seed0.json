@@ -1,0 +1,58 @@
+{
+  "gate": "BLOCKED",
+  "null": "cell_sign",
+  "reason": "in-memory verification failed",
+  "build_seconds": 0.001,
+  "verification": [
+    {
+      "check": "node count matches",
+      "ok": true,
+      "detail": "27,954 vs 27,954"
+    },
+    {
+      "check": "edge count matches",
+      "ok": true,
+      "detail": "250,592 vs 250,592"
+    },
+    {
+      "check": "no self-loops introduced",
+      "ok": true,
+      "detail": "0 vs 0 in real"
+    },
+    {
+      "check": "no duplicate edges",
+      "ok": true,
+      "detail": "0 dupes"
+    },
+    {
+      "check": "weight multiset preserved (magnitudes)",
+      "ok": false,
+      "detail": "ac240899aaeb4598 vs a1c32941f3e529f9"
+    },
+    {
+      "check": "annotation arrays match elementwise",
+      "ok": true,
+      "detail": "bodies, types, superclass, subclass, nt"
+    },
+    {
+      "check": "topology identical",
+      "ok": true,
+      "detail": "indices and indptr"
+    },
+    {
+      "check": "one sign per presynaptic neuron",
+      "ok": true,
+      "detail": "sign(weight) == shuffled sign[source]"
+    },
+    {
+      "check": "neuron-level E/I counts preserved",
+      "ok": true,
+      "detail": "sorted neuron signs"
+    },
+    {
+      "check": "edge-level E/I counts measured",
+      "ok": true,
+      "detail": "155298E / 90561I"
+    }
+  ]
+}

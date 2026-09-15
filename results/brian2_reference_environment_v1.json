@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIED",
+  "versions": {
+    "python": "3.10",
+    "brian2": "2.5.1",
+    "numpy": "1.22.3",
+    "scipy": "1.8.1"
+  },
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "machine": "arm64"
+}

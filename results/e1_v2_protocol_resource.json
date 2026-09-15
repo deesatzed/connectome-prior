@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "memory_limit_mib": 8192,
+  "peak_rss_mib": 0.6,
+  "elapsed_seconds": 0.26,
+  "threads": 2,
+  "poll_seconds": 0.25,
+  "command": [
+    "/Users/o2satz/miniforge3/envs/py313/bin/python3",
+    "src/freeze_e1_v2_protocol.py",
+    "--output",
+    "results/e1_v2_protocol.json"
+  ]
+}

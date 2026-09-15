@@ -43,6 +43,7 @@ def tiny_graph():
         subclass=np.array(["a", "b", "c", "d", "e", "f"]),
         nt=np.array(["acetylcholine", "gaba", "acetylcholine", "gaba", "acetylcholine", "gaba"]),
         sign=np.array([1, -1, 1, -1, 1, -1], dtype=np.float32),
+        weight_unit="signed_mV",
         provenance={"kind": "fixture"},
     )
 
@@ -166,6 +167,7 @@ class HexCorePersistenceTests(unittest.TestCase):
                     getattr(loaded, field), getattr(core, field)
                 )
             self.assertEqual(loaded.provenance, core.provenance)
+            self.assertEqual(loaded.weight_unit, core.weight_unit)
             self.assertEqual(loaded.provenance["parent_indices"], [0, 1, 3])
 
             rows, cols = loaded.csr.nonzero()

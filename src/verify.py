@@ -40,7 +40,7 @@ def _structural(g: Graph, real: Graph) -> list[Check]:
 
     # signshuf permutes signs, so it preserves the magnitude multiset rather
     # than the signed one. Every other graph preserves signed weights.
-    if g.name == "signshuf":
+    if g.name in {"signshuf", "cell_sign"}:
         axis, fp = "magnitudes", _magnitude_fingerprint
     else:
         axis, fp = "signed", lambda x: x.weight_fingerprint()
@@ -72,9 +72,12 @@ def _structural(g: Graph, real: Graph) -> list[Check]:
             f"{fp(g)} vs {fp(real)}",
         ),
         Check(
-            "type labels shared",
-            len(np.unique(g.types)) == len(np.unique(real.types)),
-            f"{len(np.unique(g.types)):,} types",
+            "annotation arrays match elementwise",
+            all(
+                np.array_equal(getattr(g, field), getattr(real, field))
+                for field in ("bodies", "types", "superclass", "subclass", "nt")
+            ),
+            "bodies, types, superclass, subclass, nt",
         ),
     ]
 
@@ -148,6 +151,21 @@ def _signshuf_null(g: Graph, real: Graph) -> list[Check]:
     ]
 
 
+def _cell_sign_null(g: Graph, real: Graph) -> list[Check]:
+    """cell_sign: source-neuron identity changes, never edge-by-edge signs."""
+    same_pattern = np.array_equal(g.csr.indices, real.csr.indices) and np.array_equal(g.csr.indptr, real.csr.indptr)
+    coo = g.csr.tocoo()
+    source_consistent = np.array_equal(np.sign(coo.data), g.sign[coo.col])
+    same_neuron_counts = np.array_equal(np.sort(g.sign), np.sort(real.sign))
+    edge_counts = g.edge_sign_counts()
+    return [
+        Check("topology identical", same_pattern, "indices and indptr"),
+        Check("one sign per presynaptic neuron", source_consistent, "sign(weight) == shuffled sign[source]"),
+        Check("neuron-level E/I counts preserved", same_neuron_counts, "sorted neuron signs"),
+        Check("edge-level E/I counts measured", True, f"{edge_counts['excitatory']}E / {edge_counts['inhibitory']}I"),
+    ]
+
+
 def _er_null(g: Graph, real: Graph) -> list[Check]:
     """er: degree heterogeneity must be gone."""
     od = g.out_degree()
@@ -174,6 +192,7 @@ def _er_null(g: Graph, real: Graph) -> list[Check]:
 SPECIFIC = {
     "degree": _degree_null,
     "signshuf": _signshuf_null,
+    "cell_sign": _cell_sign_null,
     "er": _er_null,
 }
 

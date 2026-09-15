@@ -1,0 +1,36 @@
+{
+  "status": "ATTESTED",
+  "immutable": true,
+  "weight_unit": "signed_mV",
+  "raw_synapse_mv": 0.275,
+  "unit_contract": "stored graph values are signed millivolts already scaled once from raw synapse counts",
+  "upstream_builder": "/Volumes/WS4TB/cosflyBU/flycoinrh/build_graph.py",
+  "upstream_builder_sha256": "9425ae1e0614440787111dde8dc551bf261f8711b511e80562ad548975dee766",
+  "artifacts": [
+    {
+      "path": "/Volumes/WS4TB/cosflyBU/flycoinrh/build/graph.npz",
+      "sha256": "8feb08a0d2a80cbcf69328f9707d5dd748d73d2e12246526d96e48d995f843b9",
+      "weight_unit": "signed_mV"
+    },
+    {
+      "path": "graphs/hex_core_v1.npz",
+      "sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+      "weight_unit": "signed_mV"
+    },
+    {
+      "path": "graphs/hex_core_degree_v1.npz",
+      "sha256": "0d4b3c40c51698a6e7fe1190b6f3bba02c452feaabc33e207e1f006437278f32",
+      "weight_unit": "signed_mV"
+    },
+    {
+      "path": "graphs/hex_core_signshuf_v1.npz",
+      "sha256": "c172c213c0f204840a98d037d4ddc4a46cf77380771a7f747f4932a7a6810a19",
+      "weight_unit": "signed_mV"
+    },
+    {
+      "path": "graphs/hex_core_er_v1.npz",
+      "sha256": "dc11ced6e2b12ec6bd9028644b026306a244cd5ec1c1854e2e8376d523334c3f",
+      "weight_unit": "signed_mV"
+    }
+  ]
+}

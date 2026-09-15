@@ -57,6 +57,7 @@ def induced_graph(graph, selected, *, name: str):
         subclass=graph.subclass[selected],
         nt=graph.nt[selected],
         sign=graph.sign[selected],
+        weight_unit=graph.weight_unit,
         provenance=provenance,
     )
 
@@ -85,14 +86,22 @@ def save_core(graph, path: Path) -> None:
         subclass=graph.subclass,
         nt=graph.nt,
         sign=graph.sign,
+        weight_unit=np.asarray(graph.weight_unit),
     )
     sidecar.write_text(
-        json.dumps({"name": graph.name, "provenance": graph.provenance}, indent=2)
+        json.dumps(
+            {
+                "name": graph.name,
+                "weight_unit": graph.weight_unit,
+                "provenance": graph.provenance,
+            },
+            indent=2,
+        )
         + "\n"
     )
 
 
-def load_core(path: Path):
+def load_core(path: Path, *, attested_weight_unit: str | None = None):
     """Load a self-contained frozen core graph and its readable provenance."""
     from substrate import Graph
 
@@ -107,6 +116,11 @@ def load_core(path: Path):
             shape=tuple(artifact["shape"]),
         )
         metadata = json.loads(sidecar.read_text())
+        stored_unit = metadata.get("weight_unit")
+        if stored_unit is None:
+            if attested_weight_unit is None:
+                raise ValueError("core artifact has no stored weight_unit; an attestation is required")
+            stored_unit = attested_weight_unit
         return Graph(
             name=metadata["name"],
             csr=csr,
@@ -116,5 +130,6 @@ def load_core(path: Path):
             subclass=artifact["subclass"].astype(str),
             nt=artifact["nt"].astype(str),
             sign=artifact["sign"],
+            weight_unit=str(stored_unit),
             provenance=metadata["provenance"],
         )

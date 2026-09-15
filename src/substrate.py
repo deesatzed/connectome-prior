@@ -38,7 +38,9 @@ class Graph:
     `csr` is (n, n) with rows = postsynaptic, cols = presynaptic, matching the
     upstream build. Values are signed synaptic weights: sign comes from the
     presynaptic neuron's predicted neurotransmitter, magnitude from the EM
-    synapse count.
+    synapse count after the upstream builder has converted each raw synapse to
+    0.275 mV. ``weight_unit`` is explicit so an engine cannot apply that scale
+    a second time.
     """
 
     name: str
@@ -49,6 +51,7 @@ class Graph:
     subclass: np.ndarray
     nt: np.ndarray
     sign: np.ndarray
+    weight_unit: str
     provenance: dict
 
     @property
@@ -116,6 +119,7 @@ def load_real(path: Path = UPSTREAM_GRAPH, verify: bool = True) -> Graph:
         subclass=z["subclass"].astype(str),
         nt=z["nt"].astype(str),
         sign=z["sign"],
+        weight_unit="signed_mV",
         provenance={
             "source": "MaleCNS v1.0 minconf-0.5, via flycoinrh build_graph.py",
             "upstream_path": str(path),
@@ -150,9 +154,13 @@ def save(g: Graph, path: Path) -> None:
         indices=g.csr.indices,
         indptr=g.csr.indptr,
         shape=np.array(g.csr.shape, dtype=np.int64),
+        weight_unit=np.asarray(g.weight_unit),
     )
     path.with_suffix(".provenance.json").write_text(
-        json.dumps({"name": g.name, "provenance": g.provenance}, indent=2)
+        json.dumps(
+            {"name": g.name, "weight_unit": g.weight_unit, "provenance": g.provenance},
+            indent=2,
+        )
     )
 
 

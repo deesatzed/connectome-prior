@@ -1,15 +1,26 @@
 # Hex-column core status
 
+## Corrected E1-v2 v6 conclusion
+
+`results/e1_v2_summary_v2.json` records **UNSUPPORTED_IN_BOUNDED_CORE** under the
+frozen degree paired-bootstrap rule (95% CI [-0.2708333, -0.20625]). It is
+bounded-core evidence only; the original whole-connectome Claim 1 is
+**UNTESTED**. Historical results below remain method-invalid.
+
 Date: 2026-09-11
 
 ## Current gate
 
-`E1_CORE_COMPLETE=UNSUPPORTED`
+`E1_CORE_HISTORICAL=INCONCLUSIVE_METHOD_INVALID`
 
-The anatomy-selected `hex_core_v1` artifact is frozen and both predeclared
-real-only signal seeds passed. Core-only Phase 0 v2 then passed for all three
-nulls. The five-seed bounded E1 comparison is complete and did not demonstrate
-a sample-efficiency advantage for the measured wiring.
+The anatomy-selected `hex_core_v1` artifact is frozen. The historical signal,
+null, and five-seed comparison receipts remain reproducible execution evidence,
+but their scientific interpretation is superseded by
+`results/e1_method_invalidation_2026-09-11.json`. The previous conclusion
+cannot support or refute a sample-efficiency advantage because it used
+double-scaled weights, non-reference dynamics, no gain training, under-resolved
+unstratified tests, and an invalid IQR-overlap decision rule. E1-v2 must pass
+new engine, protocol, and resource gates before a claim-bearing comparison.
 
 ## Frozen artifact
 
@@ -61,11 +72,10 @@ signs exactly, attempted 2,505,920 swaps, accepted 99.35%, and retained only
 0.3105% of original edge positions. Historical full-graph null artifacts
 remain revoked and were neither reused nor overwritten.
 
-## Bounded E1 result
+## Historical bounded E1 result — INCONCLUSIVE / METHOD-INVALID
 
-Aggregate: `results/e1_core_orientation.json` (`claim1_assessment:
-UNSUPPORTED`). Five seeds were evaluated at train sizes 4, 8, 12, 16, and 24,
-with one graph resident per process.
+Aggregate: `results/e1_core_orientation.json`. Five seeds were evaluated at
+train sizes 4, 8, 12, 16, and 24, with one graph resident per process.
 
 | Graph | Median accuracy at n=24 | Peak RSS |
 |---|---:|---:|
@@ -74,11 +84,11 @@ with one graph resident per process.
 | signshuf | 0.5000 | 379.6 MiB |
 | er | 0.3750 | 378.4 MiB |
 
-Real and degree-preserving IQRs overlap at all five train sizes, meeting the
-bounded experiment's falsification rule. This result is scoped to
-`hex_core_v1`; the original full-connectome Claim 1 remains untested. The
-sign-shuffle and ER firing rates were substantially lower than real, so they
-are not treated as clean rate-matched evidence.
+Real and degree-preserving IQRs overlap at all five train sizes. This is a
+descriptive historical observation, not a falsification or equivalence result.
+The result is scoped to `hex_core_v1`; the original full-connectome Claim 1
+remains untested. The sign-shuffle and ER firing rates were substantially lower
+than real, so they are not clean rate-matched evidence.
 
 ## Verification checkpoints
 
@@ -121,5 +131,6 @@ Final verification after the comparison completed:
    stability rerun, or explicitly design a new hypothesis rather than silently
    widening this bounded experiment.
 
-This directory is not a Git repository, so these files and receipts are the
-durable checkpoint; no commit was created.
+This checkout is a Git repository. The historical documents predate the
+current branch-based recovery work; immutable receipts and commits now provide
+the durable checkpoint.

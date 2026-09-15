@@ -1,0 +1,31 @@
+{
+  "gate": "PASSED",
+  "threshold": 0.3,
+  "seeds": [
+    {
+      "seed": 0,
+      "accuracy": 0.4375,
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "accuracy": 0.4791666666666667,
+      "passed": true
+    },
+    {
+      "seed": 2,
+      "accuracy": 0.40625,
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "accuracy": 0.4583333333333333,
+      "passed": true
+    },
+    {
+      "seed": 4,
+      "accuracy": 0.4895833333333333,
+      "passed": true
+    }
+  ]
+}

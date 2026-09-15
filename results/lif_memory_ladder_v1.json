@@ -1,0 +1,43 @@
+{
+  "gate": "PASSED",
+  "execution": "sequential_guarded",
+  "memory_limit_mib": 8192,
+  "rungs": [
+    {
+      "name": "tiny",
+      "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_tiny_v1.json",
+      "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_tiny_v1_resource.json",
+      "peak_rss_mib": 0.6
+    },
+    {
+      "name": "induced_1000",
+      "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_1000_v1.json",
+      "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_1000_v1_resource.json",
+      "peak_rss_mib": 126.2
+    },
+    {
+      "name": "induced_5000",
+      "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_5000_v1.json",
+      "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_induced_5000_v1_resource.json",
+      "peak_rss_mib": 112.2
+    },
+    {
+      "name": "core",
+      "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_core_v2.json",
+      "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_core_v2_resource.json",
+      "peak_rss_mib": 0.6
+    },
+    {
+      "name": "reference_tiny",
+      "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_tiny_v2.json",
+      "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_tiny_v2_resource.json",
+      "peak_rss_mib": 89.0
+    },
+    {
+      "name": "reference_induced_1000",
+      "result": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_induced_1000_v1.json",
+      "resource": "/Volumes/WS4TB/cosflyBU/connectome-prior/results/lif_memory_ladder_reference_induced_1000_v1_resource.json",
+      "peak_rss_mib": 265.1
+    }
+  ]
+}

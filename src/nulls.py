@@ -139,6 +139,44 @@ def sign_shuffled(g: Graph, seed: int = 0) -> Graph:
     )
 
 
+def cell_sign_shuffled(g: Graph, seed: int = 0) -> Graph:
+    """Shuffle biological E/I identities across neurons, not individual edges."""
+    rng = np.random.default_rng(seed)
+    # Unknown/zero-sign neurons cannot become an E/I source: assigning one to
+    # an outgoing column would erase its weight magnitudes. Shuffle only the
+    # biological E/I identities of neurons which actually emit synapses.
+    new_sign = g.sign.copy()
+    eligible = np.flatnonzero((g.sign != 0) & (g.out_degree() > 0))
+    new_sign[eligible] = rng.permutation(new_sign[eligible])
+    csr = g.csr.copy()
+    csr.data = (np.abs(csr.data) * new_sign[csr.indices]).astype(csr.data.dtype)
+    original_counts = {"excitatory": int((g.sign > 0).sum()), "inhibitory": int((g.sign < 0).sum())}
+    edge_counts = {
+        "excitatory": int((csr.data > 0).sum()),
+        "inhibitory": int((csr.data < 0).sum()),
+    }
+    return Graph(
+        name="cell_sign",
+        csr=csr,
+        bodies=g.bodies,
+        types=g.types,
+        superclass=g.superclass,
+        subclass=g.subclass,
+        nt=g.nt,
+        sign=new_sign,
+        weight_unit=g.weight_unit,
+        provenance={
+            "kind": "null",
+            "method": "neuron-sign identity permutation",
+            "seed": seed,
+            "preserves": "topology, weight magnitudes, neuron-level E/I counts, type labels",
+            "destroys": "assignment of E/I identity to individual presynaptic neurons",
+            "original_neuron_sign_counts": original_counts,
+            "measured_edge_sign_counts": edge_counts,
+        },
+    )
+
+
 def erdos_renyi(g: Graph, seed: int = 0) -> Graph:
     """Uniform random directed graph, matched node and edge count.
 
@@ -174,6 +212,7 @@ def erdos_renyi(g: Graph, seed: int = 0) -> Graph:
             "seed": seed,
             "preserves": "node count, edge count, weight multiset, type labels",
             "destroys": "degree heterogeneity, topology",
+            "role": "destructive_sensitivity_control",
         },
     )
 
@@ -181,5 +220,6 @@ def erdos_renyi(g: Graph, seed: int = 0) -> Graph:
 BUILDERS = {
     "degree": degree_preserving,
     "signshuf": sign_shuffled,
+    "cell_sign": cell_sign_shuffled,
     "er": erdos_renyi,
 }

@@ -82,10 +82,20 @@ class Retina:
         honest stand-in for the ON/OFF split without modelling the photoreceptor
         cascade.
         """
-        v = np.clip(img, 0.0, 1.0)
-        on = self.sample(v, self.on_uv)
-        off = 1.0 - self.sample(v, self.off_uv)
+        projection = self.project_v1(img, rate_hz)
         return {
-            tuple(self.on_idx): on * rate_hz,
-            tuple(self.off_idx): off * rate_hz,
+            tuple(self.on_idx): projection.rates_hz[: len(self.on_idx)],
+            tuple(self.off_idx): projection.rates_hz[len(self.on_idx) :],
         }
+
+    def project_v1(self, img: np.ndarray, rate_hz: float = 120.0):
+        """Return the named L1-luminance/L2-complement projection receipt."""
+        from stimulus import project_retina_l1l2_v1
+
+        v = np.clip(img, 0.0, 1.0)
+        return project_retina_l1l2_v1(
+            self.on_idx,
+            self.off_idx,
+            self.sample(v, self.on_uv),
+            rate_hz,
+        )

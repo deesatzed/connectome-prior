@@ -1,0 +1,80 @@
+{
+  "gate": "PASSED",
+  "null": "degree",
+  "seed": 0,
+  "swaps_per_edge": 10,
+  "core_sha256": "1309de43761f0aab3d29ed6c2f56efb7a955d91d410b70f0481b1bd5ce266171",
+  "artifact": "/Volumes/WS4TB/cosflyBU/connectome-prior/graphs/hex_core_degree_v2_seed0.npz",
+  "artifact_sha256": "748c457f7a20b7d6a429c0498f93154d082320a3c011c50a6783a7cd61771448",
+  "provenance_sha256": "05f20b9f28ddf35e7c6fca513ddccf156b6dd64d76a12440e527bd9b347712db",
+  "nodes": 27954,
+  "edges": 250592,
+  "build_seconds": 2.562,
+  "provenance": {
+    "kind": "null",
+    "method": "double-edge swap",
+    "seed": 0,
+    "swaps_attempted": 2505920,
+    "swaps_accepted": 2489582,
+    "acceptance_rate": 0.9935,
+    "preserves": "in-degree, out-degree, presynaptic sign, weight multiset, type labels",
+    "destroys": "which-connects-to-which"
+  },
+  "verification": [
+    {
+      "check": "node count matches",
+      "ok": true,
+      "detail": "27,954 vs 27,954"
+    },
+    {
+      "check": "edge count matches",
+      "ok": true,
+      "detail": "250,592 vs 250,592"
+    },
+    {
+      "check": "no self-loops introduced",
+      "ok": true,
+      "detail": "0 vs 0 in real"
+    },
+    {
+      "check": "no duplicate edges",
+      "ok": true,
+      "detail": "0 dupes"
+    },
+    {
+      "check": "weight multiset preserved (signed)",
+      "ok": true,
+      "detail": "957b99bbc9cca7e7 vs 957b99bbc9cca7e7"
+    },
+    {
+      "check": "annotation arrays match elementwise",
+      "ok": true,
+      "detail": "bodies, types, superclass, subclass, nt"
+    },
+    {
+      "check": "out-degree preserved exactly",
+      "ok": true,
+      "detail": "elementwise"
+    },
+    {
+      "check": "in-degree preserved exactly",
+      "ok": true,
+      "detail": "elementwise"
+    },
+    {
+      "check": "presynaptic sign remains biological",
+      "ok": true,
+      "detail": "sign(weight) == sign[presynaptic neuron]"
+    },
+    {
+      "check": "rewiring is substantial",
+      "ok": true,
+      "detail": "0.3105% of edges still in original position"
+    },
+    {
+      "check": "swap budget >= 10x nnz",
+      "ok": true,
+      "detail": "2,505,920 attempted, acceptance 99.35%"
+    }
+  ]
+}

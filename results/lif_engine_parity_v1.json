@@ -1,0 +1,287 @@
+{
+  "gate": "PASSED",
+  "engine_ids": {
+    "reference": "brian2_reference_2_5_1",
+    "sparse": "sparse_alpha_lif_v1"
+  },
+  "brian2_version": "2.5.1",
+  "time_tolerance_ms": 0.1,
+  "fixtures": [
+    {
+      "name": "quiet",
+      "passed": true,
+      "reasons": [],
+      "reference": {
+        "spike_counts": [
+          0,
+          0
+        ],
+        "spike_times_ms": [
+          [],
+          []
+        ]
+      },
+      "sparse": {
+        "spike_counts": [
+          0,
+          0
+        ],
+        "spike_times_ms": [
+          [],
+          []
+        ]
+      },
+      "engine_parameters": {
+        "v_rest_mv": -52.0,
+        "v_reset_mv": -52.0,
+        "v_threshold_mv": -45.0,
+        "tau_m_ms": 20.0,
+        "tau_syn_ms": 5.0,
+        "refractory_ms": 2.2,
+        "delay_ms": 1.8,
+        "dt_ms": 0.1,
+        "raw_synapse_mv": 0.275
+      },
+      "graph_sha256": "af5a7f1da7ad79f3f506cc3125ea55e0e80741ab5f53ca8cbf739d1c3af910e1",
+      "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "excitatory_chain",
+      "passed": true,
+      "reasons": [],
+      "reference": {
+        "spike_counts": [
+          1,
+          1,
+          1
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          [
+            4.4
+          ],
+          [
+            8.6
+          ]
+        ]
+      },
+      "sparse": {
+        "spike_counts": [
+          1,
+          1,
+          1
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          [
+            4.4
+          ],
+          [
+            8.6
+          ]
+        ]
+      },
+      "engine_parameters": {
+        "v_rest_mv": -52.0,
+        "v_reset_mv": -52.0,
+        "v_threshold_mv": -45.0,
+        "tau_m_ms": 20.0,
+        "tau_syn_ms": 5.0,
+        "refractory_ms": 2.2,
+        "delay_ms": 1.8,
+        "dt_ms": 0.1,
+        "raw_synapse_mv": 0.275
+      },
+      "graph_sha256": "a744054b56c7bbbf8337778f34d295d92448f6aacc8870cfb8cad3df650cbde7",
+      "events_sha256": "918a6dbe652db074881ecb3c74382dd7c8fec7e8460b790168fab34fd622bbb2"
+    },
+    {
+      "name": "inhibitory_cancellation",
+      "passed": true,
+      "reasons": [],
+      "reference": {
+        "spike_counts": [
+          1,
+          1,
+          0
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          [
+            0.2
+          ],
+          []
+        ]
+      },
+      "sparse": {
+        "spike_counts": [
+          1,
+          1,
+          0
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          [
+            0.2
+          ],
+          []
+        ]
+      },
+      "engine_parameters": {
+        "v_rest_mv": -52.0,
+        "v_reset_mv": -52.0,
+        "v_threshold_mv": -45.0,
+        "tau_m_ms": 20.0,
+        "tau_syn_ms": 5.0,
+        "refractory_ms": 2.2,
+        "delay_ms": 1.8,
+        "dt_ms": 0.1,
+        "raw_synapse_mv": 0.275
+      },
+      "graph_sha256": "db040606011b330f3314e2e648b9c9c6e03a8ad621dbed601645fbf2b1c93ee3",
+      "events_sha256": "f40ce5db3b93994b961f2fc380201621088175ab7dba5e50843c559aa4423d59"
+    },
+    {
+      "name": "refractory_arrival",
+      "passed": true,
+      "reasons": [],
+      "reference": {
+        "spike_counts": [
+          1,
+          0
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          []
+        ]
+      },
+      "sparse": {
+        "spike_counts": [
+          1,
+          0
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          []
+        ]
+      },
+      "engine_parameters": {
+        "v_rest_mv": -52.0,
+        "v_reset_mv": -52.0,
+        "v_threshold_mv": -45.0,
+        "tau_m_ms": 20.0,
+        "tau_syn_ms": 5.0,
+        "refractory_ms": 2.2,
+        "delay_ms": 1.8,
+        "dt_ms": 0.1,
+        "raw_synapse_mv": 0.275
+      },
+      "graph_sha256": "af5a7f1da7ad79f3f506cc3125ea55e0e80741ab5f53ca8cbf739d1c3af910e1",
+      "events_sha256": "a5aa726314818b6e2a11b23d0809aa04795c43ff2fbb76e87c10a811e778053e"
+    },
+    {
+      "name": "simultaneous_input",
+      "passed": true,
+      "reasons": [],
+      "reference": {
+        "spike_counts": [
+          1,
+          0
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          []
+        ]
+      },
+      "sparse": {
+        "spike_counts": [
+          1,
+          0
+        ],
+        "spike_times_ms": [
+          [
+            0.2
+          ],
+          []
+        ]
+      },
+      "engine_parameters": {
+        "v_rest_mv": -52.0,
+        "v_reset_mv": -52.0,
+        "v_threshold_mv": -45.0,
+        "tau_m_ms": 20.0,
+        "tau_syn_ms": 5.0,
+        "refractory_ms": 2.2,
+        "delay_ms": 1.8,
+        "dt_ms": 0.1,
+        "raw_synapse_mv": 0.275
+      },
+      "graph_sha256": "af5a7f1da7ad79f3f506cc3125ea55e0e80741ab5f53ca8cbf739d1c3af910e1",
+      "events_sha256": "36f3bc38f5f1014bc9a72ecf978a7e0894a8a1c3e7865d49fa078c78dd2b76d7"
+    },
+    {
+      "name": "recurrent_loop",
+      "passed": true,
+      "reasons": [],
+      "reference": {
+        "spike_counts": [
+          2,
+          2
+        ],
+        "spike_times_ms": [
+          [
+            0.2,
+            8.6
+          ],
+          [
+            4.4,
+            12.8
+          ]
+        ]
+      },
+      "sparse": {
+        "spike_counts": [
+          2,
+          2
+        ],
+        "spike_times_ms": [
+          [
+            0.2,
+            8.6
+          ],
+          [
+            4.4,
+            12.8
+          ]
+        ]
+      },
+      "engine_parameters": {
+        "v_rest_mv": -52.0,
+        "v_reset_mv": -52.0,
+        "v_threshold_mv": -45.0,
+        "tau_m_ms": 20.0,
+        "tau_syn_ms": 5.0,
+        "refractory_ms": 2.2,
+        "delay_ms": 1.8,
+        "dt_ms": 0.1,
+        "raw_synapse_mv": 0.275
+      },
+      "graph_sha256": "fcebef00d14db658f21d807acb94f1aeeee447fde0f1a748efbb947b369c9161",
+      "events_sha256": "918a6dbe652db074881ecb3c74382dd7c8fec7e8460b790168fab34fd622bbb2"
+    }
+  ]
+}

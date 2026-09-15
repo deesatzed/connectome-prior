@@ -1,0 +1,233 @@
+{
+  "status": "METHOD_INVALID",
+  "immutable": true,
+  "reason": "role_local_event_seed_indices",
+  "detail": "v5 enumerated each split subset from zero instead of using the frozen original dataset index in its Poisson event seed schedule",
+  "replacement_protocol": "e1_v2_protocol_v6.json",
+  "superseded_artifacts": [
+    {
+      "path": "e1_v2_cell_sign_topology0_seed0.json",
+      "sha256": "0366e896d56390cb742e87f312aae82fd22e303221e40a63d6de19a0ab40b6dd"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed0_resource.json",
+      "sha256": "38e8d5b8fbc8d2f84b707447697d52a3c3c7e44dcf1159df2f30663fc6dd1f2c"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed1.json",
+      "sha256": "52b53b5597b0bfe23448affe1ad7099534493a27a7219d3eea09c9722c3b8116"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed1_resource.json",
+      "sha256": "e718ccb82a1f2fe103281cebba6b7d04b8ef53dfdcad235c2aa7b266ab6452c6"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed2.json",
+      "sha256": "b245410d3237479f56f2049dfaf733c42246d51f3372bc2dc2c6accad7f373f4"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed2_resource.json",
+      "sha256": "9f6a608a8bc1da93671a45d71673d7140a38113ee2d9cc281af6f39ad2bfc8c3"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed3.json",
+      "sha256": "74e25b20512e0fe018528cda7b46dc98ddbb5954899059d20cd2a145477a74d7"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed3_resource.json",
+      "sha256": "e0652884f0a8797178d48d2a5e15769b69f09895c4b0bcd01f35bb31a452ed6e"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed4.json",
+      "sha256": "9a87f0974831b4c616fbb536fe0bae1dc14fc8ee8b45aa531d596809831205e4"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology0_seed4_resource.json",
+      "sha256": "13063eecab986d45c2b7359222c204d889820e51599522625e62a3a55cf82cd2"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed0.json",
+      "sha256": "77c0337322b6ad50ce23373fcc7ad83c33842c39fa5d5ea83dbbcfcbe0768ad8"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed0_resource.json",
+      "sha256": "1b653cfe59a39649bbc08350c2db296da7457698d858e9fd4da1b19827e90c69"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed1.json",
+      "sha256": "77fadc4b6f2c921658a7c7d53dfc177d457dea8feb795ccefc707d99ce22eea4"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed1_resource.json",
+      "sha256": "270341ea875cde55daa5cc199b47e6e6af221d1f716b752d5a4349860f2d89fc"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed2.json",
+      "sha256": "7b3a843a1807c3083e17f8c66636a39b41a8d5f8b4c2f111b5cc5e771f39d326"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed2_resource.json",
+      "sha256": "9c091b856321e99b635860514fedef1ae206d15d0bba1b1180fb3ad3bb416fb4"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed3.json",
+      "sha256": "5ffa1e1e86ec0ac9d79c2701809dcfbb2fb9ee3bd24c7fff287f31a86d0e1da2"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed3_resource.json",
+      "sha256": "c84079ac083e0eae758fde563427480d51844e41a717bf3599847405536c1490"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed4.json",
+      "sha256": "0f0696d4e04e4df19d1f861282be6ffd4f9cdc5c7a9924be6303ac5c36a8951f"
+    },
+    {
+      "path": "e1_v2_cell_sign_topology1_seed4_resource.json",
+      "sha256": "6bb0b719c8ae5bc258e63c224d728f09cb5eb7d14e2b6806a24d7265f1651d59"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed0.json",
+      "sha256": "05f902cadf8011899456025b78f5c14674000ab225cc30007832b282b4f5e91f"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed0_resource.json",
+      "sha256": "9e8cc5ecab5ec5a88d416bd40390e2d560f8ebdcc589a7d36e2e2ff8f37f5bc9"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed1.json",
+      "sha256": "229da38920779d4f2e26866b97a3530f274193f517f257e9b076af42ea5eae09"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed1_resource.json",
+      "sha256": "60b928d4faa367c267f843ebf2d88469569ed52596032906a7169e8ee82f7ee9"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed2.json",
+      "sha256": "137e1ec58b4c9644405fbd4bd3bc1768f68294cc28de318e358f1cc3f2b396ee"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed2_resource.json",
+      "sha256": "c1fafcf17476c5e86d433f1f13b9a4147864f1db79e3ff9001ca861c9443d33c"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed3.json",
+      "sha256": "cca125ebe514855bed5d6f61b24e1fe67007de6c6a2a2ce894f58bdceb1459e6"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed3_resource.json",
+      "sha256": "89a0722dba82e2a67ad159ccca6aa85130624e1a7de3ae3990f8b9427fb6901d"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed4.json",
+      "sha256": "e87297fe635763c5ffb1e80701fefbbf187de11491cf8aedceee609432320143"
+    },
+    {
+      "path": "e1_v2_degree_topology0_seed4_resource.json",
+      "sha256": "38ba5e0c0832eea5a1ea05f87339f782808ba9df45328eea48c860af0c64f844"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed0.json",
+      "sha256": "e8cead5552e319e47953586111c9d91c77d59c4e487ddfa1d4b5d2c0228e4b9e"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed0_resource.json",
+      "sha256": "ba489b6cff80959587030afecb772476642d9b67a67b7a7e9688cea389647225"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed1.json",
+      "sha256": "d64c76053bf977228680011ba386ad31dd4a8fd93702663fbac404cc49e75c04"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed1_resource.json",
+      "sha256": "2565754289d0b5702b52588bb584aa703b4042acf0a4dd45e5043e989b2e43af"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed2.json",
+      "sha256": "adc97135213c5e4e7379f47ca04d9a0bbe73cf106b7d3e37734577a86a63c4b7"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed2_resource.json",
+      "sha256": "7355a53b572f8213e2c82fb4aeaa2005bbf199d890659806860d6193b482a878"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed3.json",
+      "sha256": "aed0a41d9b1f78476cf8028f2a4cbf334bc6c2b395ac9da8f2db7ef1e082389d"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed3_resource.json",
+      "sha256": "9b2477d0852f775cecf62b7a3708ae59f4c92fe43d01075b98fe47d7fc2d93c6"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed4.json",
+      "sha256": "9cbabae4e6d4ce74830901726fc3d484a78627525b54ce48a7f8b28a8668db3f"
+    },
+    {
+      "path": "e1_v2_degree_topology1_seed4_resource.json",
+      "sha256": "3b3383c57a48d88db80ea4a7651d4299b75d693927f79a536f5f67792842c930"
+    },
+    {
+      "path": "e1_v2_er_topology0_seed0.json",
+      "sha256": "fabda048b62ef93741e5dc8a0f98f4730a7bf9f0a067c59e6bfb8169d035139b"
+    },
+    {
+      "path": "e1_v2_er_topology0_seed0_resource.json",
+      "sha256": "52ec0a4387b7f8d53108be90415384456166c589ee14657b7924e21e7249d238"
+    },
+    {
+      "path": "e1_v2_er_topology0_seed1.json",
+      "sha256": "f676661d59937d26208536cb11893240b913d4740bad0e486e1dfeaeedf4e3f2"
+    },
+    {
+      "path": "e1_v2_er_topology0_seed1_resource.json",
+      "sha256": "6f804cc1305832dcf71b6b61fff0cee2fea85903388caa2ee7085a1e26d81666"
+    },
+    {
+      "path": "e1_v2_er_topology0_seed2.json",
+      "sha256": "ca8a61504b37fdd799a3becd938f18380ee78d986ec66228f0bfb0ffeb867531"
+    },
+    {
+      "path": "e1_v2_er_topology0_seed2_resource.json",
+      "sha256": "d6aee1b8c11b806807cd0318b9b8ffc2b17d708785a2701ec014b9ba7534ad8c"
+    },
+    {
+      "path": "e1_v2_signal_seed0.json",
+      "sha256": "28ba649a73c41f5c9a9f799a169830ae335a7657a4646eb7a789ac3d87e2aa6b"
+    },
+    {
+      "path": "e1_v2_signal_seed0_resource.json",
+      "sha256": "04eb033bb0ad29825fb23875609399fe0bbd834c7c9cc3795cabb283a5d146df"
+    },
+    {
+      "path": "e1_v2_signal_seed1.json",
+      "sha256": "5e9d0d81feffa4bd41d1f00a3ce861e7abc4cc5b4983657e633a71f68fa79df5"
+    },
+    {
+      "path": "e1_v2_signal_seed1_resource.json",
+      "sha256": "ced2ef32926098ecc33adb64b4c7638e8ec8a02bf3b70154bb676c0d30a1f231"
+    },
+    {
+      "path": "e1_v2_signal_seed2.json",
+      "sha256": "32628f05d7925750f41431ea0c5184e4ff01f9256c1100010e9be53374a21b7b"
+    },
+    {
+      "path": "e1_v2_signal_seed2_resource.json",
+      "sha256": "abbf4bc359fd7e43454a72ea3a1799ceeb9a18b19ba2934a090fca10b574e91e"
+    },
+    {
+      "path": "e1_v2_signal_seed3.json",
+      "sha256": "7e7a161738940a010fd4574c7f1499ccd0a049adc46220eeabe69ac6842c82ae"
+    },
+    {
+      "path": "e1_v2_signal_seed3_resource.json",
+      "sha256": "4564f59f83e83e2c0b648f47a7475aaf71371c0b0110c15e3d87773c6d4ef65d"
+    },
+    {
+      "path": "e1_v2_signal_seed4.json",
+      "sha256": "f1fc35e42c359a72e1713116d2044ea30d6f547d788a4cce1c80c3e7abd81cda"
+    },
+    {
+      "path": "e1_v2_signal_seed4_resource.json",
+      "sha256": "c0ff08bff3724aa14fb4849b334ac73da8bb7037d505383c094cdf405c8af6dc"
+    }
+  ]
+}

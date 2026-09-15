@@ -1,0 +1,74 @@
+{
+  "run_status": "COMPLETE",
+  "whole_connectome": "UNTESTED",
+  "conclusion": "UNSUPPORTED_IN_BOUNDED_CORE",
+  "real_accuracy": [
+    0.4375,
+    0.4791666666666667,
+    0.40625,
+    0.4583333333333333,
+    0.4895833333333333
+  ],
+  "summaries": {
+    "degree": {
+      "paired_differences": [
+        -0.192708333333,
+        -0.239583333333,
+        -0.302083333333,
+        -0.213541666667,
+        -0.223958333333
+      ],
+      "mean_paired_difference": -0.234375,
+      "bootstrap_95_ci": [
+        -0.27083333333333337,
+        -0.20624999999999996
+      ],
+      "accuracy_resolution": 0.010416666666666666,
+      "baseline": 0.25,
+      "baseline_relative_real": 0.204166666667,
+      "baseline_relative_null": 0.438541666667,
+      "bootstrap_seed": 20260912,
+      "bootstrap_draws": 10000
+    },
+    "cell_sign": {
+      "paired_differences": [
+        0.09375,
+        0.130208333333,
+        0.067708333333,
+        0.114583333333,
+        0.145833333333
+      ],
+      "mean_paired_difference": 0.11041666666666665,
+      "bootstrap_95_ci": [
+        0.08541666666666667,
+        0.13333333333333333
+      ],
+      "accuracy_resolution": 0.010416666666666666,
+      "baseline": 0.25,
+      "baseline_relative_real": 0.204166666667,
+      "baseline_relative_null": 0.09375,
+      "bootstrap_seed": 20260912,
+      "bootstrap_draws": 10000
+    },
+    "er": {
+      "paired_differences": [
+        0.09375,
+        0.0625,
+        -0.015625,
+        0.140625,
+        0.098958333333
+      ],
+      "mean_paired_difference": 0.07604166666666665,
+      "bootstrap_95_ci": [
+        0.028125,
+        0.11562499999999995
+      ],
+      "accuracy_resolution": 0.010416666666666666,
+      "baseline": 0.25,
+      "baseline_relative_real": 0.204166666667,
+      "baseline_relative_null": 0.128125,
+      "bootstrap_seed": 20260912,
+      "bootstrap_draws": 10000
+    }
+  }
+}
